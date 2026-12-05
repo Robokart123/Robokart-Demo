@@ -1,0 +1,20 @@
+{
+  "name": "robokart-desktop",
+  "productName": "Robokart",
+  "version": "1.1.0",
+  "description": "Robokart — Transforming kids from consumers to creators of technology.",
+  "author": "Robokart",
+  "homepage": "https://robokart.com",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "sync-web": "node scripts/sync-web.mjs",
+    "start": "npm run sync-web && electron .",
+    "dist:win": "npm run sync-web && electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  }
+}

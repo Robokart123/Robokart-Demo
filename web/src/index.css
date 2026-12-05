@@ -1,0 +1,261 @@
+@import 'tailwindcss';
+
+/* Dark mode is driven by <html data-theme="dark|light"> (set before first paint in index.html) */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ---------- Theme tokens ---------- */
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #edf1f8;
+  --fg: #0a1230;
+  --muted: #56617f;
+  --line: #e0e6f1;
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-line: rgba(10, 18, 48, 0.08);
+  --overlay: 244 246 251; /* rgb of --bg for video fades */
+  --shadow: 0 1px 2px rgba(10, 18, 48, 0.04), 0 12px 32px -12px rgba(10, 18, 48, 0.14);
+  --grid: rgba(66, 133, 244, 0.07);
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  --bg: #060a1c;
+  --surface: #0c1330;
+  --surface-2: #121a3d;
+  --fg: #eef2ff;
+  --muted: #98a3c4;
+  --line: rgba(148, 170, 230, 0.12);
+  --glass: rgba(10, 16, 40, 0.62);
+  --glass-line: rgba(255, 255, 255, 0.08);
+  --overlay: 6 10 28;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 40px -16px rgba(0, 0, 0, 0.6);
+  --grid: rgba(122, 162, 255, 0.06);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-glass: var(--glass);
+  --color-glass-line: var(--glass-line);
+}
+
+@theme {
+  /* Brand — sampled from the Robokart brochure and logo */
+  --color-brand: #4285f4;
+  --color-brand-600: #2f6fe0;
+  --color-mint: #52bf98;
+  --color-teal: #16a0d4;
+  --color-ink: #0a1230;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    -webkit-tap-highlight-color: transparent;
+    background: var(--bg);
+  }
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  ::selection { background: var(--color-brand); color: white; }
+  :focus-visible { outline: 2px solid var(--color-teal); outline-offset: 3px; border-radius: 10px; }
+  video { background: transparent; }
+}
+
+/* ---------- Utilities ---------- */
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--color-mint), var(--color-teal) 35%, var(--color-brand) 65%, var(--color-mint));
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 6s ease-in-out infinite alternate;
+}
+@utility bg-brand-gradient {
+  background: linear-gradient(120deg, var(--color-mint) 0%, var(--color-teal) 45%, var(--color-brand) 100%);
+}
+@utility grid-bg {
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* ---------- Components ---------- */
+@layer components {
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-muted backdrop-blur;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply h-1.5 w-1.5 rounded-full bg-mint;
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-mint) 25%, transparent);
+    animation: blink 2.4s ease-in-out infinite;
+  }
+
+  /* Buttons: shine sweep on hover, press on click, ripple via [data-ripple] */
+  .btn {
+    @apply relative isolate inline-flex select-none items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-sm font-semibold;
+    transition: transform 0.35s var(--ease-spring), box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(0.95); transition-duration: 0.08s; }
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.7s var(--ease-out-expo);
+  }
+  .btn:hover::after { transform: translateX(120%); }
+  .btn-primary {
+    @apply bg-brand-gradient text-white;
+    background-size: 160% 100%;
+    box-shadow: 0 10px 30px -10px color-mix(in oklab, var(--color-brand) 70%, transparent);
+  }
+  .btn-primary:hover { box-shadow: 0 16px 40px -12px color-mix(in oklab, var(--color-teal) 80%, transparent); background-position: 100% 0; }
+  .btn-ghost { @apply border border-line bg-surface/70 text-fg backdrop-blur; }
+  .btn-ghost:hover { border-color: color-mix(in oklab, var(--color-brand) 60%, transparent); }
+  .icon-btn {
+    @apply relative grid h-11 w-11 place-items-center overflow-hidden rounded-full border border-line bg-surface/70 text-fg backdrop-blur;
+    transition: transform 0.35s var(--ease-spring), border-color 0.3s, background-color 0.3s;
+  }
+  .icon-btn:hover { transform: scale(1.08); border-color: color-mix(in oklab, var(--color-brand) 60%, transparent); }
+  .icon-btn:active { transform: scale(0.9); }
+
+  .card {
+    @apply relative rounded-[28px] border border-line bg-surface;
+    box-shadow: var(--shadow);
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2/70 px-3 py-1.5 text-xs font-medium text-fg/85;
+    transition: transform 0.3s var(--ease-spring), border-color 0.3s, color 0.3s;
+  }
+  .chip:hover { transform: translateY(-2px); border-color: var(--color-brand); color: var(--fg); }
+
+  /* Rotating gradient border that lights up on hover / focus / selection */
+  .glow { isolation: isolate; }
+  .glow::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(from var(--angle), transparent 0 55%, var(--color-mint), var(--color-teal), var(--color-brand), transparent 95%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    animation: spin-angle 3.5s linear infinite;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .glow:hover::before, .glow:focus-within::before, .glow[data-active='true']::before { opacity: 1; }
+
+  /* Cursor spotlight — position set by lib/effects.ts */
+  .spotlight::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--color-teal) 16%, transparent), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+  .spotlight:hover::after { opacity: 1; }
+
+  /* Lift + press for clickable tiles */
+  .tile {
+    transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo), border-color 0.3s;
+  }
+  .tile:hover { transform: translateY(-6px); }
+  .tile:active { transform: translateY(-2px) scale(0.985); transition-duration: 0.1s; }
+
+  .ripple {
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+    background: currentColor;
+    opacity: 0.25;
+    transform: scale(0);
+    animation: ripple 0.65s var(--ease-out-expo) forwards;
+  }
+
+  /* Video tile: poster → live video on hover */
+  .media { @apply relative overflow-hidden bg-surface-2; }
+  .media > img, .media > video {
+    @apply absolute inset-0 h-full w-full object-cover;
+    transition: transform 1.2s var(--ease-out-expo), opacity 0.6s ease, filter 0.6s ease;
+  }
+  .media > video { opacity: 0; }
+  .media[data-playing='true'] > video { opacity: 1; }
+  .group:hover .media > img, .group:hover .media > video, .media:hover > img, .media:hover > video { transform: scale(1.06); }
+
+  .live-dot { @apply inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-wider text-white backdrop-blur; }
+  .live-dot::before { content: ''; @apply h-1.5 w-1.5 rounded-full bg-mint; animation: blink 1.4s ease-in-out infinite; }
+}
+
+/* ---------- Keyframes & ambient animation ---------- */
+@keyframes spin-angle { to { --angle: 360deg; } }
+@keyframes gradient-pan { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes ripple { to { transform: scale(2.6); opacity: 0; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes aurora {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(6%, -4%) scale(1.12); }
+  66% { transform: translate(-5%, 5%) scale(0.95); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(24px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes pop { 0% { transform: scale(0.94); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes dash { to { stroke-dashoffset: -200; } }
+@keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+@keyframes orbit { to { transform: rotate(360deg); } }
+
+@utility animate-marquee { animation: marquee 50s linear infinite; }
+@utility animate-marquee-slow { animation: marquee 75s linear infinite; }
+@utility animate-float { animation: float-y 6s ease-in-out infinite; }
+@utility animate-aurora { animation: aurora 18s ease-in-out infinite; }
+@utility animate-rise { animation: rise 0.9s var(--ease-out-expo) both; }
+@utility animate-pop { animation: pop 0.45s var(--ease-out-expo) both; }
+@utility animate-dash { animation: dash 6s linear infinite; }
+@utility animate-orbit { animation: orbit 24s linear infinite; }
+.pause-on-hover:hover .animate-marquee, .pause-on-hover:hover .animate-marquee-slow { animation-play-state: paused; }
+.group:hover .group-hover\:wiggle { animation: wiggle 0.5s ease-in-out; }
+
+/* Theme switch: circular reveal (View Transitions API) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { z-index: 9999; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

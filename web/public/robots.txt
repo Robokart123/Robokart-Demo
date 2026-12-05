@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://robokart.com/sitemap.xml

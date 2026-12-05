@@ -1,0 +1,36 @@
+appId: com.robokart.desktop
+productName: Robokart
+copyright: Copyright © 2026 Robokart
+directories:
+  output: release
+  buildResources: build
+files:
+  - main.js
+  - package.json
+  - build/icon.png
+  - web/**/*
+asar: true
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+  artifactName: ${productName}-${version}-${arch}-${target}.${ext}
+  # Code signing is optional — see docs/WINDOWS-APP.md
+  signAndEditExecutable: true
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Robokart
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  uninstallDisplayName: Robokart
+  artifactName: Robokart-Setup-${version}.${ext}
+portable:
+  artifactName: Robokart-Portable-${version}.${ext}

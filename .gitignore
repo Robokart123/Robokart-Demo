@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build output
+web/dist/
+desktop/release/
+desktop/web/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
+*.tsbuildinfo
