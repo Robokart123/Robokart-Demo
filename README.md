@@ -15,7 +15,7 @@ robokart-digital/
 
 ## Quick start
 
-Requires Node.js 20 or newer.
+Requires Node.js 20.19+ or 22.12+ (22.x or 24.x recommended).
 
 ```bash
 cd web

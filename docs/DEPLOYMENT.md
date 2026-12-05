@@ -14,8 +14,12 @@ For automatic deploys from Git: connect the repository, set **Base directory** `
 **Publish directory** `web/dist`, and add the environment variable `VITE_WEB3FORMS_KEY` (see below).
 
 ## Option B — Vercel
-Import the repository, set **Root Directory** to `web`. Vercel detects Vite automatically. Add your domain under
-*Settings → Domains*; HTTPS is automatic.
+Import the repository with the repository root selected (leave Root Directory blank or set it to `./`).
+The root `vercel.json` installs the website dependencies, builds the website and publishes `web/dist`.
+Select Node.js 22.x or 24.x in Vercel project settings. You can also select `web` as Root Directory;
+in that case `web/vercel.json` automatically uses the local build and `dist` output.
+Do not select the desktop folder. Push the configuration files to GitHub and redeploy the new commit.
+Add your domain under *Settings → Domains*; HTTPS is automatic.
 
 ## Option C — Existing hosting / cPanel / Plesk
 Upload the **contents** of `web/dist` into `public_html` (or the domain's document root) using File Manager or FTP.
