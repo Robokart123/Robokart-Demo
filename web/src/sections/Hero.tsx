@@ -4,6 +4,32 @@ import { useLightbox } from '../components/Lightbox'
 import { company, solutions, stats } from '../content/company'
 import { poster, vid } from '../lib/media'
 
+function CircuitPulses() {
+  const paths = [
+    'M-20 120 H180 L230 170 H420 L460 130 H640',
+    'M-20 520 H120 L170 470 H360 L400 510 H560',
+    'M1460 200 H1240 L1190 250 H1010 L970 210 H860',
+    'M1460 640 H1300 L1250 590 H1080',
+    'M720 -20 V60 L770 110 V180',
+  ]
+  return (
+    <svg className="pointer-events-none absolute inset-0 -z-10 h-full w-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="pulse" x1="0" x2="1"><stop stopColor="#52bf98" stopOpacity="0" /><stop offset=".5" stopColor="#16a0d4" /><stop offset="1" stopColor="#4285f4" stopOpacity="0" /></linearGradient>
+      </defs>
+      {paths.map((d, i) => (
+        <g key={i}>
+          <path d={d} fill="none" stroke="var(--color-brand)" strokeOpacity=".18" strokeWidth="1.5" />
+          <path d={d} fill="none" stroke="url(#pulse)" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="70 330" className="animate-dash" style={{ animationDelay: `${i * -1.3}s`, animationDuration: `${5 + i}s` }} />
+        </g>
+      ))}
+      {[[230, 170], [460, 130], [170, 470], [400, 510], [1190, 250], [970, 210], [1250, 590], [770, 110]].map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="4.5" fill="var(--bg)" stroke="#16a0d4" strokeOpacity=".6" strokeWidth="1.6" />
+      ))}
+    </svg>
+  )
+}
+
 const reel = [
   { video: 'atl-pi', caption: 'Tinkering lab · NMMC' },
   { video: 'astro-planets', caption: 'Astronomy lab · Uttar Pradesh' },
@@ -34,6 +60,7 @@ export function Hero() {
   return (
     <section id="top" className="relative isolate overflow-hidden pt-28 lg:pt-32">
       {/* ambient background */}
+      <CircuitPulses />
       <div className="grid-bg absolute inset-0 -z-20 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
       <div className="animate-aurora absolute -left-40 -top-40 -z-10 h-[560px] w-[560px] rounded-full bg-teal/25 blur-[130px]" />
       <div className="animate-aurora absolute -right-32 top-20 -z-10 h-[520px] w-[520px] rounded-full bg-brand/25 blur-[130px] [animation-delay:-6s]" />

@@ -15,7 +15,7 @@
   --glass-line: rgba(10, 18, 48, 0.08);
   --overlay: 244 246 251; /* rgb of --bg for video fades */
   --shadow: 0 1px 2px rgba(10, 18, 48, 0.04), 0 12px 32px -12px rgba(10, 18, 48, 0.14);
-  --grid: rgba(66, 133, 244, 0.07);
+  --grid: transparent;
   color-scheme: light;
 }
 [data-theme='dark'] {
@@ -72,7 +72,7 @@
     background: var(--bg);
   }
   body {
-    @apply bg-bg font-sans text-fg antialiased;
+    @apply bg-transparent font-sans text-fg antialiased;
     text-rendering: optimizeLegibility;
     transition: background-color 0.4s ease, color 0.4s ease;
   }
@@ -80,6 +80,34 @@
   ::selection { background: var(--color-brand); color: white; }
   :focus-visible { outline: 2px solid var(--color-teal); outline-offset: 3px; border-radius: 10px; }
   video { background: transparent; }
+
+  /* Light theme: gradient + robotic circuit pattern behind the whole site (fixed layer, no scroll effects) */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60rem 40rem at 0% 0%, rgba(82, 191, 152, 0.16), transparent 60%),
+      radial-gradient(55rem 40rem at 100% 100%, rgba(66, 133, 244, 0.16), transparent 60%),
+      radial-gradient(40rem 30rem at 100% 0%, rgba(22, 160, 212, 0.10), transparent 60%),
+      linear-gradient(180deg, #f7faff 0%, #eef3fb 100%);
+    transition: opacity 0.4s ease;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url('./assets/circuit.svg') 0 0 / 360px 360px repeat;
+    opacity: 0.55;
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, rgba(0, 0, 0, 0.35), #000 85%);
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, rgba(0, 0, 0, 0.35), #000 85%);
+    transition: opacity 0.4s ease;
+  }
+  [data-theme='dark'] body::before, [data-theme='dark'] body::after { opacity: 0; }
 }
 
 /* ---------- Utilities ---------- */

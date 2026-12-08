@@ -15,21 +15,13 @@ robokart-digital/
 
 ## Quick start
 
-Requires Node.js 20 or newer.
+Requires Node.js 20 or newer. Run these from the repository root (`robokart-digital`):
 
 ```bash
-cd web
-npm install
+npm install        # installs both web/ and desktop/ dependencies
 npm run dev        # local preview at http://localhost:5173
 npm run build      # production build → web/dist
-```
-
-Desktop app (after building the website):
-
-```bash
-cd desktop
-npm install
-npm start          # run the app locally
+npm run app        # build the site and open it in the desktop app
 npm run dist:win   # build Windows installer + portable EXE (run this on Windows)
 ```
 
@@ -46,7 +38,8 @@ click for a detail panel with clips, benefits and equipment) · Modern School pr
 CodioKids, Robokart App) · Projects (video reels) · Achievements · Training · Who we serve · Government clients ·
 Gallery (photos + videos, lightbox) · Contact & enquiry form · Footer
 
-Light and dark themes with a header toggle (remembered per visitor). No scroll-triggered animations — motion comes from
+Light and dark themes with a header toggle (remembered per visitor). Light mode has a soft gradient with an original
+robotics circuit-line pattern (`web/src/assets/circuit.svg`) behind every section. No scroll-triggered animations — motion comes from
 hover, focus and click states (video previews, rotating glow borders, cursor spotlights, ripples, flips) and ambient loops.
 
 ## Content sources

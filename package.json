@@ -1,0 +1,13 @@
+{
+  "name": "robokart-digital",
+  "private": true,
+  "description": "Robokart corporate website and Windows desktop app",
+  "scripts": {
+    "postinstall": "npm --prefix web install && npm --prefix desktop install",
+    "dev": "npm --prefix web run dev",
+    "build": "npm --prefix web run build",
+    "preview": "npm --prefix web run preview",
+    "app": "npm --prefix web run build && npm --prefix desktop start",
+    "dist:win": "npm --prefix web run build && npm --prefix desktop run dist:win"
+  }
+}
