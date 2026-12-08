@@ -13,9 +13,18 @@ The website is a static site. After `npm run build` inside `web/`, the folder **
 For automatic deploys from Git: connect the repository, set **Base directory** `web`, **Build command** `npm run build`,
 **Publish directory** `web/dist`, and add the environment variable `VITE_WEB3FORMS_KEY` (see below).
 
-## Option B — Vercel
-Import the repository, set **Root Directory** to `web`. Vercel detects Vite automatically. Add your domain under
-*Settings → Domains*; HTTPS is automatic.
+## Option B — Vercel (from GitHub)
+The repository already contains `vercel.json`, so no build settings need to be typed in:
+
+1. Push this repository to GitHub.
+2. In Vercel: **Add New… → Project → Import** the GitHub repository.
+3. Leave **Root Directory** as the repository root (`./`). Vercel reads `vercel.json`, which:
+   - installs only the website (`npm --prefix web ci`) — the Electron app is not installed on Vercel,
+   - builds with `npm --prefix web run build`,
+   - publishes `web/dist`, with long-term caching for assets and basic security headers.
+4. Optional: *Settings → Environment Variables* → add `VITE_WEB3FORMS_KEY` (see "Enquiry form key" below), then redeploy.
+5. Click **Deploy**. Every push to `main` redeploys automatically; pull requests get preview URLs.
+6. Domain: *Settings → Domains* → add `robokart.com` / `www.robokart.com` and create the DNS records Vercel shows. HTTPS is automatic.
 
 ## Option C — Existing hosting / cPanel / Plesk
 Upload the **contents** of `web/dist` into `public_html` (or the domain's document root) using File Manager or FTP.

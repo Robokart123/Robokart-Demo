@@ -25,6 +25,11 @@ npm run app        # build the site and open it in the desktop app
 npm run dist:win   # build Windows installer + portable EXE (run this on Windows)
 ```
 
+## Deploy on Vercel
+
+Import this repository in Vercel and click **Deploy** — `vercel.json` already sets the install command, build command and
+output folder (`web/dist`). Details in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
 ## Guides
 
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) — putting the website online, domain, HTTPS, enquiry form
