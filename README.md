@@ -15,7 +15,11 @@ robokart-digital/
 
 ## Quick start
 
+<<<<<<< HEAD
 Requires Node.js 20 or newer. Run these from the repository root (`robokart-digital`):
+=======
+Requires Node.js 20.19+ or 22.12+ (22.x or 24.x recommended).
+>>>>>>> bee447b53eaf9c89a69654961e4161e0c0f07443
 
 ```bash
 npm install        # installs both web/ and desktop/ dependencies
