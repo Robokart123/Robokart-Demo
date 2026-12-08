@@ -67,7 +67,7 @@ export function Hero() {
       <div className="animate-aurora absolute bottom-0 left-1/3 -z-10 h-[380px] w-[380px] rounded-full bg-mint/20 blur-[120px] [animation-delay:-12s]" />
 
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-[1.02fr_1fr] lg:px-8">
-        <div>
+        <div className="halo">
           <p className="animate-rise inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/60 py-1.5 pl-1.5 pr-4 text-sm text-muted backdrop-blur">
             <span className="rounded-full bg-brand-gradient px-2.5 py-0.5 text-xs font-semibold text-white">Since {company.founded}</span>
             <MapPin className="h-3.5 w-3.5" /> Mumbai · labs in 70+ cities

@@ -6,7 +6,7 @@ import { SocialIcons } from './SocialIcons'
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-surface/50">
+    <footer className="relative overflow-hidden border-t border-line bg-surface/80 backdrop-blur-xl">
       <div className="mx-auto max-w-7xl px-5 pt-20 lg:px-8">
         <div className="grid gap-12 border-b border-line pb-14 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
           <div>
@@ -39,7 +39,10 @@ export function Footer() {
             </a>
           </div>
         </div>
-        <p aria-hidden="true" className="text-gradient pointer-events-none select-none py-4 text-center font-display text-[18vw] font-semibold leading-none tracking-tighter opacity-[0.13] lg:text-[13rem]">Robokart</p>
+        <div aria-hidden="true" className="pointer-events-none relative select-none overflow-hidden py-6">
+          <div className="absolute inset-x-[10%] inset-y-6 -z-10 rounded-full bg-brand-gradient opacity-15 blur-3xl" />
+          <p className="text-gradient-strong text-center font-display text-[18vw] font-semibold leading-[0.95] tracking-tighter lg:text-[13rem]">Robokart</p>
+        </div>
         <div className="flex flex-col items-center justify-between gap-3 border-t border-line py-6 text-sm text-muted sm:flex-row">
           <p>© {new Date().getFullYear()} Robokart. All rights reserved.</p>
           <p>Your Results · Your Privacy · Our Responsibility</p>

@@ -35,7 +35,7 @@ export function Clients() {
   const half = Math.ceil(clients.length / 2)
   const rows = [clients.slice(0, half), clients.slice(half)]
   return (
-    <section id="clients" aria-labelledby="clients-h" className="overflow-hidden border-y border-line bg-surface/40 py-20">
+    <section id="clients" aria-labelledby="clients-h" className="overflow-hidden border-y border-line bg-surface/70 py-20 backdrop-blur-xl">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeading id="clients-h" align="center" eyebrow="Our clients" title="Trusted by governments and public institutions." />
       </div>

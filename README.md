@@ -39,7 +39,8 @@ CodioKids, Robokart App) · Projects (video reels) · Achievements · Training �
 Gallery (photos + videos, lightbox) · Contact & enquiry form · Footer
 
 Light and dark themes with a header toggle (remembered per visitor). Light mode has a soft gradient with an original
-robotics circuit-line pattern (`web/src/assets/circuit.svg`) behind every section. No scroll-triggered animations — motion comes from
+robotics circuit-line pattern (`web/src/assets/circuit.svg`, softly blurred) behind every section; dark mode uses a
+teal-to-blue gradient with a faint dark variant (`circuit-dark.svg`). Headings sit on soft gradient halos for readability. No scroll-triggered animations — motion comes from
 hover, focus and click states (video previews, rotating glow borders, cursor spotlights, ripples, flips) and ambient loops.
 
 ## Content sources

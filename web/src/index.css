@@ -29,7 +29,7 @@
   --glass-line: rgba(255, 255, 255, 0.08);
   --overlay: 6 10 28;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 40px -16px rgba(0, 0, 0, 0.6);
-  --grid: rgba(122, 162, 255, 0.06);
+  --grid: transparent;
   color-scheme: dark;
 }
 
@@ -81,7 +81,7 @@
   :focus-visible { outline: 2px solid var(--color-teal); outline-offset: 3px; border-radius: 10px; }
   video { background: transparent; }
 
-  /* Light theme: gradient + robotic circuit pattern behind the whole site (fixed layer, no scroll effects) */
+  /* Site background: gradient + softly blurred robotic circuit pattern (fixed layers, no scroll effects) */
   body::before {
     content: '';
     position: fixed;
@@ -89,25 +89,49 @@
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(60rem 40rem at 0% 0%, rgba(82, 191, 152, 0.16), transparent 60%),
-      radial-gradient(55rem 40rem at 100% 100%, rgba(66, 133, 244, 0.16), transparent 60%),
-      radial-gradient(40rem 30rem at 100% 0%, rgba(22, 160, 212, 0.10), transparent 60%),
+      radial-gradient(60rem 40rem at 0% 0%, rgba(82, 191, 152, 0.18), transparent 60%),
+      radial-gradient(55rem 40rem at 100% 100%, rgba(66, 133, 244, 0.18), transparent 60%),
+      radial-gradient(40rem 30rem at 100% 0%, rgba(22, 160, 212, 0.12), transparent 60%),
       linear-gradient(180deg, #f7faff 0%, #eef3fb 100%);
-    transition: opacity 0.4s ease;
   }
   body::after {
     content: '';
     position: fixed;
-    inset: 0;
+    inset: -12px;
     z-index: -1;
     pointer-events: none;
     background: url('./assets/circuit.svg') 0 0 / 360px 360px repeat;
-    opacity: 0.55;
-    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, rgba(0, 0, 0, 0.35), #000 85%);
-    mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, rgba(0, 0, 0, 0.35), #000 85%);
-    transition: opacity 0.4s ease;
+    opacity: 0.38;
+    filter: blur(1.6px);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(0, 0, 0, 0.25), #000 90%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(0, 0, 0, 0.25), #000 90%);
   }
-  [data-theme='dark'] body::before, [data-theme='dark'] body::after { opacity: 0; }
+  [data-theme='dark'] body::before {
+    background:
+      radial-gradient(60rem 42rem at 0% 0%, rgba(22, 160, 212, 0.20), transparent 60%),
+      radial-gradient(60rem 42rem at 100% 100%, rgba(66, 133, 244, 0.22), transparent 60%),
+      radial-gradient(42rem 32rem at 100% 10%, rgba(82, 191, 152, 0.10), transparent 60%),
+      radial-gradient(40rem 30rem at 15% 95%, rgba(66, 133, 244, 0.10), transparent 60%),
+      linear-gradient(180deg, #080d26 0%, #050818 100%);
+  }
+  [data-theme='dark'] body::after {
+    background-image: url('./assets/circuit-dark.svg');
+    opacity: 0.16;
+    filter: blur(1.2px);
+  }
+
+  /* Readability: soft gradient halo behind headings and copy that sit directly on the pattern */
+  .halo { position: relative; isolation: isolate; }
+  .halo::before {
+    content: '';
+    position: absolute;
+    inset: -2.5rem -3rem;
+    z-index: -1;
+    border-radius: 48px;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--bg) 92%, transparent), color-mix(in oklab, var(--bg) 55%, transparent) 70%, transparent);
+    filter: blur(14px);
+    pointer-events: none;
+  }
 }
 
 /* ---------- Utilities ---------- */
@@ -118,6 +142,17 @@
   background-clip: text;
   color: transparent;
   animation: gradient-pan 6s ease-in-out infinite alternate;
+}
+@utility text-gradient-strong {
+  background: linear-gradient(100deg, #2fa57c 0%, #0f8fc2 45%, #2f6fe0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-theme='dark'] .text-gradient-strong {
+  background: linear-gradient(100deg, #5fd3a8 0%, #2bb5e8 45%, #6fa0ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 @utility bg-brand-gradient {
   background: linear-gradient(120deg, var(--color-mint) 0%, var(--color-teal) 45%, var(--color-brand) 100%);
