@@ -1,0 +1,1410 @@
+{
+  "_readme": "Lab Demo data. Add a new lab by appending an object with the same fields to \"labs\" and rebuilding. Never add prices.",
+  "labs": [
+    {
+      "id": "astrophysics-lab",
+      "name": "Astrophysics Lab",
+      "category": "Space & Astronomy",
+      "icon": "Telescope",
+      "thumbnail": "labs/astrophysics-lab/lab-1.webp",
+      "shortDescription": "A learning space that brings the wonders of the universe into classrooms — telescope, working models, AR charts and rocketry.",
+      "fullDescription": "The Astrophysics Lab makes space science accessible at the school level and inspires students to explore the mysteries of the universe. It combines scientific equipment, digital resources and hands-on models so students learn astronomy and astrophysics in an engaging, practical way — and experience real-world applications through telescopes, rockets and simulations. These labs prepare young minds for opportunities in space research, technology and global scientific advancement.",
+      "targetUsers": [
+        "Schools (Grades 5–10)",
+        "Students",
+        "Teachers",
+        "School education departments"
+      ],
+      "features": [
+        {
+          "title": "Ignite curiosity",
+          "text": "Spark students' passion for astronomy with hands-on experience of celestial phenomena."
+        },
+        {
+          "title": "Develop skills",
+          "text": "Critical thinking, problem-solving and data analysis through practical astronomy activities."
+        },
+        {
+          "title": "Expand knowledge",
+          "text": "Fundamental astronomy concepts — from the Solar System to the vast expanse of the cosmos."
+        },
+        {
+          "title": "Promote STEM",
+          "text": "Encourage students to pursue STEM fields through the excitement of scientific exploration."
+        },
+        {
+          "title": "Real sky observation",
+          "text": "8\" Dobsonian telescope to observe the Moon, planets and constellations."
+        },
+        {
+          "title": "27 AR charts + NCERT AR app",
+          "text": "Planets, missions and Indian astronomy heritage in interactive 3D."
+        },
+        {
+          "title": "ISRO rocketry",
+          "text": "PSLV, GSLV and SSLV models, Gaganyaan space suits and supervised model rocket launches."
+        },
+        {
+          "title": "QR code on every item + LMS",
+          "text": "Digital learning content for the department, principals, teachers and students."
+        }
+      ],
+      "subjects": [
+        {
+          "subject": "Astronomy",
+          "outcome": "Scientific understanding of celestial phenomena, observational skills and interest in space science careers."
+        },
+        {
+          "subject": "Physics",
+          "outcome": "Laws of motion, gravity and light."
+        },
+        {
+          "subject": "Maths",
+          "outcome": "Applying maths to astronomical calculations and data analysis."
+        },
+        {
+          "subject": "Earth Science",
+          "outcome": "Earth's place in the Solar System and its relationship to other celestial bodies."
+        },
+        {
+          "subject": "History",
+          "outcome": "The history of astronomy and the contributions of influential astronomers."
+        }
+      ],
+      "videos": [
+        {
+          "title": "Students and the motorized solar system",
+          "url": "video/astro-planets.mp4",
+          "poster": "video/astro-planets.webp",
+          "description": "Students explore planetary motion on the working Solar System model."
+        },
+        {
+          "title": "Observing through the telescope",
+          "url": "video/astro-telescope.mp4",
+          "poster": "video/astro-telescope.webp",
+          "description": "Students take turns at the telescope eyepiece."
+        },
+        {
+          "title": "Inside an astronomy lab",
+          "url": "video/astro-lab.mp4",
+          "poster": "video/astro-lab.webp",
+          "description": "Telescope, globe, AR charts and ISRO rocket models set up in the lab."
+        },
+        {
+          "title": "Teacher-led activity",
+          "url": "video/astro-teacher.mp4",
+          "poster": "video/astro-teacher.webp",
+          "description": "A trained teacher runs a hands-on activity with students."
+        },
+        {
+          "title": "Students at work",
+          "url": "video/astro-students.mp4",
+          "poster": "video/astro-students.webp",
+          "description": "Group activity with lab models and teaching aids."
+        },
+        {
+          "title": "Full lab walkthrough",
+          "url": "",
+          "description": "[VIDEO LINK NEEDED] Narrated demo of every station in the Astrophysics Lab."
+        },
+        {
+          "title": "Telescope assembly & use",
+          "url": "",
+          "description": "[VIDEO LINK NEEDED] Assembling, aligning and focusing the 8\" Dobsonian telescope."
+        },
+        {
+          "title": "AR charts & NCERT AR app demo",
+          "url": "",
+          "description": "[VIDEO LINK NEEDED] Scanning AR charts and NCERT pages with the tablet."
+        },
+        {
+          "title": "Model rocket launch",
+          "url": "",
+          "description": "[VIDEO LINK NEEDED] Supervised launch with the Class C rocket kit."
+        }
+      ],
+      "boqPdf": "labs/astrophysics-lab/Robokart-Astrophysics-Lab-BOQ.pdf",
+      "boqNote": "Indicative configuration for one lab. Quantities and specifications can be tailored to your requirement.",
+      "boqGroups": [
+        "Telescope & sky observation",
+        "Astronomy working models",
+        "AR charts & digital content",
+        "Rocketry & space technology",
+        "Physics & optics kits",
+        "Mechanism construction kit (parts)",
+        "Glow-in-the-dark experiment kit (materials)",
+        "Lab infrastructure & devices"
+      ],
+      "boq": [
+        {
+          "item": "Dobsonian Telescope",
+          "specification": "Newtonian reflecting telescope. Primary mirror 8\" (200 mm) or larger, parabolic 1/12 wave, BK7, 94% enhanced coating. Focal length 1200 mm or better, focal ratio f/5 to f/6. Highest practical power 480x, faintest stellar magnitude 14.2. 2\" dual-speed 10:1 Crayford focuser with 1.25\" adapter. Eyepieces: 30 mm 2\" wide-field (68°) and 9 mm 1.25\" Plössl (52°); magnification 40x and 133.3x. Wooden roller-bearing / clutch mount with tension knob, 3-point mirror cell with cooling fan, 2\" eyepiece tray, secondary obstruction ≤ 28%, steel or aluminium build. 8x50 or red-dot finder scope and 2x Barlow lens. Optional Moon filter, Sun filter and smartphone adapter.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Telescope & sky observation",
+          "sr": 1
+        },
+        {
+          "item": "Constellation Viewer",
+          "specification": "Lets students view and learn about different constellations.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Telescope & sky observation",
+          "sr": 2
+        },
+        {
+          "item": "\"No Stars During Day\" Charts",
+          "specification": "Charts explaining why stars are not visible during the day.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Telescope & sky observation",
+          "sr": 3
+        },
+        {
+          "item": "Motorized Solar System",
+          "specification": "Motorised working model showing the positions of the 8 planets. Metal, plastic and electric motor; 40–80 cm (Sun to outer planet), height 25–40 cm, weight 1.5–5 kg. Low-noise DC motor (AC adapter / battery) with smooth continuous rotation, variable or preset speed and overheat protection; BIS-certified motor and adapter. Includes an A3 concept chart on 3 mm PVC with a QR code to a concept video. Minimum 1-year warranty on motor and mechanical parts.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Astronomy working models",
+          "sr": 4
+        },
+        {
+          "item": "DIY Hanging Solar System Kit",
+          "specification": "Make-your-own working model with two-sided scale photographs of the Sun and planets. Includes solar system hard paper board, long and short pipes, bobbin with thread and joints, and instruction manual.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Astronomy working models",
+          "sr": 5
+        },
+        {
+          "item": "Longitude–Latitude–Time Zone Earth Globe",
+          "specification": "Shows direction of rotation, Earth axis, poles, polar circles, Tropics of Cancer and Capricorn, meridians, parallels, latitude and longitude. Diameter 32 cm or more.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Astronomy working models",
+          "sr": 6
+        },
+        {
+          "item": "Solar System Model",
+          "specification": "Scaled representation of the solar system, including the Sun and orbiting planets.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Astronomy working models",
+          "sr": 7
+        },
+        {
+          "item": "Day–Night Model (Electric)",
+          "specification": "Demonstrates Earth's rotation and how it causes day and night. ABS / polycarbonate / metal alloy / MDF. Low-noise DC motor (AC adapter / battery), variable or preset speed, overheat protection, IS safety norms, minimum 1-year warranty on motor and mechanical parts.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Astronomy working models",
+          "sr": 8
+        },
+        {
+          "item": "Phases of Moon Model",
+          "specification": "Shows the different phases of the Moon as it orbits Earth.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Astronomy working models",
+          "sr": 9
+        },
+        {
+          "item": "Season Working Model",
+          "specification": "Illustrates how Earth's tilt and orbit around the Sun cause seasons.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Astronomy working models",
+          "sr": 10
+        },
+        {
+          "item": "Time Indicator Model (Sundial)",
+          "specification": "Sundial that indicates time based on the position of the Sun.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Astronomy working models",
+          "sr": 11
+        },
+        {
+          "item": "Solar–Lunar Eclipse Model",
+          "specification": "Simulates the positions of the Sun, Moon and Earth during solar and lunar eclipses.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Astronomy working models",
+          "sr": 12
+        },
+        {
+          "item": "Earth Layers Model",
+          "specification": "Cross-section model showing Earth's crust, mantle and core.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Astronomy working models",
+          "sr": 13
+        },
+        {
+          "item": "AR Asteroids Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations show asteroid orbits and collisions. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 14
+        },
+        {
+          "item": "AR Charged Solar Particles Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations show solar particles interacting with Earth's magnetosphere. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 15
+        },
+        {
+          "item": "AR Chandrayaan-1 Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations show the spacecraft's journey to the Moon and its discoveries. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 16
+        },
+        {
+          "item": "AR Comets Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations show comet orbits, tails and their passage through the Solar System. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 17
+        },
+        {
+          "item": "AR Moon Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations highlight surface features and phases. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 18
+        },
+        {
+          "item": "AR Nebula Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations show the nebula's structure and its role in star formation. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 19
+        },
+        {
+          "item": "AR Earth Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations highlight continents, oceans and weather patterns. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 20
+        },
+        {
+          "item": "AR Jupiter & its Moons Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations show Jupiter's storms and major moons. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 21
+        },
+        {
+          "item": "AR Mars Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations highlight surface features such as volcanoes and canyons. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 22
+        },
+        {
+          "item": "AR Mercury Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations show surface features and temperature variations. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 23
+        },
+        {
+          "item": "AR Neptune Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations highlight Neptune's atmosphere, storms and rings. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 24
+        },
+        {
+          "item": "AR Saturn Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations show Saturn's rings and major moons. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 25
+        },
+        {
+          "item": "AR Uranus Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations show Uranus' tilted axis, rings and major moons. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 26
+        },
+        {
+          "item": "AR Venus Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations highlight surface features and extreme temperatures. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 27
+        },
+        {
+          "item": "AR Dwarf Planet – Pluto Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations show surface features and atmosphere. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 28
+        },
+        {
+          "item": "AR Sun Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations show solar flares and surface features, with fun facts. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 29
+        },
+        {
+          "item": "AR Tropic of Cancer & Capricorn Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations show these lines of latitude and their relationship with the Sun. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 30
+        },
+        {
+          "item": "AR Universe Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations show galaxies and cosmic structures. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 31
+        },
+        {
+          "item": "AR Zodiac Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations highlight each zodiac constellation and its mythology. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 32
+        },
+        {
+          "item": "AR The Big Bang Theory Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations show the universe's expansion and cosmic evolution. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 33
+        },
+        {
+          "item": "AR TRAPPIST-1 and Possibility of Life – A Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations show planetary orbits and the potential for life. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 34
+        },
+        {
+          "item": "AR TRAPPIST-1 and Possibility of Life – B Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations show each planet's climate, atmosphere and position in the habitable zone. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 35
+        },
+        {
+          "item": "AR The Sun Temple Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations show the temple's architecture and significance. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 36
+        },
+        {
+          "item": "AR Rashi Chakra Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations show the twelve zodiac signs and their meanings. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 37
+        },
+        {
+          "item": "AR Iron Pillar Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations highlight its history and corrosion-resistant properties. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 38
+        },
+        {
+          "item": "AR Konark Sun Temple Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations show the temple's carvings and historical significance. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 39
+        },
+        {
+          "item": "AR Apollo Chart",
+          "specification": "18\" x 24\" or larger, 6-colour print on minimum 3 mm PVC base. Interactive 3D AR model that students can rotate and scale. Animations show key missions and spacecraft components. Explanations in English, Urdu and Hindi.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 40
+        },
+        {
+          "item": "NCERT AR Application",
+          "specification": "3D educational videos showing real-life applications, for Grades 5–10 following the NCERT curriculum: 150+ topics across Science, Physics, Chemistry and Biology, in English, Hindi and Urdu, with manuals for all topics. Perpetual licence; works fully offline after the first download.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 41
+        },
+        {
+          "item": "AR NCERT Manual",
+          "specification": "150 AR-compatible pages from NCERT textbooks, organised by grade.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 42
+        },
+        {
+          "item": "Smart Pen",
+          "specification": "Talking pen with built-in speaker, volume buttons, on/off switch, rechargeable, 8 GB storage and charging cable. Works with all 18\" x 24\" lab charts; touching any object plays audio in the regional language.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 43
+        },
+        {
+          "item": "Smart Charts (Set of 10, A3)",
+          "specification": "Our Solar System, Phases of the Moon, Life Cycle of a Star, Types of Galaxies, Constellations in the Night Sky, History of Space Exploration, The Sun – Our Nearest Star, Famous Indian Space Missions, Natural and Artificial Satellites, Black Holes and Neutron Stars. Smart Pen audio in regional language; AR-compatible with 3D content and audio in Hindi and English.",
+          "quantity": 1,
+          "unit": "Set",
+          "group": "AR charts & digital content",
+          "sr": 44
+        },
+        {
+          "item": "Astronomy Space AR Content",
+          "specification": "Poster-triggered AR videos following the NCERT syllabus, English / Hindi switchable, no student personal data collected (DPDP Act): 1. PSLV rocket launch and satellite deployment, 2. Day and night cycle, 3. Change of seasons, 4. Phases of the Moon, 5. Solar System and its planets, 6. Constellations, comets, meteors and meteorites, 7. Artificial satellites.",
+          "quantity": 1,
+          "unit": null,
+          "group": "AR charts & digital content",
+          "sr": 45
+        },
+        {
+          "item": "ISRO Gaganyaan Astronaut Space Suit (Set of 2)",
+          "specification": "Replica / demo suit students can wear. Student sizes Medium and Large; 100% cotton/polyester, high-strength synthetic fibre with soft breathable lining and foam/fibre padding; orange. Replica helmet (ABS / polycarbonate) with transparent visor and click-fit attachment. Mock life support, chest control patch, name and mission tag areas. Height 5.5–6 ft when mounted on mannequin. Includes Gaganyaan mission poster.",
+          "quantity": 1,
+          "unit": "Set",
+          "group": "Rocketry & space technology",
+          "sr": 46
+        },
+        {
+          "item": "Satellite Model",
+          "specification": "Replica of a satellite to demonstrate how satellites orbit and function.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Rocketry & space technology",
+          "sr": 47
+        },
+        {
+          "item": "Rocket to Moon Model",
+          "specification": "Model showing the trajectory a rocket takes from Earth to the Moon.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Rocketry & space technology",
+          "sr": 48
+        },
+        {
+          "item": "PSLV Rocket PVC Model",
+          "specification": "DIY PSLV scale model, 11\" or taller. Includes 20 parts, stickers, glue and instruction manual.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Rocketry & space technology",
+          "sr": 49
+        },
+        {
+          "item": "GSLV Rocket PVC Model Kit",
+          "specification": "GSLV model kit in PVC or metal with related accessories.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Rocketry & space technology",
+          "sr": 50
+        },
+        {
+          "item": "SSLV Model – 57 inch",
+          "specification": "SSLV model in PVC plastic or metal, 57\" or taller.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Rocketry & space technology",
+          "sr": 51
+        },
+        {
+          "item": "Aerospace DIY Rocket Kit",
+          "specification": "Body tube 12.7 cm (OD 25.12 mm), nose cone 65.76 mm, fins 40.28 mm, feeding tube 21 cm, spacer rod 30 cm. Includes two-part epoxy, rocket fuel packs (65 g + 35 g), a pair of 18650 Li-ion 2500 mAh cells with 2-cell holder, 6 m igniter wire (0.4 mm), jumper wire, paper tape, 12 mm self-locking push-button switch and wooden spoon.",
+          "quantity": 5,
+          "unit": null,
+          "group": "Rocketry & space technology",
+          "sr": 52
+        },
+        {
+          "item": "Rocket Kit (Class C Motor)",
+          "specification": "Reusable DIY model rocket, peak altitude 140 m (450 ft) or more. Kraft-paper body tube 450 mm+ (Ø 33 mm+), HDPE nose cone, 5 laser-cut PP fins, motor housing, block and centering rings, launch lug, 2 igniters and Class C model rocket motor (2.5 s burn). Educational-grade, pre-measured, factory-sealed fuel with certified safety documentation and a non-sparking, insulated storage container. Includes instruction manual and build tools.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Rocketry & space technology",
+          "sr": 53
+        },
+        {
+          "item": "Rocket Model",
+          "specification": "Model of a rocket to teach the principles of rocketry and space travel.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Rocketry & space technology",
+          "sr": 54
+        },
+        {
+          "item": "Floating Ball",
+          "specification": "Wooden / MDF air floating ball demonstrating air pressure. Kit includes motor, fan, battery and switch.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Physics & optics kits",
+          "sr": 55
+        },
+        {
+          "item": "Newton Colour Disc",
+          "specification": "Coloured disc that blends into white light when spun, showing colour mixing.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Physics & optics kits",
+          "sr": 56
+        },
+        {
+          "item": "Weight of Object on Different Planets Practical Kit",
+          "specification": "Lets students experience how weight varies across planets. Includes a self-explanatory chart.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Physics & optics kits",
+          "sr": 57
+        },
+        {
+          "item": "Newton's 1st Law Kit",
+          "specification": "PVC base 16 x 12 cm or larger with PVC pipe stand, acrylic strip and egg-shaped ball; interchangeable test masses (egg, metal sphere, wooden block) to show inertia.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Physics & optics kits",
+          "sr": 58
+        },
+        {
+          "item": "Newton's 2nd Law Kit",
+          "specification": "Cart–mass system with pulley and variable force set-up showing the relationship between force, mass and acceleration.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Physics & optics kits",
+          "sr": 59
+        },
+        {
+          "item": "Newton's 3rd Law Kit",
+          "specification": "Wooden base 15 x 15 cm or larger (20 mm thick), MS rods (4 mm or more) and 5 steel balls.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Physics & optics kits",
+          "sr": 60
+        },
+        {
+          "item": "Reflection of Light Kit",
+          "specification": "Light source with up–down shade direction, red light colour or higher. [SPEC TO CONFIRM]",
+          "quantity": 1,
+          "unit": null,
+          "group": "Physics & optics kits",
+          "sr": 61
+        },
+        {
+          "item": "Periscope Kit",
+          "specification": "MDF / wood DIY kit with step-by-step building instructions. [SPEC TO CONFIRM – source text describes a printing press]",
+          "quantity": 1,
+          "unit": null,
+          "group": "Physics & optics kits",
+          "sr": 62
+        },
+        {
+          "item": "Kaleidoscope",
+          "specification": "DIY MDF kit: wooden sheets, 3 child-safe mirrors, 60 colourful beads and 116 loose parts, with construction manual.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Physics & optics kits",
+          "sr": 63
+        },
+        {
+          "item": "2-Piece Connector",
+          "specification": "15 mm x 0.8 mm or larger, ABS, compatible with brick board.",
+          "quantity": 18,
+          "unit": null,
+          "group": "Mechanism construction kit (parts)",
+          "sr": 64
+        },
+        {
+          "item": "3-Piece Connector",
+          "specification": "21 mm x 0.8 mm or larger, ABS.",
+          "quantity": 5,
+          "unit": null,
+          "group": "Mechanism construction kit (parts)",
+          "sr": 65
+        },
+        {
+          "item": "Hollow Spacer",
+          "specification": "10 mm or larger diameter, 1 mm thick, ABS.",
+          "quantity": 5,
+          "unit": null,
+          "group": "Mechanism construction kit (parts)",
+          "sr": 66
+        },
+        {
+          "item": "Long Hollow Spacer",
+          "specification": "20 mm or larger diameter, 1 mm thick, ABS.",
+          "quantity": 5,
+          "unit": null,
+          "group": "Mechanism construction kit (parts)",
+          "sr": 67
+        },
+        {
+          "item": "T Connector",
+          "specification": "15 mm x 10 mm or larger; plus-shaped and round 8 mm holes, ABS.",
+          "quantity": 12,
+          "unit": null,
+          "group": "Mechanism construction kit (parts)",
+          "sr": 68
+        },
+        {
+          "item": "1 x 3 Two-Way Free Connector",
+          "specification": "20 mm x 0.8 mm or larger, free-moving, ABS.",
+          "quantity": 10,
+          "unit": null,
+          "group": "Mechanism construction kit (parts)",
+          "sr": 69
+        },
+        {
+          "item": "3 x 1 Plus Connector",
+          "specification": "30 x 10 x 10 mm or larger, plus-shaped centre for shafts, ABS.",
+          "quantity": 3,
+          "unit": null,
+          "group": "Mechanism construction kit (parts)",
+          "sr": 70
+        },
+        {
+          "item": "3 x 1 Brick",
+          "specification": "30 x 10 x 10 mm or larger, plus centre and two 8 mm holes, ABS.",
+          "quantity": 6,
+          "unit": null,
+          "group": "Mechanism construction kit (parts)",
+          "sr": 71
+        },
+        {
+          "item": "5 x 1 Brick – A",
+          "specification": "50 x 10 x 10 mm or larger, five 8 mm holes, ABS.",
+          "quantity": 6,
+          "unit": null,
+          "group": "Mechanism construction kit (parts)",
+          "sr": 72
+        },
+        {
+          "item": "5 x 1 Brick – B",
+          "specification": "50 x 10 x 10 mm or larger, central spiral slot for screw shaft, ABS.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Mechanism construction kit (parts)",
+          "sr": 73
+        },
+        {
+          "item": "7 x 1 Brick",
+          "specification": "70 x 10 x 10 mm or larger, 8 mm holes, ABS.",
+          "quantity": 3,
+          "unit": null,
+          "group": "Mechanism construction kit (parts)",
+          "sr": 74
+        },
+        {
+          "item": "11 x 1 Brick",
+          "specification": "110 x 10 x 10 mm or larger, one row of 11 holes (8 mm), ABS.",
+          "quantity": 8,
+          "unit": null,
+          "group": "Mechanism construction kit (parts)",
+          "sr": 75
+        },
+        {
+          "item": "Wheel with Rubber Grip",
+          "specification": "44 mm or larger diameter, 24 mm or thicker, ABS with rubber grip.",
+          "quantity": 4,
+          "unit": null,
+          "group": "Mechanism construction kit (parts)",
+          "sr": 76
+        },
+        {
+          "item": "Shaft – A",
+          "specification": "60 mm or longer, ABS.",
+          "quantity": 3,
+          "unit": null,
+          "group": "Mechanism construction kit (parts)",
+          "sr": 77
+        },
+        {
+          "item": "Shaft – B",
+          "specification": "100 mm or longer, ABS.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Mechanism construction kit (parts)",
+          "sr": 78
+        },
+        {
+          "item": "Disassembling Tool",
+          "specification": "90 x 15 x 15 mm or larger, ABS.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Mechanism construction kit (parts)",
+          "sr": 79
+        },
+        {
+          "item": "11 x 7 Brick Board",
+          "specification": "111 x 70 x 10 mm or larger base board with 77+ holes, ABS.",
+          "quantity": 2,
+          "unit": null,
+          "group": "Mechanism construction kit (parts)",
+          "sr": 80
+        },
+        {
+          "item": "Spur Gear 1",
+          "specification": "20 mm or larger diameter, 10 mm or thicker, ABS.",
+          "quantity": 2,
+          "unit": null,
+          "group": "Mechanism construction kit (parts)",
+          "sr": 81
+        },
+        {
+          "item": "Spur Gear 2",
+          "specification": "60 mm or larger diameter, 10 mm or thicker, ABS.",
+          "quantity": 2,
+          "unit": null,
+          "group": "Mechanism construction kit (parts)",
+          "sr": 82
+        },
+        {
+          "item": "7 x 5 x 7 U-Shape Brick",
+          "specification": "76 x 50 x 10 mm or larger, U-shaped with connecting protrusions, ABS.",
+          "quantity": 2,
+          "unit": null,
+          "group": "Mechanism construction kit (parts)",
+          "sr": 83
+        },
+        {
+          "item": "13 x 5 x 13 U-Shape Brick",
+          "specification": "140 x 50 x 10 mm or larger, U-shaped with connecting protrusions, ABS.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Mechanism construction kit (parts)",
+          "sr": 84
+        },
+        {
+          "item": "Shaft – C",
+          "specification": "170 mm or longer, ABS.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Mechanism construction kit (parts)",
+          "sr": 85
+        },
+        {
+          "item": "Screw Shaft",
+          "specification": "120 x 8 mm or larger spiral screw shaft, ABS.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Mechanism construction kit (parts)",
+          "sr": 86
+        },
+        {
+          "item": "Zig-Zag Connector",
+          "specification": "50 x 10 x 10 mm or larger, ABS.",
+          "quantity": 4,
+          "unit": null,
+          "group": "Mechanism construction kit (parts)",
+          "sr": 87
+        },
+        {
+          "item": "Idler Gear",
+          "specification": "20 mm or larger diameter, 10 mm or thicker, ABS.",
+          "quantity": 3,
+          "unit": null,
+          "group": "Mechanism construction kit (parts)",
+          "sr": 88
+        },
+        {
+          "item": "Baking Soda",
+          "specification": "Baking soda.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Glow-in-the-dark experiment kit (materials)",
+          "sr": 89
+        },
+        {
+          "item": "Green Glow Powder",
+          "specification": "Green glow powder.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Glow-in-the-dark experiment kit (materials)",
+          "sr": 90
+        },
+        {
+          "item": "Glycerin Flakes",
+          "specification": "Glycerin flakes.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Glow-in-the-dark experiment kit (materials)",
+          "sr": 91
+        },
+        {
+          "item": "Brightener",
+          "specification": "Brightener.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Glow-in-the-dark experiment kit (materials)",
+          "sr": 92
+        },
+        {
+          "item": "Glow Powder – Aqua",
+          "specification": "Aqua glow powder.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Glow-in-the-dark experiment kit (materials)",
+          "sr": 93
+        },
+        {
+          "item": "Paper Clip",
+          "specification": "Standard size.",
+          "quantity": 2,
+          "unit": null,
+          "group": "Glow-in-the-dark experiment kit (materials)",
+          "sr": 94
+        },
+        {
+          "item": "Plastic Buttons",
+          "specification": "15 x 15 x 15 mm or larger.",
+          "quantity": 2,
+          "unit": null,
+          "group": "Glow-in-the-dark experiment kit (materials)",
+          "sr": 95
+        },
+        {
+          "item": "Plastic Pipe",
+          "specification": "150 mm x 6 mm, transparent.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Glow-in-the-dark experiment kit (materials)",
+          "sr": 96
+        },
+        {
+          "item": "MDF Circle",
+          "specification": "White MDF circle, 90 mm diameter or larger.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Glow-in-the-dark experiment kit (materials)",
+          "sr": 97
+        },
+        {
+          "item": "Plastic Spoon",
+          "specification": "Plastic spoon. [SIZE TO CONFIRM – source says \"1mg\"]",
+          "quantity": 1,
+          "unit": null,
+          "group": "Glow-in-the-dark experiment kit (materials)",
+          "sr": 98
+        },
+        {
+          "item": "Glow Sticks",
+          "specification": "200 mm long.",
+          "quantity": 3,
+          "unit": null,
+          "group": "Glow-in-the-dark experiment kit (materials)",
+          "sr": 99
+        },
+        {
+          "item": "Beaker",
+          "specification": "50 ml, plastic.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Glow-in-the-dark experiment kit (materials)",
+          "sr": 100
+        },
+        {
+          "item": "Wooden Stick",
+          "specification": "153 mm x 5 mm.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Glow-in-the-dark experiment kit (materials)",
+          "sr": 101
+        },
+        {
+          "item": "Dropper",
+          "specification": "Plastic, 3 ml.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Glow-in-the-dark experiment kit (materials)",
+          "sr": 102
+        },
+        {
+          "item": "Container",
+          "specification": "Circular plastic container, 120 x 17 mm, with tap.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Glow-in-the-dark experiment kit (materials)",
+          "sr": 103
+        },
+        {
+          "item": "Fluorescent Dye",
+          "specification": "Fluorescent dye liquid.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Glow-in-the-dark experiment kit (materials)",
+          "sr": 104
+        },
+        {
+          "item": "Vinegar",
+          "specification": "Vinegar liquid.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Glow-in-the-dark experiment kit (materials)",
+          "sr": 105
+        },
+        {
+          "item": "Cell",
+          "specification": "3 V lithium cell.",
+          "quantity": 2,
+          "unit": null,
+          "group": "Glow-in-the-dark experiment kit (materials)",
+          "sr": 106
+        },
+        {
+          "item": "Foam Cut-outs",
+          "specification": "7 mm thick.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Glow-in-the-dark experiment kit (materials)",
+          "sr": 107
+        },
+        {
+          "item": "LED",
+          "specification": "4 different colours.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Glow-in-the-dark experiment kit (materials)",
+          "sr": 108
+        },
+        {
+          "item": "3D Printer",
+          "specification": "FDM, build volume 220 x 220 x 250 mm, USB / Wi-Fi, typical speed 180 mm/s (max 250 mm/s), accuracy ±0.1 mm, layer height 0.1–0.35 mm, auto-levelling, PC spring-steel bed, nozzle ≤ 260 °C, power-loss resume, 3.2\" colour knob screen, SD card transfer. Open filament system (1.75 mm PLA/ABS); STL, OBJ, 3MF, AMF files; slicing software included. Comes with nozzle cleaning tools, scraper and spare nozzle.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Lab infrastructure & devices",
+          "sr": 109
+        },
+        {
+          "item": "Power Extension Board",
+          "specification": "5 or more sockets, 5 A safety fuse, 5 m length.",
+          "quantity": 4,
+          "unit": null,
+          "group": "Lab infrastructure & devices",
+          "sr": 110
+        },
+        {
+          "item": "Table",
+          "specification": "Foldable, 4 x 2 ft, laminated wood top with wood and MS legs.",
+          "quantity": 2,
+          "unit": null,
+          "group": "Lab infrastructure & devices",
+          "sr": 111
+        },
+        {
+          "item": "Plastic Chair",
+          "specification": "Plastic.",
+          "quantity": 20,
+          "unit": null,
+          "group": "Lab infrastructure & devices",
+          "sr": 112
+        },
+        {
+          "item": "Almirah",
+          "specification": "Metal CRCA, 50\" H x 30\" W x 17\" D, two fixed shelves, 3\" pedestal, painted.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Lab infrastructure & devices",
+          "sr": 113
+        },
+        {
+          "item": "Tablet",
+          "specification": "10.1\" HD (1280 x 800) 400-nit display, 4 GB RAM, 64 GB storage (expandable to 256 GB), Android 13 or higher, octa-core 2.3 GHz, 8 MP rear and 5 MP front camera.",
+          "quantity": 1,
+          "unit": null,
+          "group": "Lab infrastructure & devices",
+          "sr": 114
+        }
+      ],
+      "installations": [
+        {
+          "client": "Department of Basic Education, Govt. of Uttar Pradesh — PM SHRI schools (Astronomy & Social Science Labs)",
+          "city": "[CITY NEEDED]",
+          "state": "Uttar Pradesh",
+          "year": "[YEAR NEEDED]",
+          "labs": "[LAB COUNT NEEDED]",
+          "photo": "video/astro-lab.webp"
+        },
+        {
+          "client": "Astro J&K Project — Astrophysics Labs with 3-day teacher training",
+          "city": "[CITY NEEDED]",
+          "state": "Jammu & Kashmir",
+          "year": "[YEAR NEEDED]",
+          "labs": "[LAB COUNT NEEDED]",
+          "photo": ""
+        }
+      ],
+      "howItWorks": [
+        {
+          "step": 1,
+          "title": "Supply & installation",
+          "description": "Delivery, assembly and installation of all lab equipment at the school.",
+          "image": "labs/astrophysics-lab/lab-3.webp"
+        },
+        {
+          "step": 2,
+          "title": "Live demonstration",
+          "description": "On-site demonstration of every item to teachers and students.",
+          "image": "labs/astrophysics-lab/lab-1.webp"
+        },
+        {
+          "step": 3,
+          "title": "3-day teacher training",
+          "description": "Day 1: astronomy models + AR learning. Day 2: telescope + physics (light, optics, laws of motion). Day 3: rocketry + maker activities (3D printing, mechanisms, ISRO launch vehicles, model rocket launch).",
+          "image": "labs/astrophysics-lab/ar-charts-tablet.webp"
+        },
+        {
+          "step": 4,
+          "title": "Digital learning content",
+          "description": "QR code on each piece of equipment, training material with structured sessions, and an LMS for the department, principals, teachers and students.",
+          "image": "labs/astrophysics-lab/ar-moon.webp"
+        },
+        {
+          "step": 5,
+          "title": "Helpdesk, warranty & maintenance",
+          "description": "A support team monitors the labs, coordinates and provides real-time support.",
+          "image": "labs/astrophysics-lab/lab-4.webp"
+        }
+      ],
+      "training": [
+        {
+          "day": 1,
+          "title": "Astronomy Models + AR Learning",
+          "summary": "Solar system, Earth, Moon, the day and night sky, AR charts and the NCERT AR app."
+        },
+        {
+          "day": 2,
+          "title": "Telescope + Physics",
+          "summary": "Light and optics, Newton's laws, air pressure, gravity on other planets, Smart Pen charts and the Dobsonian telescope."
+        },
+        {
+          "day": 3,
+          "title": "Rocketry + Maker Activities",
+          "summary": "3D printing, gear mechanisms, PSLV / GSLV / SSLV models, Gaganyaan suit and a model rocket launch."
+        }
+      ],
+      "equipment": [
+        {
+          "name": "Dobsonian Telescope (8\")",
+          "image": "labs/astrophysics-lab/telescope.webp",
+          "whatItIs": "A reflecting telescope with a simple rotating base and a large mirror that collects lots of light.",
+          "howItWorks": "Aim the tube by hand, find the target at low power with the 30 mm eyepiece, then switch to the 9 mm eyepiece or the 2x Barlow to zoom in.",
+          "use": "Observe the Moon and planets; run school skywatch evenings and astronomy clubs.",
+          "trainingDay": 2
+        },
+        {
+          "name": "Solar System Model",
+          "image": "labs/astrophysics-lab/solar-system-model.webp",
+          "whatItIs": "A tabletop model of the Sun and the eight planets, mounted in order on curved metal arms.",
+          "howItWorks": "Each planet sits at its place from the Sun, sized and coloured to match the real planet.",
+          "use": "Helps learners remember planet order and compare sizes, rings and colours.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Motorized Solar System",
+          "image": "labs/astrophysics-lab/motorized-solar-system.webp",
+          "whatItIs": "A powered model in which the planets revolve around a glowing Sun on moving arms.",
+          "howItWorks": "A small motor drives gears so the inner planets go round faster than the outer ones.",
+          "use": "Shows revolution live and explains why a year is longer on planets farther from the Sun.",
+          "trainingDay": 1
+        },
+        {
+          "name": "DIY Hanging Solar System Kit",
+          "image": "labs/astrophysics-lab/hanging-solar-system.webp",
+          "whatItIs": "A make-it-yourself kit to build a hanging Solar System.",
+          "howItWorks": "Learners prepare each planet, then hang them in order at scaled distances.",
+          "use": "Builds hands-on skill and makes planet order and relative size easy to remember.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Longitude–Latitude–Time Zone Globe",
+          "image": "labs/astrophysics-lab/globe.webp",
+          "whatItIs": "A globe printed with latitude and longitude lines and the world's time zones.",
+          "howItWorks": "Turning the globe shows how each 15° of longitude equals one hour of time difference.",
+          "use": "Teaches how to locate places and why different countries keep different times.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Day–Night Model (Electric)",
+          "image": "labs/astrophysics-lab/day-night.webp",
+          "whatItIs": "An electric model with a lamp as the Sun and a globe as Earth that turns on its axis.",
+          "howItWorks": "The lamp lights only half the globe; turning it moves places from day into night.",
+          "use": "Shows clearly why day and night happen and why they change around the world.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Time Indicator Model (Sundial)",
+          "image": "labs/astrophysics-lab/sundial.webp",
+          "whatItIs": "A sundial that shows the time of day from the shadow of a pointer.",
+          "howItWorks": "As the Sun moves across the sky, the pointer's shadow falls on a different hour mark.",
+          "use": "Explains the apparent motion of the Sun and how people told time before clocks.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Season Working Model",
+          "image": "labs/astrophysics-lab/seasons.webp",
+          "whatItIs": "A model of Earth going around the Sun with its axis tilted at 23.5°.",
+          "howItWorks": "As Earth orbits, the tilt makes each hemisphere lean towards or away from the Sun.",
+          "use": "Explains why we have summer and winter and why days are longer in summer.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Phases of Moon Model",
+          "image": "labs/astrophysics-lab/moon-phases.webp",
+          "whatItIs": "A model showing the Sun, Earth and Moon and the eight phases of the Moon.",
+          "howItWorks": "Moving the Moon around Earth changes how much of its sunlit half we can see.",
+          "use": "Explains new moon, full moon and the monthly cycle of waxing and waning.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Solar–Lunar Eclipse Model",
+          "image": "labs/astrophysics-lab/eclipse.webp",
+          "whatItIs": "A model that lines up the Sun, Earth and Moon to show solar and lunar eclipses.",
+          "howItWorks": "When the Moon blocks sunlight it is a solar eclipse; when Earth's shadow covers the Moon, a lunar eclipse.",
+          "use": "Helps learners understand shadows, alignment and why eclipses are rare.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Earth Layers Model",
+          "image": "labs/astrophysics-lab/earth-layers.webp",
+          "whatItIs": "A cut-away model that shows the crust, mantle, outer core and inner core.",
+          "howItWorks": "Each layer is a different colour and thickness, so learners can see the inside of Earth.",
+          "use": "Explains the structure of Earth and links to earthquakes and volcanoes.",
+          "trainingDay": 1
+        },
+        {
+          "name": "\"No Stars During Day\" Charts",
+          "image": "labs/astrophysics-lab/no-stars-day.webp",
+          "whatItIs": "Charts comparing the daytime sky and the night sky over the same place.",
+          "howItWorks": "Sunlight scatters in the air and brightens the sky, so faint starlight cannot be seen.",
+          "use": "Clears the common idea that stars disappear during the day.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Constellation Viewer",
+          "image": "labs/astrophysics-lab/constellation-viewer.webp",
+          "whatItIs": "A hand-held viewer with slides showing well-known star patterns.",
+          "howItWorks": "Looking through it towards light shows each constellation as bright points in the dark.",
+          "use": "Helps learners recognise constellations before spotting them in the real sky.",
+          "trainingDay": 1
+        },
+        {
+          "name": "AR Charts (27) with Tablet",
+          "image": "labs/astrophysics-lab/ar-charts-tablet.webp",
+          "whatItIs": "A set of 27 printed astronomy charts used with a tablet app.",
+          "howItWorks": "Pointing the tablet camera at a chart makes a 3D planet or mission appear on screen.",
+          "use": "Turns flat charts into moving 3D lessons on planets, missions and Indian astronomy heritage.",
+          "trainingDay": 1
+        },
+        {
+          "name": "NCERT AR Application & Manual",
+          "image": "labs/astrophysics-lab/ar-ncert-manual.webp",
+          "whatItIs": "An AR app with a manual, mapped to NCERT science and geography chapters.",
+          "howItWorks": "Scanning a textbook topic opens matching 3D content and short explanations.",
+          "use": "Supports regular classroom teaching by linking each lesson to a visual model.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Reflection of Light Kit",
+          "image": "labs/astrophysics-lab/reflection.webp",
+          "whatItIs": "A kit with a light source and mirrors to study how light bounces off surfaces.",
+          "howItWorks": "A light beam hits a mirror and reflects at the same angle at which it arrived.",
+          "use": "Demonstrates the laws of reflection and how mirrors are used in telescopes.",
+          "trainingDay": 2
+        },
+        {
+          "name": "Newton Colour Disc",
+          "image": "labs/astrophysics-lab/newton-disc.webp",
+          "whatItIs": "A disc painted with the seven colours of the rainbow that spins on an axle.",
+          "howItWorks": "When spun fast, the eye blends all the colours together and the disc looks white.",
+          "use": "Shows that white light is made of seven colours.",
+          "trainingDay": 2
+        },
+        {
+          "name": "Periscope Kit",
+          "image": "labs/astrophysics-lab/periscope.webp",
+          "whatItIs": "A tube with two mirrors set at 45° to see over walls and around corners.",
+          "howItWorks": "Light enters the top, reflects off the first mirror, then the second, and reaches the eye.",
+          "use": "Explains reflection in real devices like submarine periscopes.",
+          "trainingDay": 2
+        },
+        {
+          "name": "Kaleidoscope",
+          "image": "labs/astrophysics-lab/kaleidoscope.webp",
+          "whatItIs": "A tube with angled mirrors and coloured pieces that create changing patterns.",
+          "howItWorks": "Light reflects many times between the mirrors, repeating the pieces into a symmetrical pattern.",
+          "use": "Demonstrates multiple reflection and symmetry.",
+          "trainingDay": 2
+        },
+        {
+          "name": "Newton's 1st Law Kit",
+          "image": "labs/astrophysics-lab/newton-1.webp",
+          "whatItIs": "A set-up showing an object staying at rest or in motion unless a force acts on it.",
+          "howItWorks": "When the support is flicked away, the object stays in place and drops straight down.",
+          "use": "Explains inertia and why passengers jerk forward when a bus stops suddenly.",
+          "trainingDay": 2
+        },
+        {
+          "name": "Newton's 2nd Law Kit",
+          "image": "labs/astrophysics-lab/newton-2.webp",
+          "whatItIs": "A set-up to show how force, mass and acceleration are linked.",
+          "howItWorks": "A stronger push or a lighter mass gives a bigger acceleration.",
+          "use": "Explains F = ma and why heavier vehicles need more force to start moving.",
+          "trainingDay": 2
+        },
+        {
+          "name": "Newton's 3rd Law Kit",
+          "image": "labs/astrophysics-lab/newton-3.webp",
+          "whatItIs": "A Newton's cradle: a row of steel balls hanging side by side.",
+          "howItWorks": "When one ball hits the row, the ball at the other end swings out with equal force.",
+          "use": "Shows that every action has an equal and opposite reaction, as in rocket launches.",
+          "trainingDay": 2
+        },
+        {
+          "name": "Floating Ball",
+          "image": "labs/astrophysics-lab/floating-ball.webp",
+          "whatItIs": "A blower that keeps a light ball floating in a steady stream of air.",
+          "howItWorks": "Fast-moving air around the ball has lower pressure, which holds the ball in the airflow.",
+          "use": "Demonstrates Bernoulli's principle, the idea behind how aircraft wings create lift.",
+          "trainingDay": 2
+        },
+        {
+          "name": "Weight on Different Planets Kit",
+          "image": "labs/astrophysics-lab/planet-weights.webp",
+          "whatItIs": "A set of tubes, one per planet, each weighted to feel like 1 kg on that planet.",
+          "howItWorks": "Lifting each tube lets learners feel how gravity is stronger or weaker on other planets.",
+          "use": "Explains the difference between mass and weight.",
+          "trainingDay": 2
+        },
+        {
+          "name": "PSLV Rocket PVC Model",
+          "image": "labs/astrophysics-lab/pslv.webp",
+          "whatItIs": "A PVC scale model of ISRO's Polar Satellite Launch Vehicle.",
+          "howItWorks": "It shows the four stages and the strap-on boosters that fire one after another.",
+          "use": "Explains how PSLV carried Chandrayaan-1 and Mangalyaan into space.",
+          "trainingDay": 3
+        },
+        {
+          "name": "GSLV Rocket PVC Model Kit",
+          "image": "labs/astrophysics-lab/gslv.webp",
+          "whatItIs": "A PVC model kit of ISRO's Geosynchronous Satellite Launch Vehicle.",
+          "howItWorks": "It shows the cryogenic upper stage that lifts heavy satellites to high orbits.",
+          "use": "Explains how GSLV launches communication satellites and missions like Chandrayaan-2.",
+          "trainingDay": 3
+        },
+        {
+          "name": "SSLV Model – 57 inch",
+          "image": "labs/astrophysics-lab/sslv.webp",
+          "whatItIs": "A 57-inch PVC model of ISRO's Small Satellite Launch Vehicle.",
+          "howItWorks": "It shows the three solid-fuel stages that put small satellites into low orbit quickly.",
+          "use": "Helps compare SSLV, PSLV and GSLV by size and payload.",
+          "trainingDay": 3
+        },
+        {
+          "name": "Rocket Model",
+          "image": "labs/astrophysics-lab/rocket-model.webp",
+          "whatItIs": "A detailed model showing the main parts of a rocket.",
+          "howItWorks": "It shows the nose cone, fuel tanks, engines and fins, and how each part helps the rocket fly.",
+          "use": "Explains how rockets push themselves upward by firing gases down.",
+          "trainingDay": 3
+        },
+        {
+          "name": "Rocket to Moon Model",
+          "image": "labs/astrophysics-lab/rocket-to-moon.webp",
+          "whatItIs": "A model of the path a mission takes from Earth to the Moon.",
+          "howItWorks": "It shows launch, Earth orbit, the transfer to the Moon and the final landing.",
+          "use": "Explains missions like Chandrayaan-3 step by step.",
+          "trainingDay": 3
+        },
+        {
+          "name": "Satellite Model",
+          "image": "labs/astrophysics-lab/satellite.webp",
+          "whatItIs": "A model of an artificial satellite with solar panels and antennas.",
+          "howItWorks": "Solar panels power the satellite while antennas send and receive signals from Earth.",
+          "use": "Explains how satellites help with weather, TV, GPS and communication.",
+          "trainingDay": 3
+        },
+        {
+          "name": "Rocket Kit (Class C Motor)",
+          "image": "labs/astrophysics-lab/rocket-kit.webp",
+          "whatItIs": "A model rocket kit with a Class C solid-fuel motor for outdoor launches.",
+          "howItWorks": "The motor burns and pushes hot gas downwards, which drives the rocket upwards.",
+          "use": "Real, supervised launch demonstrations that show Newton's third law in action.",
+          "trainingDay": 3
+        }
+      ],
+      "learningOutcomes": [
+        "Explain day and night, seasons, Moon phases and eclipses using working models",
+        "Name the planets in order and describe key features of the Sun, Moon, planets and stars",
+        "Identify the main parts of a telescope and observe the Moon and planets under supervision",
+        "Recognise major constellations and bright objects in the night sky",
+        "Read time from a sundial and describe the apparent motion of the Sun",
+        "Understand how a rocket works through Newton's laws of motion",
+        "Know Indian launch vehicles (PSLV, GSLV, SSLV) and ISRO missions such as Chandrayaan",
+        "Demonstrate laws of motion and reflection of light with lab kits",
+        "Build simple models: rocket airframe, periscope or hanging solar system",
+        "Follow safety rules — never look at the Sun through any optical instrument"
+      ],
+      "images": [
+        "labs/astrophysics-lab/lab-1.webp",
+        "labs/astrophysics-lab/lab-3.webp",
+        "labs/astrophysics-lab/lab-4.webp"
+      ],
+      "arCharts": [
+        "labs/astrophysics-lab/ar-asteroids.webp",
+        "labs/astrophysics-lab/ar-charged-solar.webp",
+        "labs/astrophysics-lab/ar-chandrayaan.webp",
+        "labs/astrophysics-lab/ar-comets.webp",
+        "labs/astrophysics-lab/ar-moon.webp",
+        "labs/astrophysics-lab/ar-nebula.webp",
+        "labs/astrophysics-lab/ar-earth.webp",
+        "labs/astrophysics-lab/ar-jupiter.webp",
+        "labs/astrophysics-lab/ar-mars.webp",
+        "labs/astrophysics-lab/ar-mercury.webp",
+        "labs/astrophysics-lab/ar-neptune.webp",
+        "labs/astrophysics-lab/ar-saturn.webp",
+        "labs/astrophysics-lab/ar-rashi-chakra.webp",
+        "labs/astrophysics-lab/ar-universe.webp",
+        "labs/astrophysics-lab/ar-trappist.webp",
+        "labs/astrophysics-lab/ar-big-bang.webp",
+        "labs/astrophysics-lab/ar-konark.webp",
+        "labs/astrophysics-lab/ar-iron-pillar.webp",
+        "labs/astrophysics-lab/ar-sun-temple.webp",
+        "labs/astrophysics-lab/ar-zodiac.webp"
+      ]
+    }
+  ]
+}

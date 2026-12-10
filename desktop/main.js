@@ -36,7 +36,8 @@ function openExternal(url) {
 function goTo(hash) {
   if (!win) return
   win.webContents.executeJavaScript(
-    `document.querySelector(${JSON.stringify(hash)})?.scrollIntoView({behavior:'smooth'}); history.replaceState(null,'',${JSON.stringify(hash)});`,
+    // The site uses hash routing (#/demo/...), so setting location.hash lets the page switch views and scroll.
+    `location.hash = ${JSON.stringify(hash)}; try { document.querySelector(${JSON.stringify(hash)})?.scrollIntoView({behavior:"smooth"}) } catch {}`,
   ).catch(() => {})
 }
 
@@ -57,7 +58,7 @@ async function saveProfilePdf() {
 function buildMenu() {
   const sections = [
     ['Home', '#top'], ['About', '#about'], ['Labs', '#solutions'], ['Technology', '#platforms'],
-    ['Our Work', '#work'], ['Gallery', '#gallery'], ['Contact', '#contact'],
+    ['Our Work', '#work'], ['Gallery', '#gallery'], ['Contact', '#contact'], ['Lab Demos', '#/demo'],
   ]
   /** @type {Electron.MenuItemConstructorOptions[]} */
   const template = [

@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Menu, Phone, X } from 'lucide-react'
+import { ArrowUpRight, Menu, MonitorPlay, Phone, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { company, nav } from '../content/company'
+import { demoHref, useRoute } from '../lib/route'
 import { cn, telHref } from '../lib/utils'
 import { Logo } from './Logo'
 import { ThemeToggle } from './ThemeToggle'
@@ -10,6 +11,9 @@ export function Header() {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('')
   const [compact, setCompact] = useState(false)
+  const route = useRoute()
+  const onDemo = route.view !== 'home'
+  const links = nav.filter((n) => !n.href.startsWith('#/'))
 
   useEffect(() => {
     const onScroll = () => setCompact(window.scrollY > 40)
@@ -19,9 +23,10 @@ export function Header() {
 
   useEffect(() => {
     const obs = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-45% 0px -50% 0px' })
-    nav.forEach((n) => { const el = document.getElementById(n.href.slice(1)); if (el) obs.observe(el) })
+    if (onDemo) { setActive(''); return () => obs.disconnect() }
+    links.forEach((n) => { const el = document.getElementById(n.href.slice(1)); if (el) obs.observe(el) })
     return () => obs.disconnect()
-  }, [])
+  }, [onDemo]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
@@ -41,7 +46,7 @@ export function Header() {
 
         <nav aria-label="Primary" className="hidden lg:block">
           <ul className="flex items-center gap-0.5">
-            {nav.map((n) => {
+            {links.map((n) => {
               const isActive = active === n.href.slice(1)
               return (
                 <li key={n.href} className="relative">
@@ -53,6 +58,12 @@ export function Header() {
                 </li>
               )
             })}
+            <li className="ml-1">
+              <a href={demoHref()} data-ripple aria-current={onDemo ? 'page' : undefined}
+                className={cn('inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition', onDemo ? 'border-transparent bg-mint text-ink' : 'border-mint/60 text-fg hover:bg-mint hover:text-ink')}>
+                <MonitorPlay className="h-4 w-4" /> Demo
+              </a>
+            </li>
           </ul>
         </nav>
 
@@ -61,6 +72,7 @@ export function Header() {
           <a href={telHref(company.contacts[0].phone)} className="hidden items-center gap-2 px-2 text-sm font-medium text-muted transition hover:text-fg xl:flex">
             <Phone className="h-4 w-4" /> {company.contacts[0].phone}
           </a>
+          <a href={demoHref()} data-ripple className="btn hidden !border !border-mint/60 !px-4 !py-2.5 text-sm sm:inline-flex lg:hidden"><MonitorPlay className="h-4 w-4" /> Demo</a>
           <ThemeToggle />
           <a href="#contact" data-ripple className="btn btn-primary hidden !py-2.5 sm:inline-flex">
             Plan a lab <ArrowUpRight className="h-4 w-4 transition duration-300 group-hover:rotate-45" />

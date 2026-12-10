@@ -607,4 +607,5 @@ export const nav = [
   { href: '#work', label: 'Our Work' },
   { href: '#gallery', label: 'Gallery' },
   { href: '#contact', label: 'Contact' },
+  { href: '#/demo', label: 'Demo' },
 ]

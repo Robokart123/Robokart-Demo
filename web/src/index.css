@@ -73,6 +73,7 @@
   }
   body {
     @apply bg-transparent font-sans text-fg antialiased;
+    overflow-x: clip;
     text-rendering: optimizeLegibility;
     transition: background-color 0.4s ease, color 0.4s ease;
   }
@@ -168,6 +169,12 @@
 
 /* ---------- Components ---------- */
 @layer components {
+  /* Placeholder for data still to be supplied, e.g. [VIDEO LINK NEEDED] */
+  .ph {
+    @apply inline-flex items-center rounded-md border border-dashed border-amber-500/70 bg-amber-400/15 px-1.5 py-0.5 text-[0.7rem] font-bold uppercase tracking-wide text-amber-700;
+  }
+  [data-theme='dark'] .ph { @apply text-amber-300; }
+
   .eyebrow {
     @apply inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-muted backdrop-blur;
   }

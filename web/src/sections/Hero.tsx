@@ -1,4 +1,4 @@
-import { ArrowRight, Download, MapPin, Play } from 'lucide-react'
+import { ArrowRight, Download, MapPin, MonitorPlay, Play } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useLightbox } from '../components/Lightbox'
 import { company, solutions, stats } from '../content/company'
@@ -98,6 +98,9 @@ export function Hero() {
               <span className="grid h-6 w-6 place-items-center rounded-full bg-brand-gradient text-white transition duration-300 group-hover:scale-110"><Play className="h-3 w-3 translate-x-px" fill="currentColor" /></span>
               Watch our labs
             </button>
+            <a href="#/demo" data-ripple className="btn btn-ghost group !border-mint/60 !px-5 !py-3.5 text-[0.95rem]">
+              <MonitorPlay className="h-4 w-4 text-mint" /> Lab demo
+            </a>
             {company.profilePdf && (
               <a href={company.profilePdf} download className="group inline-flex items-center gap-2 px-2 py-3 text-sm font-medium text-muted transition hover:text-fg">
                 <Download className="h-4 w-4 transition group-hover:translate-y-0.5" /> Company profile
