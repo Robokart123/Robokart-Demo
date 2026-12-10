@@ -82,3 +82,19 @@ These come straight from the source documents but differ between them, or are mi
 7. **Social media and Play Store links** were taken from robokart.com (Facebook, X/Twitter, Instagram, YouTube, Google Play).
    Check they are still the right accounts. LinkedIn is empty.
 8. **LEP** appears in the brochure offerings without explanation, so it isn't listed as a solution.
+
+## Lab Demo section (added in v1.4)
+
+The Demo button opens `#/demo` (all labs) and `#/demo/<lab-id>` (one lab, with five tabs:
+Videos, BOQ, Where We Have Set It Up, How It Works, Book a Live Demo).
+
+* All lab demo data lives in **`web/src/content/labs.json`**. To add a lab, copy the Astrophysics Lab
+  object, give it a new `id`, fill in the fields and rebuild. No code changes are needed — the listing
+  card, the lab page and every tab are generated from the JSON.
+* Images for a lab go in `web/public/labs/<lab-id>/`. Videos can be local clips (`video/<name>.mp4`)
+  or YouTube links (`https://youtu.be/...`). A video with an empty `url` is shown as "to be added".
+* **Never add prices, rates, GST or OEM/vendor names** to `labs.json`.
+* Anything written in square brackets, e.g. `[YEAR NEEDED]`, is shown on the site as an amber
+  placeholder badge so missing data is obvious.
+* After editing a BOQ, regenerate its PDF (needs Python + reportlab):
+  `python3 scripts/build-boq-pdf.py web`
