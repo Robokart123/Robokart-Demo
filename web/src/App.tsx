@@ -2,6 +2,7 @@ import { MotionConfig } from 'framer-motion'
 import { useEffect, useRef } from 'react'
 import { DemoList } from './demo/DemoList'
 import { LabDetail } from './demo/LabDetail'
+import { Presentation } from './demo/Presentation'
 import { DemoTeaser } from './sections/DemoTeaser'
 import { useRoute } from './lib/route'
 import { FloatingActions } from './components/FloatingActions'
@@ -33,9 +34,14 @@ export default function App() {
       })
       return
     }
+    if (route.view === 'present') return
     // New page (not just a tab change on the same lab) → start at the top.
     if (!(before.view === 'lab' && route.view === 'lab' && before.labId === route.labId)) window.scrollTo({ top: 0 })
   }, [route])
+
+  if (route.view === 'present') {
+    return <MotionConfig reducedMotion="user"><Presentation labId={route.labId} slide={route.slide} /></MotionConfig>
+  }
 
   return (
     <MotionConfig reducedMotion="user">

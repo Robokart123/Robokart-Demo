@@ -2,7 +2,7 @@ import { ArrowLeft, CalendarCheck, Check, FileText, MapPin, PlayCircle, Users, W
 import { useEffect, useRef } from 'react'
 import { findLab, labs } from '../content/labs'
 import { Icon } from '../lib/icons'
-import { demoHref } from '../lib/route'
+import { demoHref, startPresentation } from '../lib/route'
 import { cn } from '../lib/utils'
 import { BookDemoTab } from './BookDemo'
 import { BoqTab, HowItWorksTab, InstallationsTab, VideosTab } from './LabTabs'
@@ -60,7 +60,7 @@ export function LabDetail({ labId, tab }: { labId: string; tab: string }) {
               {lab.targetUsers.map((u) => <span key={u} className="chip">{u}</span>)}
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
-              <button onClick={() => go('videos')} data-ripple className="btn btn-primary !px-6 !py-3.5"><PlayCircle className="h-4 w-4" /> Start the demo</button>
+              <button onClick={() => startPresentation(lab.id)} data-ripple className="btn btn-primary !px-6 !py-3.5"><PlayCircle className="h-4 w-4" /> Start the demo (full screen)</button>
               <button onClick={() => go('book')} data-ripple className="btn btn-ghost !px-6 !py-3.5"><CalendarCheck className="h-4 w-4" /> Book a live demo</button>
             </div>
           </div>

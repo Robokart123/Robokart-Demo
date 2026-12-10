@@ -1,6 +1,6 @@
 import { ArrowRight, CalendarCheck, FileText, MapPin, MonitorPlay, PlayCircle, Wrench } from 'lucide-react'
 import { labs } from '../content/labs'
-import { demoHref } from '../lib/route'
+import { demoHref, presentHref, startPresentation } from '../lib/route'
 
 /** Home-page band that leads visitors into the self-guided lab demos. */
 export function DemoTeaser() {
@@ -23,10 +23,10 @@ export function DemoTeaser() {
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={demoHref()} data-ripple className="btn btn-primary !px-7 !py-3.5">Open lab demos <ArrowRight className="h-4 w-4" /></a>
-              <a href={demoHref(lab.id)} className="btn !border !border-white/20 !px-6 !py-3.5 text-white hover:!bg-white/10">{lab.name} demo</a>
+              <a href={presentHref(lab.id)} onClick={(e) => { e.preventDefault(); startPresentation(lab.id) }} className="btn !border !border-white/20 !px-6 !py-3.5 text-white hover:!bg-white/10">Start {lab.name} demo</a>
             </div>
           </div>
-          <a href={demoHref(lab.id)} className="group relative min-h-[260px] overflow-hidden" aria-label={`Open the ${lab.name} demo`}>
+          <a href={presentHref(lab.id)} onClick={(e) => { e.preventDefault(); startPresentation(lab.id) }} className="group relative min-h-[260px] overflow-hidden" aria-label={`Start the ${lab.name} demo`}>
             <img src={lab.thumbnail} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
             <span className="absolute inset-0 bg-gradient-to-r from-ink via-ink/20 to-transparent" />
             <span className="absolute bottom-6 right-6 rounded-full bg-mint px-3 py-1 text-xs font-bold uppercase tracking-wider text-ink">Now live: {lab.name}</span>
