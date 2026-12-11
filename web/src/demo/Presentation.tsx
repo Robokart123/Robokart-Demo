@@ -1,11 +1,11 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import {
-  CalendarCheck, ChevronLeft, ChevronRight, Download, Expand, Film, GraduationCap, List, Mail, MapPin, MessageCircle,
+  CalendarCheck, ChevronLeft, ChevronRight, Expand, GraduationCap, List, Mail, MapPin, MessageCircle,
   Minimize, Phone, Play, Target, Users, X,
 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { company } from '../content/company'
-import { findLab, isPlaceholder, type BoqRow, type Kit, type Lab } from '../content/labs'
+import { findLab, type Kit, type Lab } from '../content/labs'
 import { Icon } from '../lib/icons'
 import { demoHref, presentHref } from '../lib/route'
 import { cn, telHref } from '../lib/utils'
@@ -20,26 +20,6 @@ type Slide = { section: string; title: string; body: ReactNode }
 /* ------------------------------------------------------------------ helpers */
 
 const chunk = <T,>(a: T[], n: number) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n))
-
-/** Packs BOQ rows into slides by estimated height, spreading each group evenly over its pages. */
-function packBoq(rows: BoqRow[], groups: string[]) {
-  const pages: { group: string; rows: BoqRow[] }[] = []
-  const LIMIT = 560
-  const rh = (r: BoqRow) => 18 + Math.max(Math.min(2, Math.ceil(r.specification.length / 110)), Math.ceil(r.item.length / 32)) * 21
-  for (const g of groups) {
-    const gr = rows.filter((r) => r.group === g)
-    const total = gr.reduce((a, r) => a + rh(r), 0)
-    const size = Math.ceil(gr.length / Math.ceil(total / LIMIT)) // spread rows evenly over the pages this group needs
-    let cur: BoqRow[] = [], h = 0
-    for (const r of gr) {
-      const x = rh(r)
-      if (cur.length && (h + x > LIMIT || cur.length >= size)) { pages.push({ group: g, rows: cur }); cur = []; h = 0 }
-      cur.push(r); h += x
-    }
-    if (cur.length) pages.push({ group: g, rows: cur })
-  }
-  return pages
-}
 
 function SlideTitle({ eyebrow, title, sub }: { eyebrow: string; title: ReactNode; sub?: ReactNode }) {
   return (
@@ -59,8 +39,8 @@ function Frame({ children, className }: { children: ReactNode; className?: strin
 
 function VideoSlide({ lab }: { lab: Lab }) {
   const ready = lab.videos.filter((v) => v.url)
-  const pending = lab.videos.filter((v) => !v.url)
   const [i, setI] = useState(0)
+  const next = () => setI((k) => (k + 1) % ready.length) // play every clip in turn, then start again
   const cur = ready[i]
   const yt = cur?.url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/)?.[1]
   return (
@@ -70,7 +50,7 @@ function VideoSlide({ lab }: { lab: Lab }) {
         <div className="relative h-[562px] overflow-hidden rounded-[28px] bg-black ring-1 ring-white/10">
           {cur ? (yt
             ? <iframe title={cur.title} src={`https://www.youtube-nocookie.com/embed/${yt}?rel=0&autoplay=1&mute=1`} allow="autoplay; encrypted-media; fullscreen" className="h-full w-full" />
-            : <video key={cur.url} src={cur.url} poster={cur.poster} autoPlay muted loop playsInline controls className="h-full w-full object-cover" />)
+            : <video key={cur.url} src={cur.url} poster={cur.poster} autoPlay muted loop={ready.length === 1} onEnded={next} playsInline controls className="h-full w-full object-cover" />)
             : <div className="grid h-full place-items-center"><PhBadge label="VIDEO LINKS NEEDED" /></div>}
           {cur && (
             <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-6 pt-16">
@@ -90,12 +70,6 @@ function VideoSlide({ lab }: { lab: Lab }) {
               <span className="text-[17px] font-semibold leading-snug text-white">{v.title}</span>
             </button>
           ))}
-          {pending.length > 0 && (
-            <div className="mt-2 rounded-2xl border-2 border-dashed border-amber-400/50 p-4">
-              <p className="text-[13px] font-bold uppercase tracking-wider text-amber-300">To be added</p>
-              {pending.map((v) => <p key={v.title} className="mt-1.5 flex items-center gap-2 text-[16px] text-white/75"><Film className="h-4 w-4 shrink-0 text-amber-300" /> {v.title}</p>)}
-            </div>
-          )}
         </div>
       </div>
     </Frame>
@@ -122,7 +96,6 @@ function buildSlides(lab: Lab, openKit: (k: Kit) => void, openForm: () => void):
             {lab.name}
           </h1>
           <p className="mt-7 text-[26px] leading-snug text-white/80">{lab.shortDescription}</p>
-          <p className="mt-8 inline-flex items-center gap-3 rounded-full bg-white/10 px-5 py-2.5 text-[17px] text-white/80">Press <kbd className="rounded bg-white/20 px-2 font-sans">→</kbd> or click <b className="text-white">Next</b> to begin</p>
         </div>
       </div>
     ),
@@ -208,68 +181,12 @@ function buildSlides(lab: Lab, openKit: (k: Kit) => void, openForm: () => void):
     ),
   })
 
-  // 6. BOQ overview + pages
-  const groups = lab.boqGroups ?? [...new Set(lab.boq.map((r) => r.group))]
-  const pages = packBoq(lab.boq, groups)
-  const unitsMissing = lab.boq.filter((r) => isPlaceholder(r.unit)).length
-  s.push({
-    section: 'BOQ', title: 'Bill of Quantities', body: (
-      <Frame>
-        <div className="flex items-end justify-between gap-8">
-          <SlideTitle eyebrow="Bill of Quantities" title={`${lab.boq.length} items in one lab`} sub={lab.boqNote} />
-          {lab.boqPdf && <a href={lab.boqPdf} download className="btn btn-primary shrink-0 !px-7 !py-4 !text-[18px]"><Download className="h-5 w-5" /> Download BOQ (PDF)</a>}
-        </div>
-        <div className="mt-9 grid grid-cols-4 gap-4">
-          {groups.map((g) => {
-            const rows = lab.boq.filter((r) => r.group === g)
-            return (
-              <div key={g} className="flex h-[250px] flex-col overflow-hidden rounded-3xl bg-white/[0.06] p-6 ring-1 ring-white/10">
-                <p className="font-display text-[46px] font-semibold leading-none text-mint">{rows.length}</p>
-                <p className="mt-2 text-[19px] font-semibold leading-tight text-white">{g}</p>
-                <p className="mt-2 line-clamp-3 text-[15px] leading-snug text-white/55">{rows.map((r) => r.item).join(' · ')}</p>
-              </div>
-            )
-          })}
-        </div>
-        <p className="mt-6 text-[16px] text-white/50">Pricing is shared on request.{unitsMissing > 0 && <> <span className="ph !text-[13px]">UNIT NEEDED</span> marks {unitsMissing} rows whose unit is still to be confirmed.</>}</p>
-      </Frame>
-    ),
-  })
-  pages.forEach((p, k) => {
-    const of = pages.filter((x) => x.group === p.group)
-    const part = of.length > 1 ? ` (${of.indexOf(p) + 1}/${of.length})` : ''
-    s.push({
-      section: 'BOQ', title: `BOQ — ${p.group}${part}`, body: (
-        <Frame>
-          <div className="flex items-baseline justify-between">
-            <p className="text-[15px] font-bold uppercase tracking-[0.28em] text-mint">Bill of Quantities · page {k + 1} of {pages.length}</p>
-          </div>
-          <h2 className="mt-2 font-display text-[40px] font-semibold text-white">{p.group}{part}</h2>
-          <div className="mt-6 overflow-hidden rounded-3xl ring-1 ring-white/10">
-            <div className="grid grid-cols-[60px_320px_1fr_80px_130px] bg-white/10 px-5 py-3 text-[15px] font-bold uppercase tracking-wider text-white/70">
-              <span>#</span><span>Item</span><span>Specification</span><span className="text-center">Qty</span><span>Unit</span>
-            </div>
-            {p.rows.map((r) => (
-              <div key={r.sr} className="grid grid-cols-[60px_320px_1fr_80px_130px] items-start border-t border-white/10 px-5 py-2 text-[16px]">
-                <span className="text-white/45">{r.sr}</span>
-                <span className="pr-4 font-semibold leading-snug text-white">{r.item}</span>
-                <span title={r.specification} className="line-clamp-2 pr-4 text-[15px] leading-snug text-white/65"><Ph text={r.specification} /></span>
-                <span className="text-center text-[18px] font-semibold text-white">{r.quantity}</span>
-                <span>{isPlaceholder(r.unit) ? <span className="ph !text-[12px]">UNIT NEEDED</span> : <span className="text-white">{r.unit}</span>}</span>
-              </div>
-            ))}
-          </div>
-        </Frame>
-      ),
-    })
-  })
-
   // 7. Inside the lab — kits
   const kits = lab.equipment ?? []
-  chunk(kits, 8).forEach((group, k, all) => s.push({
-    section: 'Inside the lab', title: `Inside the lab${all.length > 1 ? ` (${k + 1}/${all.length})` : ''}`, body: (
+  chunk(kits, 8).forEach((group, k) => s.push({
+    section: 'Inside the lab', title: k === 0 ? 'Inside the lab' : 'Inside the lab (continued)', body: (
       <Frame>
-        <SlideTitle eyebrow={`Inside the lab · ${k + 1} of ${all.length}`} title="What each kit does" sub="Click any kit to see how it works." />
+        <SlideTitle eyebrow="Inside the lab" title="What each kit does" sub="Click any kit to see how it works." />
         <div className="mt-7 grid grid-cols-4 gap-4">
           {group.map((kit) => (
             <button key={kit.name} onClick={() => openKit(kit)} className="group overflow-hidden rounded-3xl bg-white/[0.06] text-left ring-1 ring-white/10 transition hover:-translate-y-1 hover:ring-mint">
@@ -321,19 +238,18 @@ function buildSlides(lab: Lab, openKit: (k: Kit) => void, openForm: () => void):
   if (lab.training?.length) s.push({
     section: 'How it works', title: 'Teacher training', body: (
       <Frame>
-        <SlideTitle eyebrow="Training" title={`${lab.training.length}-day hands-on teacher training`} />
+        <SlideTitle eyebrow="Training" title="Hands-on teacher training" />
         <div className="mt-10 grid grid-cols-3 gap-6">
           {lab.training.map((d) => {
             const dayKits = kits.filter((k) => k.trainingDay === d.day)
             return (
               <div key={d.day} className="flex flex-col rounded-[28px] bg-white/[0.06] p-8 ring-1 ring-white/10">
-                <p className="flex items-center gap-2 text-[16px] font-bold uppercase tracking-[0.25em] text-mint"><GraduationCap className="h-5 w-5" /> Day {d.day}</p>
-                <p className="mt-3 font-display text-[32px] font-semibold leading-tight text-white">{d.title}</p>
+                <GraduationCap className="h-8 w-8 text-mint" />
+                <p className="mt-4 font-display text-[32px] font-semibold leading-tight text-white">{d.title}</p>
                 <p className="mt-3 text-[18px] leading-snug text-white/65">{d.summary}</p>
                 {dayKits.length > 0 && (
                   <div className="mt-auto flex -space-x-3 pt-6">
                     {dayKits.slice(0, 7).map((k) => <img key={k.name} src={k.image} alt="" title={k.name} className="h-14 w-14 rounded-full bg-white object-contain p-1 ring-2 ring-ink" />)}
-                    {dayKits.length > 7 && <span className="grid h-14 w-14 place-items-center rounded-full bg-white/15 text-[15px] font-semibold text-white ring-2 ring-ink">+{dayKits.length - 7}</span>}
                   </div>
                 )}
               </div>
@@ -535,9 +451,7 @@ export function Presentation({ labId, slide }: { labId: string; slide: number })
         <p className="text-sm tabular-nums text-white/70">{i + 1} / {n}</p>
         <div className="flex items-center gap-2">
           <button onClick={() => go(i - 1)} disabled={i === 0} className="icon-btn !h-12 !w-12 !border-white/20 !bg-white/10 text-white disabled:opacity-30" aria-label="Previous slide"><ChevronLeft className="h-6 w-6" /></button>
-          {i < n - 1
-            ? <button onClick={() => go(i + 1)} data-ripple className="btn btn-primary !px-6 !py-3 sm:!px-8">Next <ChevronRight className="h-5 w-5" /></button>
-            : <button onClick={exit} className="btn btn-primary !px-6 !py-3">Finish <X className="h-5 w-5" /></button>}
+          <button onClick={() => go(i + 1)} disabled={i === n - 1} className="icon-btn !h-12 !w-12 !border-white/20 !bg-white/10 text-white disabled:opacity-30" aria-label="Next slide"><ChevronRight className="h-6 w-6" /></button>
         </div>
       </div>
 
@@ -573,7 +487,6 @@ export function Presentation({ labId, slide }: { labId: string; slide: number })
               className="relative grid max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-[28px] bg-ink ring-1 ring-white/15 md:grid-cols-2">
               <div className="grid place-items-center bg-white p-8"><img src={kit.image} alt={kit.name} className="max-h-[380px] object-contain" /></div>
               <div className="p-8">
-                {kit.trainingDay && <p className="text-xs font-bold uppercase tracking-[0.25em] text-mint">Training day {kit.trainingDay}</p>}
                 <h3 className="mt-2 pr-10 font-display text-3xl font-semibold text-white">{kit.name}</h3>
                 {([['What it is', kit.whatItIs], ['How it works', kit.howItWorks], ['Use in class', kit.use]] as const).map(([h, t]) => (
                   <div key={h} className="mt-5"><p className="font-semibold text-mint">{h}</p><p className="mt-1 text-lg leading-relaxed text-white/80">{t}</p></div>

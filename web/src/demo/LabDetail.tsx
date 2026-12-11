@@ -1,4 +1,4 @@
-import { ArrowLeft, CalendarCheck, Check, FileText, MapPin, PlayCircle, Users, Wrench } from 'lucide-react'
+import { ArrowLeft, CalendarCheck, Check, MapPin, PlayCircle, Users, Wrench } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { findLab, labs } from '../content/labs'
 import { Icon } from '../lib/icons'
@@ -9,7 +9,6 @@ import { BoqTab, HowItWorksTab, InstallationsTab, VideosTab } from './LabTabs'
 
 export const TABS = [
   { id: 'videos', label: 'Videos', icon: PlayCircle },
-  { id: 'boq', label: 'BOQ', icon: FileText },
   { id: 'installations', label: 'Where We Have Set It Up', icon: MapPin },
   { id: 'how-it-works', label: 'How It Works', icon: Wrench },
   { id: 'book', label: 'Book a Live Demo', icon: CalendarCheck },

@@ -37,7 +37,7 @@
           "text": "8\" Dobsonian telescope to observe the Moon, planets and constellations."
         },
         {
-          "title": "27 AR charts + NCERT AR app",
+          "title": "AR charts + NCERT AR app",
           "text": "Planets, missions and Indian astronomy heritage in interactive 3D."
         },
         {
@@ -458,7 +458,7 @@
         },
         {
           "item": "NCERT AR Application",
-          "specification": "3D educational videos showing real-life applications, for Grades 5–10 following the NCERT curriculum: 150+ topics across Science, Physics, Chemistry and Biology, in English, Hindi and Urdu, with manuals for all topics. Perpetual licence; works fully offline after the first download.",
+          "specification": "3D educational videos showing real-life applications, for Grades 5–10 following the NCERT curriculum, across Science, Physics, Chemistry and Biology, in English, Hindi and Urdu, with manuals for all topics. Perpetual licence; works fully offline after the first download.",
           "quantity": 1,
           "unit": null,
           "group": "AR charts & digital content",
@@ -1059,7 +1059,7 @@
           "photo": "video/astro-lab.webp"
         },
         {
-          "client": "Astro J&K Project — Astrophysics Labs with 3-day teacher training",
+          "client": "Astro J&K Project — Astrophysics Labs with teacher training",
           "city": "[CITY NEEDED]",
           "state": "Jammu & Kashmir",
           "year": "[YEAR NEEDED]",
@@ -1082,8 +1082,8 @@
         },
         {
           "step": 3,
-          "title": "3-day teacher training",
-          "description": "Day 1: astronomy models + AR learning. Day 2: telescope + physics (light, optics, laws of motion). Day 3: rocketry + maker activities (3D printing, mechanisms, ISRO launch vehicles, model rocket launch).",
+          "title": "Hands-on teacher training",
+          "description": "Astronomy models and AR learning; telescope and physics (light, optics, laws of motion); rocketry and maker activities (3D printing, mechanisms, ISRO launch vehicles, model rocket launch).",
           "image": "labs/astrophysics-lab/ar-charts-tablet.webp"
         },
         {
@@ -1222,9 +1222,9 @@
           "trainingDay": 1
         },
         {
-          "name": "AR Charts (27) with Tablet",
+          "name": "AR Charts with Tablet",
           "image": "labs/astrophysics-lab/ar-charts-tablet.webp",
-          "whatItIs": "A set of 27 printed astronomy charts used with a tablet app.",
+          "whatItIs": "A set of printed astronomy charts used with a tablet app.",
           "howItWorks": "Pointing the tablet camera at a chart makes a 3D planet or mission appear on screen.",
           "use": "Turns flat charts into moving 3D lessons on planets, missions and Indian astronomy heritage.",
           "trainingDay": 1

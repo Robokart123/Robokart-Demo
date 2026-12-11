@@ -102,6 +102,6 @@ Videos, BOQ, Where We Have Set It Up, How It Works, Book a Live Demo).
 ### Full-screen slideshow (v1.5)
 
 "View Demo" opens `#/present/<lab-id>/1`: a full-screen, PPT-style slideshow built automatically from
-`labs.json` (cover → videos → why this lab → highlights → outcomes → curriculum → BOQ overview and pages →
+`labs.json` (cover → videos → why this lab → highlights → outcomes → curriculum →
 kits → AR charts → how it works → training → installations → book a demo).
-Controls: Next / Back buttons, → ← Space PageUp PageDown, Home / End, F = full screen, section menu, X = exit.
+Controls: round < > buttons, → ← Space PageUp PageDown, Home / End, F = full screen, section menu, X = exit.

@@ -24,13 +24,13 @@ export function DemoList() {
             See every lab <span className="text-gradient">before we visit.</span>
           </h1>
           <p className="mt-5 text-pretty text-lg leading-relaxed text-muted">
-            Choose a lab and click View Demo. It opens full screen like a presentation — click Next to go through the videos,
-            why the lab matters, outcomes, the BOQ, how it works and where it is installed, then book a live demo.
+            Choose a lab and click View Demo. It opens full screen like a presentation — use the arrows to go through the videos,
+            why the lab matters, outcomes, the equipment, how it works and where it is installed, then book a live demo.
           </p>
         </div>
 
         <ul className="mt-10 flex flex-wrap gap-2 text-sm">
-          {[[PlayCircle, 'Videos'], [FileText, 'BOQ (no pricing)'], [Wrench, 'How it works'], [MonitorPlay, 'Book a live demo']].map(([I, t]) => {
+          {[[PlayCircle, 'Videos'], [FileText, 'Why this lab'], [Wrench, 'How it works'], [MonitorPlay, 'Book a live demo']].map(([I, t]) => {
             const C = I as typeof PlayCircle
             return <li key={t as string} className="chip"><C className="h-4 w-4 text-brand" /> {t as string}</li>
           })}
@@ -52,7 +52,6 @@ export function DemoList() {
                 <div className="flex flex-1 flex-col p-6">
                   <h2 className="text-2xl font-semibold">{l.name}</h2>
                   <p className="mt-2 flex-1 text-muted">{l.shortDescription}</p>
-                  <p className="mt-4 text-xs text-muted">{l.videos.filter((v) => v.url).length} videos · {l.boq.length} BOQ lines · {l.equipment?.length ?? 0} kits explained</p>
                   <a href={presentHref(l.id)} onClick={(e) => { e.preventDefault(); startPresentation(l.id) }} data-ripple className="btn btn-primary mt-5 w-full !py-3">
                     View Demo <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                   </a>

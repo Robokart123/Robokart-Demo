@@ -14,9 +14,9 @@ export function DemoTeaser() {
           <div className="relative p-8 sm:p-12">
             <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-mint"><MonitorPlay className="h-3.5 w-3.5" /> Self-guided demo</p>
             <h2 id="demo-title" className="mt-5 text-balance text-3xl font-semibold leading-tight sm:text-5xl">Explore a lab yourself — <span className="text-mint">no visit needed.</span></h2>
-            <p className="mt-4 max-w-xl text-white/70">Watch the lab working, check the full equipment list, see where it is installed and how it works — then book a live demo with our team.</p>
+            <p className="mt-4 max-w-xl text-white/70">Watch the lab working, see the equipment, where it is installed and how it works — then book a live demo with our team.</p>
             <ul className="mt-6 flex flex-wrap gap-2 text-sm text-white/80">
-              {[[PlayCircle, 'Videos'], [FileText, 'BOQ'], [MapPin, 'Installations'], [Wrench, 'How it works'], [CalendarCheck, 'Book a live demo']].map(([I, t]) => {
+              {[[PlayCircle, 'Videos'], [FileText, 'Why this lab'], [MapPin, 'Installations'], [Wrench, 'How it works'], [CalendarCheck, 'Book a live demo']].map(([I, t]) => {
                 const C = I as typeof PlayCircle
                 return <li key={t as string} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5"><C className="h-4 w-4 text-mint" />{t as string}</li>
               })}

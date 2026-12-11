@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { Building2, CalendarDays, Download, Film, GraduationCap, Layers, MapPin, Play, Search, Target, X } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { isPlaceholder, type Kit, type Lab, type LabVideo } from '../content/labs'
 import { cn } from '../lib/utils'
 import { Ph, PhBadge } from './Placeholder'
@@ -18,18 +18,17 @@ function TabHeading({ title, lead }: { title: string; lead?: string }) {
 
 const ytId = (url: string) => url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/)?.[1]
 
-function Player({ v, title }: { v: LabVideo; title: string }) {
+function Player({ v, title, loopOne, onEnded }: { v: LabVideo; title: string; loopOne: boolean; onEnded: () => void }) {
   const yt = ytId(v.url)
   if (yt) {
     return <iframe title={v.title} src={`https://www.youtube-nocookie.com/embed/${yt}?rel=0`} allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
       allowFullScreen className="h-full w-full" />
   }
-  return <video key={v.url} src={v.url} poster={v.poster} controls autoPlay muted loop playsInline className="h-full w-full bg-black object-contain" aria-label={`${title}: ${v.title}`} />
+  return <video key={v.url} src={v.url} poster={v.poster} controls autoPlay muted loop={loopOne} onEnded={onEnded} playsInline className="h-full w-full bg-black object-contain" aria-label={`${title}: ${v.title}`} />
 }
 
 export function VideosTab({ lab }: { lab: Lab }) {
   const ready = lab.videos.filter((v) => v.url)
-  const pending = lab.videos.filter((v) => !v.url)
   const [i, setI] = useState(0)
   const cur = ready[i]
 
@@ -40,7 +39,7 @@ export function VideosTab({ lab }: { lab: Lab }) {
         <div className="mt-8 grid gap-5 lg:grid-cols-[1.6fr_1fr]">
           <div>
             <div className="glow relative aspect-video overflow-hidden rounded-[28px] border border-line bg-black" data-active="true">
-              <Player v={cur} title={lab.name} />
+              <Player v={cur} title={lab.name} loopOne={ready.length === 1} onEnded={() => setI((k) => (k + 1) % ready.length)} />
             </div>
             <h3 className="mt-4 text-xl font-semibold">{cur.title}</h3>
             <p className="mt-1 text-muted">{cur.description}</p>
@@ -67,20 +66,6 @@ export function VideosTab({ lab }: { lab: Lab }) {
         <p className="mt-8"><PhBadge label="VIDEO LINKS NEEDED" /></p>
       )}
 
-      {pending.length > 0 && (
-        <>
-          <p className="mt-12 text-xs font-semibold uppercase tracking-[0.2em] text-muted">More demo videos — to be added</p>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {pending.map((v) => (
-              <li key={v.title} className="rounded-2xl border-2 border-dashed border-amber-400/60 p-5">
-                <Film className="h-6 w-6 text-amber-500" />
-                <p className="mt-3 font-semibold">{v.title}</p>
-                <p className="mt-1 text-sm text-muted"><Ph text={v.description} /></p>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
     </div>
   )
 }
@@ -100,7 +85,7 @@ export function BoqTab({ lab }: { lab: Lab }) {
   return (
     <div>
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-        <TabHeading title="Bill of Quantities" lead={`${lab.boq.length} line items for one ${lab.name}. ${lab.boqNote ?? ''}`} />
+        <TabHeading title="Bill of Quantities" lead={lab.boqNote} />
         {lab.boqPdf && (
           <a href={lab.boqPdf} download data-ripple className="btn btn-primary shrink-0 !px-6 !py-3.5"><Download className="h-4 w-4" /> Download BOQ (PDF)</a>
         )}
@@ -117,7 +102,7 @@ export function BoqTab({ lab }: { lab: Lab }) {
           {['All', ...groups].map((g) => (
             <button key={g} onClick={() => setGroup(g)} aria-pressed={group === g}
               className={cn('shrink-0 rounded-full border px-3.5 py-2 text-xs font-semibold transition', group === g ? 'border-brand bg-brand text-white' : 'border-line text-muted hover:border-brand/50 hover:text-fg')}>
-              {g}{g !== 'All' && <span className="ml-1.5 opacity-70">{lab.boq.filter((r) => r.group === g).length}</span>}
+              {g}
             </button>
           ))}
         </div>
@@ -247,9 +232,8 @@ function KitCard({ k, onOpen }: { k: Kit; onOpen: () => void }) {
 }
 
 export function HowItWorksTab({ lab }: { lab: Lab }) {
-  const [day, setDay] = useState(0)
   const [open, setOpen] = useState<Kit | null>(null)
-  const kits = useMemo(() => (lab.equipment ?? []).filter((k) => !day || k.trainingDay === day), [lab.equipment, day])
+  const kits = lab.equipment ?? []
 
   useEffect(() => {
     if (!open) return
@@ -278,12 +262,11 @@ export function HowItWorksTab({ lab }: { lab: Lab }) {
 
       {lab.training && (
         <>
-          <h3 className="mt-16 flex items-center gap-2 text-2xl font-semibold"><GraduationCap className="h-6 w-6 text-brand" /> Teacher training programme</h3>
+          <h3 className="mt-16 flex items-center gap-2 text-2xl font-semibold"><GraduationCap className="h-6 w-6 text-brand" /> Hands-on teacher training</h3>
           <ul className="mt-5 grid gap-3 md:grid-cols-3">
             {lab.training.map((d) => (
               <li key={d.day} className="rounded-3xl border border-line bg-ink p-6 text-white">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-mint">Day {d.day}</p>
-                <p className="mt-2 font-display text-xl font-semibold">{d.title}</p>
+                <p className="font-display text-xl font-semibold">{d.title}</p>
                 <p className="mt-2 text-sm leading-relaxed text-white/70">{d.summary}</p>
               </li>
             ))}
@@ -298,16 +281,6 @@ export function HowItWorksTab({ lab }: { lab: Lab }) {
               <h3 className="text-2xl font-semibold">Explore every kit</h3>
               <p className="mt-1 text-muted">Tap a kit to see what it is, how it works and how it is used in class.</p>
             </div>
-            {lab.training && (
-              <div className="flex flex-wrap gap-2">
-                {[0, ...lab.training.map((t) => t.day)].map((d) => (
-                  <button key={d} onClick={() => setDay(d)} aria-pressed={day === d}
-                    className={cn('rounded-full border px-3.5 py-2 text-xs font-semibold transition', day === d ? 'border-brand bg-brand text-white' : 'border-line text-muted hover:text-fg')}>
-                    {d ? `Day ${d}` : 'All kits'}
-                  </button>
-                ))}
-              </div>
-            )}
           </div>
           <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {kits.map((k) => <KitCard key={k.name} k={k} onOpen={() => setOpen(k)} />)}
@@ -357,8 +330,7 @@ export function HowItWorksTab({ lab }: { lab: Lab }) {
               className="relative grid max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[28px] border border-line bg-bg md:grid-cols-[0.9fr_1.1fr]">
               <div className="grid place-items-center bg-white p-6"><img src={open.image} alt={open.name} className="max-h-72 object-contain" /></div>
               <div className="p-7">
-                {open.trainingDay && <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand">Training day {open.trainingDay}</p>}
-                <h4 className="mt-1 pr-10 text-2xl font-semibold">{open.name}</h4>
+                <h4 className="pr-10 text-2xl font-semibold">{open.name}</h4>
                 {([['What it is', open.whatItIs], ['How it works', open.howItWorks], ['Use in class', open.use]] as const).map(([h, t]) => (
                   <div key={h} className="mt-4">
                     <p className="text-sm font-semibold">{h}</p>
