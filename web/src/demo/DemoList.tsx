@@ -1,6 +1,6 @@
 import { ArrowRight, Clock, FileText, MonitorPlay, PlayCircle, Wrench } from 'lucide-react'
 import { useEffect } from 'react'
-import { solutions } from '../content/company'
+import { img, solutions } from '../content/company'
 import { labs } from '../content/labs'
 import { Icon } from '../lib/icons'
 import { demoHref, presentHref, startPresentation } from '../lib/route'
@@ -61,11 +61,20 @@ export function DemoList() {
             </li>
           ))}
           {upcoming.map((s) => (
-            <li key={s.id} className="card flex flex-col gap-3 p-6 opacity-75">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-surface-2 text-brand"><Icon name={s.icon} className="h-5 w-5" /></span>
-              <h2 className="text-lg font-semibold">{s.title}</h2>
-              <p className="flex-1 text-sm text-muted">{s.short}</p>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted"><Clock className="h-3.5 w-3.5" /> Demo coming soon</span>
+            <li key={s.id} className="tile card group flex flex-col overflow-hidden !p-0">
+              <div className="relative aspect-[16/10] overflow-hidden">
+                <img src={img(s.photos[0].src)} alt={s.photos[0].alt} loading="lazy"
+                  className="h-full w-full object-cover grayscale-[35%] transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
+                <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+                <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-white backdrop-blur">
+                  <Clock className="h-3 w-3" /> Demo coming soon
+                </span>
+                <span className="absolute bottom-4 left-4 grid h-9 w-9 place-items-center rounded-xl bg-white/15 text-white backdrop-blur"><Icon name={s.icon} className="h-5 w-5" /></span>
+              </div>
+              <div className="flex flex-1 flex-col p-6">
+                <h2 className="text-lg font-semibold">{s.title}</h2>
+                <p className="mt-2 flex-1 text-sm text-muted">{s.short.replace(/\d[\d,]*\+\s*/g, "")}</p>
+              </div>
             </li>
           ))}
         </ul>
