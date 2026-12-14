@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+<<<<<<< HEAD
   "framework": null,
   "installCommand": "npm --prefix web ci",
   "buildCommand": "npm --prefix web run build",
@@ -24,4 +25,10 @@
       ]
     }
   ]
+=======
+  "framework": "vite",
+  "installCommand": "npm --prefix web ci",
+  "buildCommand": "npm --prefix web run build",
+  "outputDirectory": "web/dist"
+>>>>>>> bee447b53eaf9c89a69654961e4161e0c0f07443
 }
