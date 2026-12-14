@@ -1383,6 +1383,10 @@
         "labs/astrophysics-lab/lab-3.webp",
         "labs/astrophysics-lab/lab-4.webp"
       ],
+      "solutionId": "astronomy",
+      "whyTitle": "Bringing the universe into the classroom",
+      "galleryTitle": "AR charts that come alive in 3D",
+      "gallerySub": "Point the tablet at a chart and the planet, mission or monument appears in 3D with narration.",
       "arCharts": [
         "labs/astrophysics-lab/ar-asteroids.webp",
         "labs/astrophysics-lab/ar-charged-solar.webp",
@@ -1404,6 +1408,542 @@
         "labs/astrophysics-lab/ar-iron-pillar.webp",
         "labs/astrophysics-lab/ar-sun-temple.webp",
         "labs/astrophysics-lab/ar-zodiac.webp"
+      ]
+    },
+    {
+      "id": "ar-vr-lab",
+      "solutionId": "ar-vr",
+      "name": "AR & VR Lab",
+      "category": "Immersive learning",
+      "icon": "Glasses",
+      "thumbnail": "labs/ar-vr-lab/lab-1.webp",
+      "shortDescription": "Immersive VR lessons the teacher controls from one laptop, plus AR charts, cards, globes and maps that bring textbooks to life.",
+      "fullDescription": "The AR & VR Lab gives students immersive experiences that bring learning to life. With VR headsets they step inside NCERT-based science lessons, virtual tours of monuments and space missions, all controlled by the teacher from one laptop over the lab's own Wi-Fi — no internet needed. With AR, charts, flashcards, globes, maps and textbook pages turn into 3D models and animations on a tablet, in Hindi and English.",
+      "targetUsers": [
+        "Schools",
+        "Students",
+        "Teachers",
+        "School education departments"
+      ],
+      "features": [
+        {
+          "title": "Immersive learning",
+          "text": "Lessons students can step into, not just read about."
+        },
+        {
+          "title": "Interactive exploration",
+          "text": "AR places digital 3D models on charts, cards and globes so students can visualise and interact with them."
+        },
+        {
+          "title": "Enhanced understanding",
+          "text": "Builds comprehension and spatial reasoning, and encourages active participation."
+        },
+        {
+          "title": "Hindi and English",
+          "text": "Content in both languages, with instant switching in the AR apps."
+        },
+        {
+          "title": "Teacher-controlled VR class",
+          "text": "One laptop sends the lesson to every headset and controls playback for the whole class."
+        },
+        {
+          "title": "Works without internet",
+          "text": "Lessons are stored on the laptop and stream over the lab's own Wi-Fi."
+        },
+        {
+          "title": "NCERT-aligned",
+          "text": "VR and AR content mapped to NCERT science chapters."
+        },
+        {
+          "title": "AR across subjects",
+          "text": "Science charts, language and number flashcards, maths cards, globes and maps."
+        }
+      ],
+      "subjects": [
+        {
+          "subject": "Science",
+          "outcome": "Physics, chemistry and biology concepts through 3D lessons, experiments and models."
+        },
+        {
+          "subject": "Maths",
+          "outcome": "Numbers, shapes and arithmetic practice with AR cards, quiz and calculator."
+        },
+        {
+          "subject": "Languages",
+          "outcome": "Alphabet and Varnamala with narrated AR flashcards."
+        },
+        {
+          "subject": "Social Science",
+          "outcome": "Maps, countries, states, monuments and cultures with AR globes, maps and VR tours."
+        },
+        {
+          "subject": "Life skills",
+          "outcome": "Road-safety habits through VR scenarios."
+        }
+      ],
+      "videos": [
+        {
+          "title": "AR & VR Lab — film",
+          "url": "video/arvr-lab-film.mp4",
+          "poster": "video/arvr-lab-film.webp",
+          "description": "The complete lab: AR on charts, globes and textbooks, and a full VR class (Hindi narration — unmute to listen)."
+        },
+        {
+          "title": "VR Teacher App walkthrough",
+          "url": "video/arvr-teacher-app.mp4",
+          "poster": "video/arvr-teacher-app.webp",
+          "description": "How the teacher connects headsets, chooses a lesson, uploads it and controls the class."
+        },
+        {
+          "title": "A VR class in session",
+          "url": "video/arvr-class.mp4",
+          "poster": "video/arvr-class.webp",
+          "description": "Students explore a VR lesson together."
+        },
+        {
+          "title": "AR world globe",
+          "url": "video/arvr-globe.mp4",
+          "poster": "video/arvr-globe.webp",
+          "description": "Scanning the globe brings animals and places to life."
+        },
+        {
+          "title": "AR science charts",
+          "url": "video/arvr-charts.mp4",
+          "poster": "video/arvr-charts.webp",
+          "description": "Students scan the biology wall charts with a tablet."
+        },
+        {
+          "title": "Teacher at the controls",
+          "url": "video/arvr-teacher.mp4",
+          "poster": "video/arvr-teacher.webp",
+          "description": "The teacher runs the VR class from one laptop."
+        },
+        {
+          "title": "AR on a tablet",
+          "url": "video/arvr-tablet.mp4",
+          "poster": "video/arvr-tablet.webp",
+          "description": "Interactive AR experiment on the tablet."
+        }
+      ],
+      "boqGroups": [
+        "Virtual reality",
+        "Augmented reality",
+        "Lab infrastructure & devices"
+      ],
+      "boq": [
+        {
+          "item": "Virtual Reality Headset (Standalone / PC Server)",
+          "specification": "Fast-LCD 4K display (2064 x 2208 per eye), 8 GB RAM, 128 GB storage, Snapdragon XR2 Gen 2, customised Fresnel lens, 6 DoF touch controllers, surround sound, gravity sensor, compass, gyroscope, accelerometer and magnetometer.",
+          "quantity": "[QTY NEEDED]",
+          "unit": null,
+          "group": "Virtual reality",
+          "sr": 1
+        },
+        {
+          "item": "VR Content",
+          "specification": "Immersive 3D experience videos based on the NCERT syllabus (Grades 5–10) covering general science, physics, chemistry and biology in Hindi and English; VR 3D tours of monuments such as the Taj Mahal and the Statue of Unity; traffic safety videos; VR tour of Chandrayaan from rocket launch to satellite deployment.",
+          "quantity": "[QTY NEEDED]",
+          "unit": null,
+          "group": "Virtual reality",
+          "sr": 2
+        },
+        {
+          "item": "Student App (for VR device)",
+          "specification": "Shows the current activity status of the content being played; playback inside the headset is controlled from the teacher's PC / laptop.",
+          "quantity": "[QTY NEEDED]",
+          "unit": null,
+          "group": "Virtual reality",
+          "sr": 3
+        },
+        {
+          "item": "Teacher App",
+          "specification": "Content is stored on the PC / laptop, which acts as a server, so lessons play wirelessly without internet. Authorised-user access, list of online headsets and their content upload status, play / pause / stop, volume, forward and rewind. Headsets can be added or removed and modules added or updated without updating every headset.",
+          "quantity": "[QTY NEEDED]",
+          "unit": null,
+          "group": "Virtual reality",
+          "sr": 4
+        },
+        {
+          "item": "Wi-Fi Router",
+          "specification": "Dual-band wireless router, multi-mode, 4 antennas, IPv6 supported, far-reaching coverage.",
+          "quantity": "[QTY NEEDED]",
+          "unit": null,
+          "group": "Lab infrastructure & devices",
+          "sr": 5
+        },
+        {
+          "item": "Student Stool",
+          "specification": "Stools for students.",
+          "quantity": "[QTY NEEDED]",
+          "unit": null,
+          "group": "Lab infrastructure & devices",
+          "sr": 6
+        },
+        {
+          "item": "Teacher Chair",
+          "specification": "Comfortable chair for the teacher while controlling the students' VR devices.",
+          "quantity": "[QTY NEEDED]",
+          "unit": null,
+          "group": "Lab infrastructure & devices",
+          "sr": 7
+        },
+        {
+          "item": "Teacher Table",
+          "specification": "Table for the teacher's laptop while controlling the students' VR devices.",
+          "quantity": "[QTY NEEDED]",
+          "unit": null,
+          "group": "Lab infrastructure & devices",
+          "sr": 8
+        },
+        {
+          "item": "NCERT AR App",
+          "specification": "AR mobile application: scanning pictures in the grade-wise manuals plays matching educational 3D videos showing real-life applications. NCERT curriculum, Grades 5–10, Science, Physics, Chemistry and Biology, every video in Hindi and English.",
+          "quantity": "[QTY NEEDED]",
+          "unit": null,
+          "group": "Augmented reality",
+          "sr": 9
+        },
+        {
+          "item": "AR NCERT Manual",
+          "specification": "Pages from NCERT textbooks compatible with the AR application, arranged grade-wise.",
+          "quantity": "[QTY NEEDED]",
+          "unit": null,
+          "group": "Augmented reality",
+          "sr": 10
+        },
+        {
+          "item": "AR Interactive Charts App",
+          "specification": "Scan the interactive charts to see animated 3D models in the room; Hindi and English with instant switching; move, rotate and scale models and use them as components in practical AR mode.",
+          "quantity": "[QTY NEEDED]",
+          "unit": null,
+          "group": "Augmented reality",
+          "sr": 11
+        },
+        {
+          "item": "Physics Interactive Charts",
+          "specification": "Electric symbols, Ohm's law, the Solar System, propagation of sound, magnets and their properties, distance–time and velocity–time graphs, gravitational force, electric generator / induction, right-hand thumb and Fleming's left-hand rules, effect of wind / heat on air pressure.",
+          "quantity": "[QTY NEEDED]",
+          "unit": null,
+          "group": "Augmented reality",
+          "sr": 12
+        },
+        {
+          "item": "Chemistry Interactive Charts",
+          "specification": "Periodic table, pH scale, structure of the atom, states of matter, redox reactions, Bernoulli's principle, Briggs–Rauscher oscillating reaction, galvanic cell, crystallisation and convection of heat.",
+          "quantity": "[QTY NEEDED]",
+          "unit": null,
+          "group": "Augmented reality",
+          "sr": 13
+        },
+        {
+          "item": "Biology Interactive Charts",
+          "specification": "Human anatomy, frog life cycle, structure and function of flowers, photosynthesis, human embryo and fetal development, human cells, food pyramid, cell division (mitosis), normal eye anatomy and defects, evolutionary timeline.",
+          "quantity": "[QTY NEEDED]",
+          "unit": null,
+          "group": "Augmented reality",
+          "sr": 14
+        },
+        {
+          "item": "AR Flashcards App",
+          "specification": "Scanning an AR card shows a 3D model on the card with narration and music.",
+          "quantity": "[QTY NEEDED]",
+          "unit": null,
+          "group": "Augmented reality",
+          "sr": 15
+        },
+        {
+          "item": "AR Flashcards",
+          "specification": "Alphabet, Varnamala, number, and shapes & colours cards compatible with the AR Flashcards app.",
+          "quantity": "[QTY NEEDED]",
+          "unit": null,
+          "group": "Augmented reality",
+          "sr": 16
+        },
+        {
+          "item": "AR Operator Interactive Cards",
+          "specification": "Number and maths-operator cards: AR quiz with multiple-choice answers and AR calculator that shows the result.",
+          "quantity": "[QTY NEEDED]",
+          "unit": null,
+          "group": "Augmented reality",
+          "sr": 17
+        },
+        {
+          "item": "World Globe with AR",
+          "specification": "AR globe kit with wonders across animals, cultures, monuments, inventions, maps and cuisines; facts on geography, environment, general knowledge and social science. 10-inch globe on a stand, durable plastic. Android and iOS app with information, quizzes and puzzles. Includes ink stamp and passport book with country stickers.",
+          "quantity": "[QTY NEEDED]",
+          "unit": null,
+          "group": "Augmented reality",
+          "sr": 18
+        },
+        {
+          "item": "Mars Globe with AR",
+          "specification": "AR Mars globe kit: Martian landforms, Mars missions and spacecraft with launch details, onboard equipment and discoveries. 10-inch globe on a stand; Android and iOS app with information, quizzes and puzzles.",
+          "quantity": "[QTY NEEDED]",
+          "unit": null,
+          "group": "Augmented reality",
+          "sr": 19
+        },
+        {
+          "item": "AR Based Maps",
+          "specification": "World maps with facts on continents, animals, oceans, countries, flags, currencies and monuments; India maps with states, capitals, monuments, wildlife, rivers and mountains. Android app and instruction manual.",
+          "quantity": "[QTY NEEDED]",
+          "unit": null,
+          "group": "Augmented reality",
+          "sr": 20
+        },
+        {
+          "item": "Extension Board",
+          "specification": "Extension boards to charge the VR devices, tablets and laptop.",
+          "quantity": "[QTY NEEDED]",
+          "unit": null,
+          "group": "Lab infrastructure & devices",
+          "sr": 21
+        },
+        {
+          "item": "Laptop",
+          "specification": "Intel Core i3 13th Gen or higher, 16 GB RAM, 512 GB SSD, 14\" FHD anti-glare display, Wi-Fi 6 + BT 5.2, HD webcam with privacy shutter, spill-resistant keyboard, Windows 11 Home, 3-year on-site warranty, Make in India.",
+          "quantity": "[QTY NEEDED]",
+          "unit": null,
+          "group": "Lab infrastructure & devices",
+          "sr": 22
+        },
+        {
+          "item": "Tablet",
+          "specification": "Android 13 or higher, octa-core processor, 4 GB RAM, 64 GB storage (expandable), 10.1\" WUXGA display, 8 MP front and 16 MP rear camera, 4G, Wi-Fi, BT 5.0, GPS, 7100 mAh battery with fast charger, metal body, smart flip cover, Make in India.",
+          "quantity": "[QTY NEEDED]",
+          "unit": null,
+          "group": "Lab infrastructure & devices",
+          "sr": 23
+        }
+      ],
+      "installations": [
+        {
+          "client": "[CLIENT NAME NEEDED] — AR & VR Lab featured in our lab film",
+          "city": "[CITY NEEDED]",
+          "state": "[STATE NEEDED]",
+          "year": "[YEAR NEEDED]",
+          "labs": "[LAB COUNT NEEDED]",
+          "photo": "labs/ar-vr-lab/lab-2.webp"
+        },
+        {
+          "client": "Madhya Pradesh schools — Robotics & AR/VR Labs",
+          "city": "[CITY NEEDED]",
+          "state": "Madhya Pradesh",
+          "year": "[YEAR NEEDED]",
+          "labs": "[LAB COUNT NEEDED]",
+          "photo": ""
+        }
+      ],
+      "howItWorks": [
+        {
+          "step": 1,
+          "title": "Supply & installation",
+          "description": "Headsets, laptop, Wi-Fi, tablets and AR kits are delivered, set up and demonstrated to teachers.",
+          "image": "labs/ar-vr-lab/lab-2.webp"
+        },
+        {
+          "step": 2,
+          "title": "Connect",
+          "description": "Open the Teacher App on the laptop and the VR app on each headset; the headsets join over the lab Wi-Fi.",
+          "image": "labs/ar-vr-lab/app-connect.webp"
+        },
+        {
+          "step": 3,
+          "title": "Choose & upload",
+          "description": "Pick the grade, subject, chapter and lesson, choose English or Hindi, and send it to every headset.",
+          "image": "labs/ar-vr-lab/app-choose.webp"
+        },
+        {
+          "step": 4,
+          "title": "Start & control",
+          "description": "Start the lesson on all headsets together; play, pause, adjust volume, rewind or skip for the whole class.",
+          "image": "labs/ar-vr-lab/app-control.webp"
+        },
+        {
+          "step": 5,
+          "title": "Explore with AR",
+          "description": "Students scan charts, cards, globes, maps and NCERT pages with the tablet to see 3D models and animations.",
+          "image": "labs/ar-vr-lab/lab-4.webp"
+        }
+      ],
+      "training": [
+        {
+          "day": 1,
+          "title": "Running a VR class",
+          "summary": "Connecting headsets, choosing and uploading lessons, and controlling playback from the Teacher App."
+        },
+        {
+          "day": 2,
+          "title": "Teaching with AR",
+          "summary": "NCERT AR app and manual, physics, chemistry and biology AR charts, flashcards and operator cards."
+        },
+        {
+          "day": 3,
+          "title": "Exploring the world",
+          "summary": "AR world globe, Mars globe and AR maps for geography, space and general knowledge."
+        }
+      ],
+      "equipment": [
+        {
+          "name": "VR Headset",
+          "image": "labs/ar-vr-lab/vr-headset.webp",
+          "whatItIs": "A standalone virtual reality headset with a high-resolution display and two hand controllers.",
+          "howItWorks": "The student wears it and the lesson streams from the teacher's laptop over the lab Wi-Fi; the controllers let them look around, point and interact.",
+          "use": "Students step inside a 3D lesson instead of reading about it.",
+          "trainingDay": 1
+        },
+        {
+          "name": "VR Content Library",
+          "image": "labs/ar-vr-lab/vr-content.webp",
+          "whatItIs": "Immersive 3D lessons based on the NCERT syllabus for science, physics, chemistry and biology, in Hindi and English.",
+          "howItWorks": "The teacher picks the grade, subject, chapter and lesson, and it plays on every headset together.",
+          "use": "Turns textbook topics into experiences students can walk through.",
+          "trainingDay": 1
+        },
+        {
+          "name": "VR Tours & Missions",
+          "image": "labs/ar-vr-lab/vr-tour.webp",
+          "whatItIs": "Virtual tours of monuments such as the Taj Mahal and the Statue of Unity, a Chandrayaan journey from launch to orbit, and road-safety lessons.",
+          "howItWorks": "Students are placed inside the scene in 360°, with narration guiding them.",
+          "use": "Brings history, space missions and safe road habits into the classroom.",
+          "trainingDay": 1
+        },
+        {
+          "name": "VR Teacher App",
+          "image": "labs/ar-vr-lab/app-control.webp",
+          "whatItIs": "The laptop app that runs the whole VR class.",
+          "howItWorks": "Lessons are stored on the laptop, which acts as the server. The teacher sees which headsets are online, sends the lesson, and controls play, pause, volume, rewind and skip for everyone.",
+          "use": "One teacher keeps the whole class on the same moment of the lesson — no internet needed.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Student App",
+          "image": "labs/ar-vr-lab/vr-student.webp",
+          "whatItIs": "The app on each headset that receives the lesson.",
+          "howItWorks": "It shows what is playing and follows the teacher's commands automatically.",
+          "use": "Students simply wear the headset and learn; there are no menus to manage.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Wi-Fi Router",
+          "image": "labs/ar-vr-lab/wifi-router.webp",
+          "whatItIs": "A dual-band router that creates the lab's own wireless network.",
+          "howItWorks": "It links the teacher's laptop with every headset inside the room.",
+          "use": "Lessons play smoothly even where the school has no internet.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Tablet for AR",
+          "image": "labs/ar-vr-lab/ar-solar.webp",
+          "whatItIs": "A tablet used with the lab's AR apps.",
+          "howItWorks": "Pointing its camera at a chart, card, globe, map or textbook page brings up a 3D model or animation.",
+          "use": "Lets every group explore AR content hands-on.",
+          "trainingDay": 2
+        },
+        {
+          "name": "NCERT AR App & Manual",
+          "image": "labs/ar-vr-lab/ncert-ar.webp",
+          "whatItIs": "An AR app with a manual of NCERT textbook pages, arranged grade-wise.",
+          "howItWorks": "Scanning a page plays a 3D video that shows the concept and its real-life use, in Hindi or English.",
+          "use": "Links each lesson to a visual explanation.",
+          "trainingDay": 2
+        },
+        {
+          "name": "Physics AR Charts",
+          "image": "labs/ar-vr-lab/physics-chart.webp",
+          "whatItIs": "Interactive charts on electricity, Ohm's law, motion graphs, sound, magnets, gravity and more.",
+          "howItWorks": "Scanning a chart opens a 3D experiment that students can move, rotate and run.",
+          "use": "Makes abstract physics visible and experimental.",
+          "trainingDay": 2
+        },
+        {
+          "name": "Chemistry AR Charts",
+          "image": "labs/ar-vr-lab/chemistry-chart.webp",
+          "whatItIs": "Interactive charts on the periodic table, pH scale, atomic structure, states of matter and chemical reactions.",
+          "howItWorks": "Scanning a chart shows the reaction or structure unfolding in 3D.",
+          "use": "Shows what happens at the level of atoms and molecules.",
+          "trainingDay": 2
+        },
+        {
+          "name": "Biology AR Charts",
+          "image": "labs/ar-vr-lab/biology-chart.webp",
+          "whatItIs": "Interactive charts on human anatomy, life cycles, plants, cells, the food pyramid and the human eye.",
+          "howItWorks": "Scanning a chart opens detailed 3D models students can explore part by part.",
+          "use": "Brings body systems and living processes to life.",
+          "trainingDay": 2
+        },
+        {
+          "name": "AR Flashcards",
+          "image": "labs/ar-vr-lab/ar-flashcards.webp",
+          "whatItIs": "Alphabet, Varnamala, number, and shapes & colours cards for young learners.",
+          "howItWorks": "Scanning a card shows a 3D model on it with narration and music.",
+          "use": "Builds early literacy and numeracy through play.",
+          "trainingDay": 2
+        },
+        {
+          "name": "AR Operator Cards",
+          "image": "labs/ar-vr-lab/ar-operator-cards.webp",
+          "whatItIs": "Number and maths-operator cards.",
+          "howItWorks": "Scan a sum (for example 2 + 1): the quiz mode offers answer choices and the calculator mode shows the result.",
+          "use": "Makes arithmetic practice interactive.",
+          "trainingDay": 2
+        },
+        {
+          "name": "AR World Globe",
+          "image": "labs/ar-vr-lab/ar-globe.webp",
+          "whatItIs": "A globe that comes alive with animals, cultures, monuments, inventions, maps and cuisines.",
+          "howItWorks": "Scanning the globe with the app shows 3D content, facts, quizzes and puzzles; a passport and stamp add to the fun.",
+          "use": "Makes geography and general knowledge exploratory.",
+          "trainingDay": 3
+        },
+        {
+          "name": "AR Mars Globe",
+          "image": "labs/ar-vr-lab/mars-globe.webp",
+          "whatItIs": "A Mars globe with Martian landforms, missions and spacecraft.",
+          "howItWorks": "The app shows each landform and mission in 3D with launch details and discoveries.",
+          "use": "Sparks interest in space science and exploration.",
+          "trainingDay": 3
+        },
+        {
+          "name": "AR Maps",
+          "image": "labs/ar-vr-lab/ar-maps.webp",
+          "whatItIs": "World and India maps that work with an AR app.",
+          "howItWorks": "Scanning a map shows facts on countries, flags, states, capitals, monuments, wildlife and rivers.",
+          "use": "Turns map reading into discovery.",
+          "trainingDay": 3
+        }
+      ],
+      "learningOutcomes": [
+        "Understand science concepts through immersive, NCERT-aligned 3D lessons",
+        "Visualise experiments such as Ohm's law, motion graphs and chemical reactions with AR charts",
+        "Explore human anatomy, cells and life cycles with interactive 3D models",
+        "Experience monuments and a space mission through virtual tours",
+        "Learn and follow road-safety rules through VR scenarios",
+        "Learn alphabets, Varnamala, numbers, shapes and colours with AR flashcards",
+        "Practise arithmetic with AR quiz and calculator cards",
+        "Locate countries, states, monuments and wildlife using AR globes and maps",
+        "Learn comfortably in Hindi or English"
+      ],
+      "images": [
+        "labs/ar-vr-lab/lab-1.webp",
+        "labs/ar-vr-lab/lab-2.webp",
+        "labs/ar-vr-lab/lab-3.webp",
+        "labs/ar-vr-lab/lab-4.webp"
+      ],
+      "whyTitle": "Learning students can step into",
+      "galleryTitle": "AR and VR in action",
+      "gallerySub": "Science charts, textbook pages and globes come alive on the tablet, while VR takes the class to places and missions.",
+      "arCharts": [
+        "labs/ar-vr-lab/ar-solar.webp",
+        "labs/ar-vr-lab/ar-electric.webp",
+        "labs/ar-vr-lab/ar-bio-chart.webp",
+        "labs/ar-vr-lab/ar-physics-chart.webp",
+        "labs/ar-vr-lab/ar-globe.webp",
+        "labs/ar-vr-lab/vr-content.webp",
+        "labs/ar-vr-lab/vr-tour.webp",
+        "labs/ar-vr-lab/ncert-ar.webp",
+        "labs/ar-vr-lab/teacher-laptop.webp",
+        "labs/ar-vr-lab/teacher-app-class.webp"
       ]
     }
   ]

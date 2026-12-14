@@ -111,7 +111,7 @@ function buildSlides(lab: Lab, openKit: (k: Kit) => void, openForm: () => void):
       <Frame>
         <div className="grid h-full grid-cols-[1fr_640px] gap-14">
           <div>
-            <SlideTitle eyebrow="Why this lab" title="Bringing the universe into the classroom" />
+            <SlideTitle eyebrow="Why this lab" title={lab.whyTitle ?? `Why the ${lab.name}`} />
             <p className="mt-6 text-[22px] leading-[1.6] text-white/75">{lab.fullDescription}</p>
           </div>
           <div className="grid content-center gap-4">
@@ -204,9 +204,9 @@ function buildSlides(lab: Lab, openKit: (k: Kit) => void, openForm: () => void):
 
   // 8. AR charts
   if (lab.arCharts?.length) s.push({
-    section: 'Inside the lab', title: 'AR charts', body: (
+    section: 'Inside the lab', title: lab.galleryTitle ?? 'In the lab', body: (
       <Frame>
-        <SlideTitle eyebrow="Inside the lab" title="AR charts that come alive in 3D" sub="Point the tablet at a chart and the planet, mission or monument appears in 3D with narration." />
+        <SlideTitle eyebrow="Inside the lab" title={lab.galleryTitle ?? "In the lab"} sub={lab.gallerySub} />
         <div className="mt-8 grid grid-cols-5 gap-3">
           {lab.arCharts.slice(0, 15).map((src) => <img key={src} src={src} alt="" className="h-[150px] w-full rounded-2xl object-cover ring-1 ring-white/10" />)}
         </div>

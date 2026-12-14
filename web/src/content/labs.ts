@@ -34,6 +34,11 @@ export type Lab = {
   learningOutcomes?: string[]
   images: string[]
   arCharts?: string[]
+  /** Id of the matching lab in company.ts → solutions (hides its "coming soon" card). */
+  solutionId?: string
+  whyTitle?: string
+  galleryTitle?: string
+  gallerySub?: string
 }
 
 export const labs = (data as unknown as { labs: Lab[] }).labs

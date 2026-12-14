@@ -5,11 +5,11 @@ import { labs } from '../content/labs'
 import { Icon } from '../lib/icons'
 import { demoHref, presentHref, startPresentation } from '../lib/route'
 
-/** Lab categories that already have a live demo are hidden from the "coming soon" list. */
-const covered = new Set(['astronomy'])
 
 export function DemoList() {
   useEffect(() => { document.title = 'Lab Demos — Robokart' }, [])
+  // Lab categories that already have a live demo (labs.json → solutionId) are hidden from the "coming soon" list.
+  const covered = new Set(labs.map((l) => l.solutionId))
   const upcoming = solutions.filter((s) => !covered.has(s.id))
 
   return (

@@ -290,7 +290,7 @@ export function HowItWorksTab({ lab }: { lab: Lab }) {
 
       {lab.arCharts && lab.arCharts.length > 0 && (
         <>
-          <h3 className="mt-16 text-2xl font-semibold">AR charts in the lab</h3>
+          <h3 className="mt-16 text-2xl font-semibold">{lab.galleryTitle ?? "In the lab"}</h3>
           <div className="no-scrollbar mt-5 flex gap-3 overflow-x-auto pb-2">
             {lab.arCharts.map((src) => <img key={src} src={src} alt="" loading="lazy" className="h-40 shrink-0 rounded-xl border border-line object-cover" />)}
           </div>
