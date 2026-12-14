@@ -128,7 +128,7 @@ arvr = {
     'boqGroups': [AV_VR, AV_AR, AV_IT],
     'boq': arvr_boq,
     'installations': [
-        {'client': '[CLIENT NAME NEEDED] — AR & VR Lab featured in our lab film', 'city': '[CITY NEEDED]', 'state': '[STATE NEEDED]', 'year': '[YEAR NEEDED]',
+        {'client': 'AR & VR Lab — Silvassa (featured in our lab film)', 'city': 'Silvassa', 'state': 'Dadra & Nagar Haveli and Daman & Diu', 'year': '[YEAR NEEDED]',
          'labs': '[LAB COUNT NEEDED]', 'photo': A('lab-2')},
         {'client': 'Madhya Pradesh schools — Robotics & AR/VR Labs', 'city': '[CITY NEEDED]', 'state': 'Madhya Pradesh', 'year': '[YEAR NEEDED]',
          'labs': '[LAB COUNT NEEDED]', 'photo': ''},
