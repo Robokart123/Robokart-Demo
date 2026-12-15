@@ -39,6 +39,29 @@ export default function App() {
     if (!(before.view === 'lab' && route.view === 'lab' && before.labId === route.labId)) window.scrollTo({ top: 0 })
   }, [route])
 
+  // Home page: Page Up / Page Down snap to the previous / next section (also works with presentation clickers).
+  useEffect(() => {
+    if (route.view !== 'home') return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'PageDown' && e.key !== 'PageUp') return
+      if (/INPUT|TEXTAREA|SELECT/.test((e.target as HTMLElement).tagName)) return
+      const header = 96
+      const tops = [...document.querySelectorAll<HTMLElement>('main > section, main > div > section, footer')]
+        .map((el) => {
+          if (el.id === 'top') return 0
+          const pad = Math.min(parseFloat(getComputedStyle(el).paddingTop) || 0, 96)
+          return Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY + pad - header - 16))
+        })
+        .sort((x, y) => x - y)
+      const y = window.scrollY
+      const target = e.key === 'PageDown' ? tops.find((t) => t > y + 8) : [...tops].reverse().find((t) => t < y - 8)
+      e.preventDefault()
+      window.scrollTo({ top: target ?? (e.key === 'PageDown' ? document.body.scrollHeight : 0), behavior: 'smooth' })
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [route.view])
+
   if (route.view === 'present') {
     return <MotionConfig reducedMotion="user"><Presentation labId={route.labId} slide={route.slide} /></MotionConfig>
   }

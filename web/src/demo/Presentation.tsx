@@ -40,48 +40,58 @@ function Frame({ children, className }: { children: ReactNode; className?: strin
 /** Cover + videos in one slide: the lab name shows first, then after 2 s the videos start playing behind it, one after another. */
 function CoverVideoSlide({ lab }: { lab: Lab }) {
   const ready = lab.videos.filter((v) => v.url && !/youtu/.test(v.url))
-  const [playing, setPlaying] = useState(false)
+  const [started, setStarted] = useState(false) // 1 s after the slide opens
+  const [visible, setVisible] = useState(false) // first frame is actually playing
   const [i, setI] = useState(0)
   const [muted, setMuted] = useState(true)
+  const first = useRef<HTMLVideoElement>(null)
   const cur = ready[i]
+  const playing = started && visible
   useEffect(() => {
     if (!ready.length) return
-    const t = setTimeout(() => setPlaying(true), 2000)
+    const t = setTimeout(() => setStarted(true), 1000)
     return () => clearTimeout(t)
   }, [ready.length])
+  // The first clip is loaded behind the cover straight away, then started after 1 s, so it fades in with no black flash.
+  useEffect(() => { if (started) void first.current?.play().catch(() => setVisible(true)) }, [started])
   const next = () => setI((k) => (k + 1) % ready.length) // play every clip in turn, then start again
+  const EASE = [0.65, 0, 0.35, 1] as const
+  const T = { duration: 1.6, ease: EASE }
 
   return (
     <div className="absolute inset-0 overflow-hidden">
-      <img src={lab.thumbnail} alt="" className="absolute inset-0 h-full w-full object-cover" />
-      <AnimatePresence>
-        {playing && cur && (
-          <motion.video key={cur.url} src={cur.url} poster={cur.poster} autoPlay muted={muted} playsInline loop={ready.length === 1} onEnded={next}
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.8 }}
-            className="absolute inset-0 h-full w-full bg-black object-cover" />
+      <motion.img src={lab.thumbnail} alt="" className="absolute inset-0 h-full w-full object-cover"
+        animate={{ scale: playing ? 1.06 : 1 }} transition={{ duration: 2.4, ease: EASE }} />
+      <AnimatePresence initial={false}>
+        {cur && (
+          <motion.video key={cur.url} ref={i === 0 ? first : undefined} src={cur.url} preload="auto" muted={muted} playsInline
+            autoPlay={i !== 0 || visible} loop={ready.length === 1} onEnded={next}
+            onPlaying={() => setVisible(true)}
+            initial={{ opacity: 0 }} animate={{ opacity: playing ? 1 : 0 }} exit={{ opacity: 0 }} transition={T}
+            className="absolute inset-0 h-full w-full object-cover" />
         )}
       </AnimatePresence>
       <motion.div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/10"
-        animate={{ opacity: playing ? 0 : 1 }} transition={{ duration: 0.9 }} />
+        initial={false} animate={{ opacity: playing ? 0 : 1 }} transition={T} />
       <motion.div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-black/40"
-        initial={{ opacity: 0 }} animate={{ opacity: playing ? 1 : 0 }} transition={{ duration: 0.9 }} />
+        initial={false} animate={{ opacity: playing ? 1 : 0 }} transition={T} />
       <div className="absolute left-[90px] top-[80px]"><img src="brand/robokart-logo-light.png" alt="Robokart" className="h-[64px] w-auto" /></div>
 
       {/* Title: large at first, then moves into a compact lower-left label while the videos play */}
       <motion.div className="absolute left-[90px] max-w-[860px] origin-bottom-left" initial={false}
-        animate={playing ? { bottom: 250, scale: 0.55 } : { bottom: 150, scale: 1 }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}>
+        animate={playing ? { bottom: 250, scale: 0.55 } : { bottom: 150, scale: 1 }} transition={T}>
         <p className="text-[17px] font-bold uppercase tracking-[0.3em] text-mint">{lab.category} · Lab demo</p>
         <h1 className="mt-5 flex items-center gap-6 font-display text-[104px] font-semibold leading-none text-white [text-shadow:0_4px_30px_rgba(0,0,0,0.5)]">
           <span className="grid h-[104px] w-[104px] shrink-0 place-items-center rounded-[28px] bg-brand-gradient"><Icon name={lab.icon} className="h-14 w-14" /></span>
           {lab.name}
         </h1>
-        <motion.p className="mt-7 text-[26px] leading-snug text-white/80" animate={{ opacity: playing ? 0 : 1 }}>{lab.shortDescription}</motion.p>
+        <motion.p className="mt-7 text-[26px] leading-snug text-white/80" initial={false} animate={{ opacity: playing ? 0 : 1 }} transition={{ duration: 0.8, ease: EASE }}>{lab.shortDescription}</motion.p>
       </motion.div>
 
       <AnimatePresence>
         {playing && cur && (
           <motion.div className="absolute inset-x-[90px] bottom-[120px] flex items-end justify-between gap-8"
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.6, delay: 0.3 }}>
+            initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 1.1, delay: 0.7, ease: EASE }}>
             <div className="min-w-0 max-w-[620px]">
               <p className="text-[26px] font-semibold text-white">{cur.title}</p>
               <p className="mt-1 text-[18px] leading-snug text-white/75">{cur.description}</p>
