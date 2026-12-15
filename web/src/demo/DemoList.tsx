@@ -8,6 +8,24 @@ import { demoHref, presentHref, startPresentation } from '../lib/route'
 
 export function DemoList() {
   useEffect(() => { document.title = 'Lab Demos — Robokart' }, [])
+
+  // Page Up / Page Down move one row of lab cards at a time (also works with presentation clickers).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'PageDown' && e.key !== 'PageUp') return
+      if (/INPUT|TEXTAREA|SELECT/.test((e.target as HTMLElement).tagName)) return
+      const offset = 96 // sticky header
+      const tops = [0, ...new Set([...document.querySelectorAll<HTMLElement>('[data-demo-row]')]
+        .map((el) => Math.round(el.getBoundingClientRect().top + window.scrollY - offset)))].sort((a, b) => a - b)
+      const y = window.scrollY
+      const target = e.key === 'PageDown' ? tops.find((t) => t > y + 4) : [...tops].reverse().find((t) => t < y - 4)
+      if (target === undefined) return
+      e.preventDefault()
+      window.scrollTo({ top: target, behavior: 'smooth' })
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
   // Lab categories that already have a live demo (labs.json → solutionId) are hidden from the "coming soon" list.
   const covered = new Set(labs.map((l) => l.solutionId))
   const upcoming = solutions.filter((s) => !covered.has(s.id))
@@ -38,7 +56,7 @@ export function DemoList() {
 
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {labs.map((l) => (
-            <li key={l.id}>
+            <li key={l.id} data-demo-row>
               <div className="glow tile card group flex h-full flex-col overflow-hidden !p-0">
                 <a href={presentHref(l.id)} onClick={(e) => { e.preventDefault(); startPresentation(l.id) }} aria-label={`Start the ${l.name} demo`} className="relative block aspect-[16/10] overflow-hidden">
                   <img src={l.thumbnail} alt={`${l.name} set up in a school`} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
@@ -61,7 +79,7 @@ export function DemoList() {
             </li>
           ))}
           {upcoming.map((s) => (
-            <li key={s.id} className="tile card group flex flex-col overflow-hidden !p-0">
+            <li key={s.id} data-demo-row className="tile card group flex flex-col overflow-hidden !p-0">
               <div className="relative aspect-[16/10] overflow-hidden">
                 <img src={img(s.photos[0].src)} alt={s.photos[0].alt} loading="lazy"
                   className="h-full w-full object-cover grayscale-[35%] transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />

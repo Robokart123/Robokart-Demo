@@ -30,8 +30,13 @@ export function Footer() {
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">Get in touch</p>
             <ul className="mt-5 space-y-3 text-fg/80">
-              <li><a href={`mailto:${company.enquiryEmail}`} className="flex items-center gap-2 transition hover:text-brand"><Mail className="h-4 w-4" />{company.enquiryEmail}</a></li>
-              {company.contacts.map((c) => <li key={c.phone}><a href={telHref(c.phone)} className="flex items-center gap-2 transition hover:text-brand"><Phone className="h-4 w-4" />{c.phone}</a></li>)}
+              {company.contacts.map((c) => (
+                <li key={c.phone}>
+                  <p className="text-xs font-semibold text-muted">{c.label}</p>
+                  <a href={telHref(c.phone)} className="mt-1 flex items-center gap-2 transition hover:text-brand"><Phone className="h-4 w-4" />{c.phone}</a>
+                  {c.email && <a href={`mailto:${c.email}`} className="mt-0.5 flex items-center gap-2 transition hover:text-brand"><Mail className="h-4 w-4" />{c.email}</a>}
+                </li>
+              ))}
               <li className="flex gap-2"><MapPin className="mt-1 h-4 w-4 shrink-0" /><span>{company.address.lines.join(', ')}</span></li>
             </ul>
             <a href="#contact" data-ripple className="btn btn-primary group mt-6 !py-2.5">

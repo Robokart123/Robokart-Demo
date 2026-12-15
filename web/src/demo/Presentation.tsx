@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   CalendarCheck, ChevronLeft, ChevronRight, Expand, GraduationCap, List, Mail, MapPin, MessageCircle,
-  Minimize, Phone, Play, Target, Users, X,
+  Minimize, Phone, Target, Users, Volume2, VolumeX, X,
 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { company } from '../content/company'
@@ -37,42 +37,71 @@ function Frame({ children, className }: { children: ReactNode; className?: strin
 
 /* ------------------------------------------------------------------ video slide */
 
-function VideoSlide({ lab }: { lab: Lab }) {
-  const ready = lab.videos.filter((v) => v.url)
+/** Cover + videos in one slide: the lab name shows first, then after 2 s the videos start playing behind it, one after another. */
+function CoverVideoSlide({ lab }: { lab: Lab }) {
+  const ready = lab.videos.filter((v) => v.url && !/youtu/.test(v.url))
+  const [playing, setPlaying] = useState(false)
   const [i, setI] = useState(0)
-  const next = () => setI((k) => (k + 1) % ready.length) // play every clip in turn, then start again
+  const [muted, setMuted] = useState(true)
   const cur = ready[i]
-  const yt = cur?.url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/)?.[1]
+  useEffect(() => {
+    if (!ready.length) return
+    const t = setTimeout(() => setPlaying(true), 2000)
+    return () => clearTimeout(t)
+  }, [ready.length])
+  const next = () => setI((k) => (k + 1) % ready.length) // play every clip in turn, then start again
+
   return (
-    <Frame>
-      <SlideTitle eyebrow="See it in action" title={`${lab.name} — in our schools`} />
-      <div className="mt-8 grid grid-cols-[1000px_1fr] gap-7">
-        <div className="relative h-[562px] overflow-hidden rounded-[28px] bg-black ring-1 ring-white/10">
-          {cur ? (yt
-            ? <iframe title={cur.title} src={`https://www.youtube-nocookie.com/embed/${yt}?rel=0&autoplay=1&mute=1`} allow="autoplay; encrypted-media; fullscreen" className="h-full w-full" />
-            : <video key={cur.url} src={cur.url} poster={cur.poster} autoPlay muted loop={ready.length === 1} onEnded={next} playsInline controls className="h-full w-full object-cover" />)
-            : <div className="grid h-full place-items-center"><PhBadge label="VIDEO LINKS NEEDED" /></div>}
-          {cur && (
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-6 pt-16">
-              <p className="text-[24px] font-semibold text-white">{cur.title}</p>
-              <p className="text-[17px] text-white/70">{cur.description}</p>
+    <div className="absolute inset-0 overflow-hidden">
+      <img src={lab.thumbnail} alt="" className="absolute inset-0 h-full w-full object-cover" />
+      <AnimatePresence>
+        {playing && cur && (
+          <motion.video key={cur.url} src={cur.url} poster={cur.poster} autoPlay muted={muted} playsInline loop={ready.length === 1} onEnded={next}
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.8 }}
+            className="absolute inset-0 h-full w-full bg-black object-cover" />
+        )}
+      </AnimatePresence>
+      <motion.div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/10"
+        animate={{ opacity: playing ? 0 : 1 }} transition={{ duration: 0.9 }} />
+      <motion.div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-black/40"
+        initial={{ opacity: 0 }} animate={{ opacity: playing ? 1 : 0 }} transition={{ duration: 0.9 }} />
+      <div className="absolute left-[90px] top-[80px]"><img src="brand/robokart-logo-light.png" alt="Robokart" className="h-[64px] w-auto" /></div>
+
+      {/* Title: large at first, then moves into a compact lower-left label while the videos play */}
+      <motion.div className="absolute left-[90px] max-w-[860px] origin-bottom-left" initial={false}
+        animate={playing ? { bottom: 250, scale: 0.55 } : { bottom: 150, scale: 1 }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}>
+        <p className="text-[17px] font-bold uppercase tracking-[0.3em] text-mint">{lab.category} · Lab demo</p>
+        <h1 className="mt-5 flex items-center gap-6 font-display text-[104px] font-semibold leading-none text-white [text-shadow:0_4px_30px_rgba(0,0,0,0.5)]">
+          <span className="grid h-[104px] w-[104px] shrink-0 place-items-center rounded-[28px] bg-brand-gradient"><Icon name={lab.icon} className="h-14 w-14" /></span>
+          {lab.name}
+        </h1>
+        <motion.p className="mt-7 text-[26px] leading-snug text-white/80" animate={{ opacity: playing ? 0 : 1 }}>{lab.shortDescription}</motion.p>
+      </motion.div>
+
+      <AnimatePresence>
+        {playing && cur && (
+          <motion.div className="absolute inset-x-[90px] bottom-[120px] flex items-end justify-between gap-8"
+            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.6, delay: 0.3 }}>
+            <div className="min-w-0 max-w-[620px]">
+              <p className="text-[26px] font-semibold text-white">{cur.title}</p>
+              <p className="mt-1 text-[18px] leading-snug text-white/75">{cur.description}</p>
+              <button onClick={() => setMuted((m) => !m)} className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-[16px] font-semibold text-white backdrop-blur transition hover:bg-white/25">
+                {muted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />} {muted ? 'Sound off' : 'Sound on'}
+              </button>
             </div>
-          )}
-        </div>
-        <div className="no-scrollbar flex h-[562px] flex-col gap-2.5 overflow-y-auto">
-          {ready.map((v, k) => (
-            <button key={v.url} onClick={() => setI(k)}
-              className={cn('flex items-center gap-4 rounded-2xl p-2.5 text-left transition', k === i ? 'bg-white/15 ring-2 ring-mint' : 'bg-white/5 hover:bg-white/10')}>
-              <span className="relative h-[58px] w-[104px] shrink-0 overflow-hidden rounded-xl bg-white/10">
-                {v.poster && <img src={v.poster} alt="" className="h-full w-full object-cover" />}
-                <Play className="absolute bottom-1.5 left-1.5 h-4 w-4 text-white" fill="currentColor" />
-              </span>
-              <span className="text-[17px] font-semibold leading-snug text-white">{v.title}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-    </Frame>
+            <div className="flex shrink-0 gap-2.5">
+              {ready.map((v, k) => (
+                <button key={v.url} onClick={() => setI(k)} title={v.title} aria-label={`Play: ${v.title}`}
+                  className={cn('relative h-[74px] w-[124px] overflow-hidden rounded-xl transition', k === i ? 'ring-[3px] ring-mint' : 'opacity-70 ring-1 ring-white/30 hover:opacity-100')}>
+                  {v.poster && <img src={v.poster} alt="" className="h-full w-full object-cover" />}
+                  {k === i && <span className="absolute inset-x-0 bottom-0 h-1 bg-mint" />}
+                </button>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   )
 }
 
@@ -82,27 +111,8 @@ function buildSlides(lab: Lab, openKit: (k: Kit) => void, openForm: () => void):
   const s: Slide[] = []
   const wa = `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(`Hello Robokart, I'd like a live demo of the ${lab.name}.`)}`
 
-  // 1. Cover
-  s.push({
-    section: 'Introduction', title: lab.name, body: (
-      <div className="absolute inset-0">
-        <img src={lab.thumbnail} alt="" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/10" />
-        <div className="absolute left-[90px] top-[80px]"><img src="brand/robokart-logo-light.png" alt="Robokart" className="h-[64px] w-auto" /></div>
-        <div className="absolute bottom-[150px] left-[90px] max-w-[860px]">
-          <p className="text-[17px] font-bold uppercase tracking-[0.3em] text-mint">{lab.category} · Lab demo</p>
-          <h1 className="mt-5 flex items-center gap-6 font-display text-[104px] font-semibold leading-none text-white">
-            <span className="grid h-[104px] w-[104px] shrink-0 place-items-center rounded-[28px] bg-brand-gradient"><Icon name={lab.icon} className="h-14 w-14" /></span>
-            {lab.name}
-          </h1>
-          <p className="mt-7 text-[26px] leading-snug text-white/80">{lab.shortDescription}</p>
-        </div>
-      </div>
-    ),
-  })
-
-  // 2. Video
-  if (lab.videos.length) s.push({ section: 'Videos', title: 'See it in action', body: <VideoSlide lab={lab} /> })
+  // 1. Cover — the lab name, then its videos play in the same slide
+  s.push({ section: 'Introduction', title: lab.name, body: <CoverVideoSlide lab={lab} /> })
 
   // 3. Why this lab
   const why = lab.features.slice(0, 4)
@@ -364,7 +374,8 @@ export function Presentation({ labId, slide }: { labId: string; slide: number })
     const on = () => setFull(!!document.fullscreenElement)
     document.addEventListener('fullscreenchange', on)
     document.body.style.overflow = 'hidden'
-    return () => { document.removeEventListener('fullscreenchange', on); document.body.style.overflow = '' }
+    document.documentElement.style.overscrollBehavior = 'none' // stop Mac/iOS two-finger swipe from navigating back
+    return () => { document.removeEventListener('fullscreenchange', on); document.body.style.overflow = ''; document.documentElement.style.overscrollBehavior = '' }
   }, [])
 
   useEffect(() => { if (lab && cur) document.title = `${cur.title} — ${lab.name} — Robokart` }, [lab, cur])
@@ -384,8 +395,30 @@ export function Presentation({ labId, slide }: { labId: string; slide: number })
     return () => window.removeEventListener('keydown', onKey)
   }, [go, i, n, kit, menu, form])
 
-  // Swipe on touch screens
-  const touch = useRef<number | null>(null)
+  // Swipe on touch screens (iPhone, iPad, Android) — horizontal only
+  const touch = useRef<{ x: number; y: number } | null>(null)
+
+  // Two-finger swipe on a Mac trackpad / Magic Mouse (arrives as horizontal wheel events)
+  const swipe = useRef({ acc: 0, lockedUntil: 0, last: 0 })
+  useEffect(() => {
+    const onWheel = (e: WheelEvent) => {
+      if (form || kit || menu) return
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return
+      e.preventDefault()
+      const sw = swipe.current, now = performance.now()
+      if (now - sw.last > 250) sw.acc = 0 // a new gesture
+      sw.last = now
+      if (now < sw.lockedUntil) return // ignore the rest of this swipe (and its momentum)
+      sw.acc += e.deltaX
+      if (Math.abs(sw.acc) > 60) {
+        go(i + (sw.acc > 0 ? 1 : -1))
+        sw.acc = 0
+        sw.lockedUntil = now + 800 // one slide per swipe
+      }
+    }
+    window.addEventListener('wheel', onWheel, { passive: false })
+    return () => window.removeEventListener('wheel', onWheel)
+  }, [go, i, form, kit, menu])
 
   if (!lab) {
     return (
@@ -399,8 +432,14 @@ export function Presentation({ labId, slide }: { labId: string; slide: number })
 
   return (
     <div className="fixed inset-0 z-[100] select-none overflow-hidden bg-[#050915] text-white"
-      onTouchStart={(e) => { touch.current = e.touches[0].clientX }}
-      onTouchEnd={(e) => { if (touch.current === null) return; const d = e.changedTouches[0].clientX - touch.current; if (Math.abs(d) > 60) go(i + (d < 0 ? 1 : -1)); touch.current = null }}>
+      style={{ touchAction: 'pan-y pinch-zoom' }}
+      onTouchStart={(e) => { if (e.touches.length === 1) touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY } }}
+      onTouchEnd={(e) => {
+        const t = touch.current; touch.current = null
+        if (!t || form || kit || menu) return
+        const dx = e.changedTouches[0].clientX - t.x, dy = e.changedTouches[0].clientY - t.y
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(i + (dx < 0 ? 1 : -1))
+      }}>
 
       {/* Stage */}
       <div className="absolute left-1/2 top-1/2" style={{ width: W, height: H, transform: `translate(-50%, -50%) scale(${scale})` }}>

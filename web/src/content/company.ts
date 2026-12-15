@@ -32,16 +32,16 @@ export const company = {
       email: 'abhishek@robokart.com',
     },
     {
-      label: 'HR',
+      label: 'Job enquiries',
       person: 'Vaidehi Rane',
       phone: '+91 72080 15525',
-      email: '',
+      email: 'hr@robokart.com',
     },
     {
-      label: 'Operation support',
+      label: 'Operations enquiries',
       person: 'Ankita Maral',
       phone: '+91 95031 34540',
-      email: '',
+      email: 'ankita@robokart.com',
     },
   ],
   /** Number used for the floating WhatsApp button (digits only, with country code). */

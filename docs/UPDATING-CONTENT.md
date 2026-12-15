@@ -74,7 +74,7 @@ These come straight from the source documents but differ between them, or are mi
    the deck says "Gujarat: training across **481 colleges**, completed in 2 months, 4.6/5". The site shows the 962 figure under
    Achievements and the Gujarat 481 figure as a project. If these are the same programme, remove one.
 3. **"2000+ Schools in 45 days"** (brochure) — the brochure doesn't say what was done in 45 days, so the site shows it as written.
-4. **Phone numbers** — Business enquiries: Abhishek Rane, +91 91525 58593; HR: Vaidehi Rane, +91 72080 15525; Operation support: Ankita Maral, +91 95031 34540.
+4. **Contacts** — Business enquiries: Abhishek Rane, +91 91525 58593, abhishek@robokart.com; Job enquiries: Vaidehi Rane, +91 72080 15525, hr@robokart.com; Operations enquiries: Ankita Maral, +91 95031 34540, ankita@robokart.com.
    The WhatsApp button uses 91525 58593 — confirm that number is on WhatsApp.
 5. **Client list** — the brochure labels two different logos "North West Education". The site shows the first one only; the
    second emblem is saved as `web/public/clients/delhi-education.webp` if you want to add it with the correct name.
