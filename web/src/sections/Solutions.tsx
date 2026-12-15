@@ -144,7 +144,7 @@ export function Solutions() {
       <div className="grid-bg absolute inset-0 -z-10 [mask-image:linear-gradient(transparent,black_20%,black_80%,transparent)]" />
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <SectionHeading eyebrow="Our labs" title={<>From ideation to execution lab, <span className="text-gradient">we handle it all.</span></>}
+          <SectionHeading eyebrow="Our labs" title={<>From ideation to execution, <span className="text-gradient">we handle it all.</span></>}
             lead="Each solution comes with equipment, curriculum and training. Hover to see the labs in action — click to explore." />
         </div>
 
