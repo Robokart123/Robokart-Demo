@@ -77,12 +77,12 @@ export function Contact() {
   const input = 'w-full rounded-xl border bg-surface-2/60 px-4 py-3 text-fg outline-none transition duration-300 placeholder:text-muted/60 hover:border-brand/40 focus:-translate-y-0.5 focus:border-brand focus:bg-surface focus:ring-4 focus:ring-brand/15'
 
   return (
-    <section id="contact" className="relative overflow-hidden py-24 sm:py-32">
+    <section id="contact" className="relative overflow-hidden py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeading eyebrow="Contact us" title={<>Let’s plan your <span className="text-gradient">next lab.</span></>}
           lead="Tell us about your schools, budget or tender. Our team will get back to you with the right solution." />
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="mt-10 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
           {/* Details */}
           <div>
             <div className="glow relative flex h-full flex-col overflow-hidden rounded-[32px] border border-line bg-ink p-7 text-white sm:p-10" data-active="true">

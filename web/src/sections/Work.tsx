@@ -58,7 +58,7 @@ export function Work() {
   const pad = 'max(1.25rem, calc((100vw - 80rem) / 2 + 2rem))'
 
   return (
-    <section id="work" className="relative overflow-hidden py-24 sm:py-32">
+    <section id="work" className="relative overflow-hidden py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <SectionHeading eyebrow="Our work" title="Programmes delivered at the scale of a state." lead="Hover a project to watch it — click to open the full reel." />
@@ -74,7 +74,7 @@ export function Work() {
       </div>
 
       {/* Achievements */}
-      <div id="achievements" className="mx-auto mt-20 max-w-7xl scroll-mt-28 px-5 lg:px-8">
+      <div id="achievements" className="mx-auto mt-14 max-w-7xl scroll-mt-28 px-5 lg:px-8">
         <SectionHeading eyebrow="Achievements" title="Students who went on to build things." />
         <div className="mt-12 grid gap-4 lg:grid-cols-3">
           <div className="grid gap-4">
@@ -137,11 +137,11 @@ function TrainingCard({ t }: { t: typeof training.students & { metric?: string }
 
 export function Training() {
   return (
-    <section id="training" className="relative py-24 sm:py-32">
+    <section id="training" className="relative py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeading eyebrow="Training & curriculum" align="center" title="Equipment is the start. Training makes it work."
           lead="Our R&D team’s curriculum is delivered through regular online and offline sessions for both students and teachers." />
-        <div className="mt-14 grid gap-4 lg:grid-cols-2">
+        <div className="mt-10 grid gap-4 lg:grid-cols-2">
           <TrainingCard t={training.students} />
           <TrainingCard t={training.teachers} />
         </div>

@@ -12,7 +12,7 @@ import { cn } from '../lib/utils'
 
 export function Sectors() {
   return (
-    <section id="sectors" aria-labelledby="sectors-h" className="pb-24 sm:pb-32">
+    <section id="sectors" aria-labelledby="sectors-h" className="pb-12 sm:pb-16">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeading id="sectors-h" eyebrow="Who we serve" title="Built for public education — and the people who deliver it." />
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
@@ -35,11 +35,11 @@ export function Clients() {
   const half = Math.ceil(clients.length / 2)
   const rows = [clients.slice(0, half), clients.slice(half)]
   return (
-    <section id="clients" aria-labelledby="clients-h" className="overflow-hidden border-y border-line bg-surface/70 py-20 backdrop-blur-xl">
+    <section id="clients" aria-labelledby="clients-h" className="overflow-hidden border-y border-line bg-surface/70 py-12 sm:py-14 backdrop-blur-xl">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeading id="clients-h" align="center" eyebrow="Our clients" title="Trusted by governments and public institutions." />
       </div>
-      <div className="pause-on-hover mt-14 space-y-4 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
+      <div className="pause-on-hover mt-10 space-y-4 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
         {rows.map((r, ri) => (
           <div key={ri} className="flex overflow-hidden">
             <ul className={cn('flex shrink-0 gap-4 pr-4', ri ? 'animate-marquee-slow [animation-direction:reverse]' : 'animate-marquee-slow')}>
@@ -93,7 +93,7 @@ export function Gallery() {
   const shown = useMemo(() => (cat === 'All' ? gallery : cat === 'Videos' ? gallery.filter((g) => g.video) : gallery.filter((g) => g.cat === cat)), [cat])
   const items = shown.map((g) => ({ src: srcOf(g, true), alt: g.alt, video: g.video ? g.src : undefined }))
   return (
-    <section id="gallery" className="py-24 sm:py-32">
+    <section id="gallery" className="py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHeading eyebrow="Gallery" title="Inside Robokart labs." lead="Real labs, real classrooms, real students. Videos play on hover." />

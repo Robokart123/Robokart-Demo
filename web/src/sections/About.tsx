@@ -47,7 +47,7 @@ function FlipCard({ i, icon, title, text }: { i: number; icon: string; title: st
 
 export function About() {
   return (
-    <section id="about" className="relative py-24 sm:py-32">
+    <section id="about" className="relative py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="grid gap-4 lg:grid-cols-12 lg:grid-rows-[auto_auto]">
           <div className="card spotlight p-8 sm:p-10 lg:col-span-7 lg:row-span-2">
@@ -90,7 +90,7 @@ export function About() {
         </div>
 
         {/* Why it matters */}
-        <div className="mt-24">
+        <div className="mt-14">
           <SectionHeading eyebrow="Why it matters" title="Filling the gaps in how children learn." lead="Tap a card to see why each one matters." />
           <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {purpose.map((p, i) => <FlipCard key={p.title} i={i} {...p} />)}

@@ -140,7 +140,7 @@ export function Solutions() {
   const close = () => { setOpenId(null); lastBtn.current?.focus() }
 
   return (
-    <section id="solutions" className="relative py-24 sm:py-32">
+    <section id="solutions" className="relative py-12 sm:py-16">
       <div className="grid-bg absolute inset-0 -z-10 [mask-image:linear-gradient(transparent,black_20%,black_80%,transparent)]" />
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -148,7 +148,7 @@ export function Solutions() {
             lead="Each solution comes with equipment, curriculum and training. Hover to see the labs in action — click to explore." />
         </div>
 
-        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {withVideo.map((s) => <LabTile key={s.id} s={s} big onOpen={(el) => { lastBtn.current = el; setOpenId(s.id) }} />)}
           {rest.map((s) => <LabTile key={s.id} s={s} big={false} onOpen={(el) => { lastBtn.current = el; setOpenId(s.id) }} />)}
         </ul>

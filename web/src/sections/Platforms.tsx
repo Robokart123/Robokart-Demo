@@ -32,7 +32,7 @@ export function Platforms() {
   const p = platforms.find((x) => x.id === active)!
   const { open } = useLightbox()
   return (
-    <section id="platforms" className="relative overflow-hidden py-24 sm:py-32">
+    <section id="platforms" className="relative overflow-hidden py-12 sm:py-16">
       <div className="animate-aurora absolute left-1/2 top-10 -z-10 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-brand/15 blur-[140px]" />
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeading eyebrow="In-house technology" align="center"
