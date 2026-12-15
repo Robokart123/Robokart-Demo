@@ -1,4 +1,4 @@
-import { ArrowRight, Clock, FileText, MonitorPlay, PlayCircle, Wrench } from 'lucide-react'
+import { ArrowRight, FileText, MonitorPlay, PlayCircle, Wrench } from 'lucide-react'
 import { useEffect } from 'react'
 import { img, solutions } from '../content/company'
 import { labs } from '../content/labs'
@@ -66,9 +66,6 @@ export function DemoList() {
                 <img src={img(s.photos[0].src)} alt={s.photos[0].alt} loading="lazy"
                   className="h-full w-full object-cover grayscale-[35%] transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
                 <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-                <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-white backdrop-blur">
-                  <Clock className="h-3 w-3" /> Demo coming soon
-                </span>
                 <span className="absolute bottom-4 left-4 grid h-9 w-9 place-items-center rounded-xl bg-white/15 text-white backdrop-blur"><Icon name={s.icon} className="h-5 w-5" /></span>
               </div>
               <div className="flex flex-1 flex-col p-6">

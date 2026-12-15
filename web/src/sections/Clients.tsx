@@ -61,7 +61,7 @@ export function Clients() {
   )
 }
 
-const cats: ('All' | 'Videos' | GalleryCategory)[] = ['All', 'Videos', 'Labs', 'Students', 'Training', 'Milestones']
+const cats: ('All' | 'Videos' | GalleryCategory)[] = ['Videos', 'Labs', 'Students', 'Training', 'Milestones', 'All']
 type G = (typeof gallery)[number]
 const srcOf = (g: G, big: boolean) => (g.video ? poster(g.src) : big ? img(g.src) : imgSm(g.src))
 
@@ -88,7 +88,7 @@ function GalleryItem({ g, big, tall, onOpen }: { g: G; big: boolean; tall: boole
 }
 
 export function Gallery() {
-  const [cat, setCat] = useState<(typeof cats)[number]>('All')
+  const [cat, setCat] = useState<(typeof cats)[number]>('Videos')
   const { open } = useLightbox()
   const shown = useMemo(() => (cat === 'All' ? gallery : cat === 'Videos' ? gallery.filter((g) => g.video) : gallery.filter((g) => g.cat === cat)), [cat])
   const items = shown.map((g) => ({ src: srcOf(g, true), alt: g.alt, video: g.video ? g.src : undefined }))

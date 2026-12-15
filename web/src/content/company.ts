@@ -32,9 +32,15 @@ export const company = {
       email: 'abhishek@robokart.com',
     },
     {
-      label: 'Office',
-      person: 'Robokart, Mumbai',
-      phone: '+91 93263 75722',
+      label: 'HR',
+      person: 'Vaidehi Rane',
+      phone: '+91 72080 15525',
+      email: '',
+    },
+    {
+      label: 'Operation support',
+      person: 'Ankita Maral',
+      phone: '+91 95031 34540',
       email: '',
     },
   ],
@@ -58,11 +64,11 @@ export const company = {
 /** Headline figures — from the brochure ("About Us") and deck ("Milestones"). */
 export const stats = [
   { value: 2014, prefix: '', suffix: '', label: 'Year founded', plain: true },
-  { value: 15, prefix: '', suffix: 'L+', label: 'Students trained' },
-  { value: 9000, prefix: '', suffix: '+', label: 'Labs set up' },
+  { value: 20, prefix: '', suffix: 'L+', label: 'Students trained' },
+  { value: 10000, prefix: '', suffix: '+', label: 'Labs set up' },
   { value: 70, prefix: '', suffix: '+', label: 'Cities across India' },
-  { value: 4500, prefix: '', suffix: '+', label: 'Institutes covered, incl. IITs & NITs' },
-  { value: 1500, prefix: '', suffix: '+', label: 'Teachers trained' },
+  { value: 6500, prefix: '', suffix: '+', label: 'Institutes covered, incl. IITs & NITs' },
+  { value: 15000, prefix: '', suffix: '+', label: 'Teachers trained' },
 ]
 
 export const about = {
@@ -70,7 +76,7 @@ export const about = {
   paragraphs: [
     'Since 2014, Robokart has helped schools and institutions across India move from textbook theory to hands-on making. We set up learning labs in Robotics, STEM, 3D Printing, Drones, AI, IoT, AR and VR — and train the teachers and students who use them.',
     'Our R&D team of experts has developed a comprehensive curriculum, and we run regular online and offline training sessions and workshops to introduce teachers and students to new technology.',
-    'We work with State Governments, Municipal Corporations and private agencies, and our programmes have reached more than 4,500 institutes — including IITs, NITs, private universities and engineering colleges.',
+    'We work with State Governments, Municipal Corporations and private agencies, and our programmes have reached more than 6,500 institutes — including IITs, NITs, private universities and engineering colleges.',
   ],
   topics: ['Robotics', 'STEM', '3D Printing', 'Drones', 'AI', 'IoT', 'AR', 'VR'],
 }
@@ -525,7 +531,7 @@ export const training = {
   },
   teachers: {
     title: 'Teachers',
-    metric: '1500+',
+    metric: '15,000+',
     points: [
       'Trained in Robotics, STEM, AI & ML, AR & VR',
       'Lab safety, proper equipment use and emergency procedures',

@@ -123,11 +123,11 @@ export function Hero() {
             </div>
           </div>
           <div className="animate-float absolute -left-4 top-[14%] rounded-2xl border border-glass-line bg-glass px-4 py-3 shadow-xl backdrop-blur-xl sm:-left-10">
-            <p className="font-display text-3xl font-semibold">9000+</p>
+            <p className="font-display text-3xl font-semibold">10,000+</p>
             <p className="text-xs uppercase tracking-wider text-muted">labs set up</p>
           </div>
           <div className="animate-float absolute -right-3 bottom-[18%] rounded-2xl bg-brand-gradient px-4 py-3 text-white shadow-xl [animation-delay:-3s] sm:-right-8">
-            <p className="font-display text-3xl font-semibold">15L+</p>
+            <p className="font-display text-3xl font-semibold">20L+</p>
             <p className="text-xs uppercase tracking-wider text-white/85">students trained</p>
           </div>
         </div>

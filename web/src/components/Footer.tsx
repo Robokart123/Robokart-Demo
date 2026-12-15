@@ -39,10 +39,6 @@ export function Footer() {
             </a>
           </div>
         </div>
-        <div aria-hidden="true" className="pointer-events-none relative select-none overflow-hidden py-6">
-          <div className="absolute inset-x-[10%] inset-y-6 -z-10 rounded-full bg-brand-gradient opacity-15 blur-3xl" />
-          <p className="text-gradient-strong text-center font-display text-[18vw] font-semibold leading-[0.95] tracking-tighter lg:text-[13rem]">Robokart</p>
-        </div>
         <div className="flex flex-col items-center justify-between gap-3 border-t border-line py-6 text-sm text-muted sm:flex-row">
           <p>© {new Date().getFullYear()} Robokart. All rights reserved.</p>
           <p>Your Results · Your Privacy · Our Responsibility</p>
