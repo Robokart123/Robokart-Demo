@@ -63,7 +63,8 @@ export function About() {
           <div className="grid grid-cols-2 gap-4 lg:col-span-5">
             <div className="card flex min-h-[200px] flex-col overflow-hidden">
               <div className="relative min-h-[120px] flex-1 overflow-hidden">
-                <video src="video/robokart-logo-intro.mp4" poster="video/robokart-logo-intro.jpg" muted loop autoPlay playsInline aria-label="Robokart logo animation" className="absolute inset-0 h-full w-full object-cover" />
+                <video src="video/robokart-logo-intro-light.mp4" poster="video/robokart-logo-intro-light.jpg" muted loop autoPlay playsInline aria-label="Robokart logo animation" className="absolute inset-0 h-full w-full object-cover dark:hidden" />
+                <video src="video/robokart-logo-intro-dark.mp4" poster="video/robokart-logo-intro-dark.jpg" muted loop autoPlay playsInline aria-hidden="true" className="absolute inset-0 hidden h-full w-full object-cover dark:block" />
               </div>
               <div className="px-6 pb-5 pt-3">
                 <p className="font-display text-5xl font-semibold"><span className="text-gradient">{new Date().getFullYear() - company.founded}+</span></p>
