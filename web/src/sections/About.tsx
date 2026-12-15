@@ -61,10 +61,11 @@ export function About() {
           </div>
           <VideoTile video="astro-teacher" alt="Teacher-led activity in a Robokart astronomy lab" label="Astronomy lab · Uttar Pradesh" className="min-h-[260px] lg:col-span-5" />
           <div className="grid grid-cols-2 gap-4 lg:col-span-5">
-            <div className="card spotlight flex flex-col justify-end overflow-hidden p-6">
-              <span className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-brand-gradient opacity-20 blur-2xl" />
-              <p className="font-display text-5xl font-semibold"><span className="text-gradient">{new Date().getFullYear() - company.founded}+</span></p>
-              <p className="mt-1 text-sm text-muted">years since we started in {company.founded}</p>
+            <div className="card group flex min-h-[200px] flex-col justify-end overflow-hidden p-6">
+              <img src="images/students-robotics-kit-sm.webp" alt="Students assembling a robotics kit in a Robokart lab" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+              <span className="absolute inset-0 bg-gradient-to-t from-surface via-surface/85 to-surface/0" />
+              <p className="relative font-display text-5xl font-semibold"><span className="text-gradient">{new Date().getFullYear() - company.founded}+</span></p>
+              <p className="relative mt-1 text-sm text-muted">years since we started in {company.founded}</p>
             </div>
             <VideoTile video="park-floor" alt="Students playing a learning game at the BMC Science Park" label="Science Park · BMC" className="min-h-[200px]" />
           </div>
