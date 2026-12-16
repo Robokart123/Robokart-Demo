@@ -314,7 +314,7 @@ function buildSlides(lab: Lab, openKit: (k: Kit) => void, openForm: () => void):
   s.push({
     section: 'Book a demo', title: 'Book a live demo', body: (
       <div className="absolute inset-0">
-        <img src={lab.images[1] ?? lab.thumbnail} alt="" className="absolute inset-0 h-full w-full object-cover opacity-30" />
+        {lab.images[1] && <img src={lab.images[1]} alt="" className="absolute inset-0 h-full w-full object-cover opacity-30" />}
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/90 to-ink/60" />
         <div className="absolute inset-0 flex flex-col items-center justify-center px-[120px] pb-[60px] text-center">
           <CalendarCheck className="h-16 w-16 text-mint" />
