@@ -2695,6 +2695,343 @@
         "labs/science-park/exhibit-kid.webp",
         "labs/science-park/park-wide.webp"
       ]
+    },
+    {
+      "id": "science-math-lab",
+      "solutionId": "math-science",
+      "name": "Science & Math Lab",
+      "category": "Science & mathematics",
+      "icon": "FlaskConical",
+      "thumbnail": "labs/science-math-lab/lab-1.webp",
+      "shortDescription": "Hands-on science and maths kits that let students see, touch and test what they learn in class.",
+      "fullDescription": "The Science & Math Lab brings classroom concepts to life with hands-on kits. In science, students explore light, magnets, motion, electricity, heat and simple chemistry, and use interactive charts to see physics and the human body in 3D. In maths, they build formulas, fractions, shapes and volumes with their own hands, and younger children learn numbers and operations with counting tools and AR cards.",
+      "targetUsers": [
+        "Schools",
+        "Students",
+        "Teachers",
+        "School education departments"
+      ],
+      "features": [
+        {
+          "title": "Learning by doing",
+          "text": "Concepts from the syllabus become activities students carry out themselves."
+        },
+        {
+          "title": "Science you can see",
+          "text": "Light, magnets, motion, electricity and heat shown with real models and apparatus."
+        },
+        {
+          "title": "Maths you can touch",
+          "text": "Formulas, fractions, shapes and volumes turned into pieces students can hold."
+        },
+        {
+          "title": "Build working models",
+          "text": "Gears, motors, a periscope and a balloon car built by the students."
+        },
+        {
+          "title": "Interactive 3D charts",
+          "text": "Physics experiments and the human body explored in 3D on a tablet."
+        },
+        {
+          "title": "Early maths made fun",
+          "text": "Counting tools and AR cards for numbers and the four operations."
+        },
+        {
+          "title": "Real lab apparatus",
+          "text": "Glassware, heating and handling tools for safe, simple experiments."
+        },
+        {
+          "title": "Ready for the classroom",
+          "text": "Every kit is linked to a clear concept students meet in their textbooks."
+        }
+      ],
+      "subjects": [
+        {
+          "subject": "Physics",
+          "outcome": "Light, lenses and mirrors, magnets, motion, simple machines, waves and electricity."
+        },
+        {
+          "subject": "Chemistry",
+          "outcome": "Acids and bases, heating, evaporation and measuring liquids."
+        },
+        {
+          "subject": "Biology",
+          "outcome": "Human body systems in 3D and preparing leaf and stem sections."
+        },
+        {
+          "subject": "Mathematics",
+          "outcome": "Algebraic identities, fractions, geometry, area, volume and trigonometry."
+        },
+        {
+          "subject": "Early numeracy",
+          "outcome": "Counting, patterns, shapes and the four operations."
+        }
+      ],
+      "videos": [
+        {
+          "title": "Science & Math Lab — film",
+          "url": "",
+          "poster": "",
+          "description": "[VIDEO LINK NEEDED]"
+        }
+      ],
+      "boq": [],
+      "installations": [
+        {
+          "client": "[INSTALLATION DETAILS NEEDED]",
+          "city": "[CITY NEEDED]",
+          "state": "[STATE NEEDED]",
+          "year": "[YEAR NEEDED]",
+          "photo": "labs/science-math-lab/lab-2.webp"
+        }
+      ],
+      "howItWorks": [
+        {
+          "step": 1,
+          "title": "Supply & set-up",
+          "description": "Science and maths kits are delivered, set up and organised in the lab.",
+          "image": "labs/science-math-lab/lab-1.webp"
+        },
+        {
+          "step": 2,
+          "title": "Learn the concept",
+          "description": "Each kit is linked to one clear idea from the textbook.",
+          "image": "labs/science-math-lab/algebra-formula.webp"
+        },
+        {
+          "step": 3,
+          "title": "Do it hands-on",
+          "description": "Students build, measure and test the idea themselves.",
+          "image": "labs/science-math-lab/balloon-car.webp"
+        },
+        {
+          "step": 4,
+          "title": "See it in 3D",
+          "description": "Interactive charts and AR cards show the concept in 3D on a tablet.",
+          "image": "labs/science-math-lab/physics-chart.webp"
+        },
+        {
+          "step": 5,
+          "title": "Apply it",
+          "description": "Students use what they learned to explain and solve real problems.",
+          "image": "labs/science-math-lab/lab-2.webp"
+        }
+      ],
+      "training": [],
+      "equipment": [
+        {
+          "name": "Lenses, Mirrors & Prism",
+          "image": "labs/science-math-lab/optics.webp",
+          "whatItIs": "Magnifying glass, concave and convex lenses, concave and convex mirrors and a glass prism.",
+          "howItWorks": "Students shine light through lenses and the prism and onto mirrors, and watch how it bends, spreads and reflects.",
+          "use": "How a lens enlarges things, why vehicle mirrors show a wider view and how white light splits into colours.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Periscope Kit",
+          "image": "labs/science-math-lab/periscope.webp",
+          "whatItIs": "A wooden periscope that students build themselves with mirrors, following step-by-step instructions.",
+          "howItWorks": "Two angled mirrors bounce light around a corner so students can see over a wall.",
+          "use": "Reflection of light — the idea used in submarines.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Gears & Motor Model Set",
+          "image": "labs/science-math-lab/gears.webp",
+          "whatItIs": "Bricks, couplers, shafts, small and big gears, a brick plate and a geared motor box with battery holder.",
+          "howItWorks": "Students join the parts into working models and see the gear mechanism turn through the clear motor casing.",
+          "use": "Gears, speed and direction of turning, and how motors drive machines.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Magnets & Simple Machines",
+          "image": "labs/science-math-lab/magnet.webp",
+          "whatItIs": "Bar magnet, pulley with frame and rod, and a steel ball with hook for a pendulum.",
+          "howItWorks": "Students bring magnet poles together, lift loads with the pulley and swing the pendulum.",
+          "use": "Opposite poles attract and like poles repel; simple machines make lifting easier; how a pendulum swings.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Balloon Car",
+          "image": "labs/science-math-lab/balloon-car.webp",
+          "whatItIs": "A do-it-yourself car powered by a balloon.",
+          "howItWorks": "Air rushing out of the balloon pushes back, and the car moves forward.",
+          "use": "Newton's third law of motion — action and reaction.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Litmus Paper & Thermometer",
+          "image": "labs/science-math-lab/litmus.webp",
+          "whatItIs": "Universal indicator (pH) strips with a colour chart, and a laboratory thermometer.",
+          "howItWorks": "Students dip a strip into a liquid and match its colour to the chart, and read temperatures on the thermometer.",
+          "use": "Acids, bases and neutral liquids; measuring how hot or cold something is.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Conductivity Tester",
+          "image": "labs/science-math-lab/conductivity.webp",
+          "whatItIs": "A battery-powered tester with metal loops, an on/off switch and a buzzer.",
+          "howItWorks": "Students touch different materials across the loops; the buzzer sounds when electricity flows.",
+          "use": "Conductors and insulators of electricity.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Physics & Biology Interactive Charts",
+          "image": "labs/science-math-lab/physics-chart.webp",
+          "whatItIs": "Charts that come alive in 3D on a tablet through an interactive chart app.",
+          "howItWorks": "Students scan a chart to run experiments such as Ohm's law and the laws of motion, or explore the respiratory, circulatory and nervous systems.",
+          "use": "Makes electricity, motion and the human body easy to see and understand.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Heating Apparatus",
+          "image": "labs/science-math-lab/spirit-lamp.webp",
+          "whatItIs": "Spirit lamp, tripod stand and china dish.",
+          "howItWorks": "The lamp gives a small, steady flame; the tripod holds the dish safely above it.",
+          "use": "Safe heating and evaporation — for example, getting salt back from salt water.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Glassware",
+          "image": "labs/science-math-lab/flask.webp",
+          "whatItIs": "Measuring flask, round bottom flask, glass tubes, capillary tubes and a W-tube.",
+          "howItWorks": "Students measure liquids exactly, boil them evenly and move gases and liquids through tubes.",
+          "use": "Measuring, boiling, gas and liquid experiments, and capillary action — how plants draw up water.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Handling & Cleaning Tools",
+          "image": "labs/science-math-lab/wash-bottle.webp",
+          "whatItIs": "Forceps, wash bottle, test tube brush, shaving blades and a screwdriver.",
+          "howItWorks": "Students hold small or hot items with forceps, rinse with the wash bottle, slice thin leaf sections and put kits together.",
+          "use": "Good lab habits — safe handling, clean glassware and careful preparation.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Slinky & Protractor",
+          "image": "labs/science-math-lab/slinky.webp",
+          "whatItIs": "A steel spring slinky and a full-circle protractor.",
+          "howItWorks": "Students send pulses along the slinky and measure angles with the protractor.",
+          "use": "How waves travel, like sound and water waves; measuring and drawing angles.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Algebra Formula Kits",
+          "image": "labs/science-math-lab/algebra-formula.webp",
+          "whatItIs": "Colourful wooden kits and a cube for (a + b)², (a + b + c)², (a + b)² − (a − b)² = 4ab and (a + b)³.",
+          "howItWorks": "Students arrange the pieces into squares and a cube, and see each part of the formula as an area or a volume.",
+          "use": "Formulas become shapes students can see and touch, so they are understood, not just memorised.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Algebra Tiles & Multiplication Calculator",
+          "image": "labs/science-math-lab/multiplication.webp",
+          "whatItIs": "Formula tiles and a do-it-yourself multiplication calculator.",
+          "howItWorks": "Students use the tiles to recall formulas, and build the calculator that works out products for tables of 1 to 12.",
+          "use": "Learning and remembering formulas and times tables.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Fraction Kits",
+          "image": "labs/science-math-lab/fraction-circle.webp",
+          "whatItIs": "Rectangular fraction strips and circle arcs that fit together into a whole.",
+          "howItWorks": "Students put pieces together to make one whole and compare the size of each part.",
+          "use": "Fractions as parts of a whole, and fractions of a circle and angles.",
+          "trainingDay": 1
+        },
+        {
+          "name": "3D Paper Nets",
+          "image": "labs/science-math-lab/nets.webp",
+          "whatItIs": "Flat paper nets that fold into solid shapes.",
+          "howItWorks": "Students fold each net and see the 3D shape it makes.",
+          "use": "How flat 2D shapes relate to solid 3D shapes.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Geometry Set",
+          "image": "labs/science-math-lab/triangles.webp",
+          "whatItIs": "Types of triangles set, geo sticks and a stencil of shapes.",
+          "howItWorks": "Students compare triangle cut-outs, draw lines and circles with the geo sticks and trace shapes with the stencil.",
+          "use": "Kinds of triangles by sides and angles; drawing, measuring and recognising shapes.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Geoboard",
+          "image": "labs/science-math-lab/geoboard.webp",
+          "whatItIs": "A pegged board for making shapes with rubber bands.",
+          "howItWorks": "Students stretch bands over the pegs to make shapes and count units inside and around them.",
+          "use": "Shapes, area and perimeter.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Clinometer",
+          "image": "labs/science-math-lab/clinometer.webp",
+          "whatItIs": "A hand-held tool that measures the angle of elevation.",
+          "howItWorks": "Students look at the top of a tree or building through the clinometer and read the angle.",
+          "use": "Finding the height of trees and buildings — trigonometry outdoors.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Pattern Blocks & Counting Beads",
+          "image": "labs/science-math-lab/pattern-blocks.webp",
+          "whatItIs": "Coloured shape blocks and beads of different shapes.",
+          "howItWorks": "Children build pictures, letters and patterns with the blocks, and thread and sort the beads.",
+          "use": "Shapes, patterns, counting and hand–eye coordination.",
+          "trainingDay": 1
+        },
+        {
+          "name": "Counting Frame",
+          "image": "labs/science-math-lab/counting-frame.webp",
+          "whatItIs": "An abacus with sliding beads on rods.",
+          "howItWorks": "Children slide beads to show numbers and work out sums.",
+          "use": "Counting, adding and taking away.",
+          "trainingDay": 1
+        },
+        {
+          "name": "AR Number & Operation Cards",
+          "image": "labs/science-math-lab/ar-addition.webp",
+          "whatItIs": "Number cards and addition, subtraction, multiplication and division cards that work with an Android app.",
+          "howItWorks": "Children scan a card to see a 3D object and hear about it; scanning two number cards with an operation card shows the answer in 3D.",
+          "use": "Numbers and the four operations, made fun with sound and 3D.",
+          "trainingDay": 1
+        }
+      ],
+      "learningOutcomes": [
+        "Explain how lenses, mirrors and prisms bend and reflect light",
+        "Show how magnets attract and repel, and how pulleys make lifting easier",
+        "Build working models with gears and a motor",
+        "Demonstrate Newton's third law with a balloon car",
+        "Test liquids for acids and bases and measure temperature",
+        "Find out which materials conduct electricity",
+        "Use basic lab apparatus safely for heating and measuring",
+        "Prove algebraic identities with area and volume models",
+        "Understand fractions, shapes, area, perimeter and angles by hand",
+        "Count, add, subtract, multiply and divide with hands-on and AR tools"
+      ],
+      "images": [
+        "labs/science-math-lab/lab-1.webp",
+        "labs/science-math-lab/lab-2.webp"
+      ],
+      "whyTitle": "See it, touch it, understand it",
+      "galleryTitle": "Kits in the lab",
+      "gallerySub": "Science and maths kits that turn textbook ideas into hands-on activities.",
+      "arCharts": [
+        "labs/science-math-lab/lab-1.webp",
+        "labs/science-math-lab/optics.webp",
+        "labs/science-math-lab/gears.webp",
+        "labs/science-math-lab/balloon-car.webp",
+        "labs/science-math-lab/physics-chart.webp",
+        "labs/science-math-lab/biology-chart.webp",
+        "labs/science-math-lab/flask.webp",
+        "labs/science-math-lab/algebra-formula.webp",
+        "labs/science-math-lab/abc-kit.webp",
+        "labs/science-math-lab/fraction-circle.webp",
+        "labs/science-math-lab/nets.webp",
+        "labs/science-math-lab/geoboard.webp",
+        "labs/science-math-lab/clinometer.webp",
+        "labs/science-math-lab/counting-frame.webp",
+        "labs/science-math-lab/lab-2.webp"
+      ]
     }
   ]
 }

@@ -174,8 +174,8 @@ export function InstallationsTab({ lab }: { lab: Lab }) {
                     : <span className="grid h-full place-items-center p-2 text-center"><PhBadge label="PHOTO NEEDED" /></span>}
                 </span>
                 <span className="min-w-0">
-                  <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-brand"><MapPin className="h-3.5 w-3.5" /> {ins.state}</span>
-                  <span className="mt-1 block font-semibold leading-snug">{ins.client}</span>
+                  <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-brand"><MapPin className="h-3.5 w-3.5" /> <Ph text={ins.state} /></span>
+                  <span className="mt-1 block font-semibold leading-snug"><Ph text={ins.client} /></span>
                   <span className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
                     <span className="inline-flex items-center gap-1"><Building2 className="h-3.5 w-3.5" /> <Ph text={ins.city} /></span>
                     <span className="inline-flex items-center gap-1"><CalendarDays className="h-3.5 w-3.5" /> <Ph text={ins.year} /></span>

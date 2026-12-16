@@ -293,8 +293,8 @@ function buildSlides(lab: Lab, openKit: (k: Kit) => void, openForm: () => void):
                   {ins.photo ? <img src={ins.photo} alt="" className="h-full w-full object-cover" /> : <PhBadge label="PHOTO NEEDED" />}
                 </span>
                 <div>
-                  <p className="flex items-center gap-2 text-[16px] font-bold uppercase tracking-[0.2em] text-mint"><MapPin className="h-5 w-5" /> {ins.state}</p>
-                  <p className="mt-2 text-[22px] font-semibold leading-snug text-white">{ins.client}</p>
+                  <p className="flex items-center gap-2 text-[16px] font-bold uppercase tracking-[0.2em] text-mint"><MapPin className="h-5 w-5" /> <Ph text={ins.state} /></p>
+                  <p className="mt-2 text-[22px] font-semibold leading-snug text-white"><Ph text={ins.client} /></p>
                   <p className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[17px] text-white/70">
                     <span>City: <Ph text={ins.city} /></span><span>Year: <Ph text={ins.year} /></span>{ins.labs && <span>Labs: <Ph text={ins.labs} /></span>}
                   </p>
