@@ -248,8 +248,8 @@ export function HowItWorksTab({ lab }: { lab: Lab }) {
       <ol className="relative mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-5">
         {lab.howItWorks.map((s) => (
           <li key={s.step} className="card spotlight flex flex-col overflow-hidden !p-0">
-            <div className="relative aspect-[4/3] overflow-hidden bg-white">
-              {s.image ? <img src={s.image} alt="" loading="lazy" className="h-full w-full object-cover" /> : <span className="grid h-full place-items-center"><PhBadge label="IMAGE NEEDED" /></span>}
+            <div className={lab.howItWorks.some((x) => x.image) ? 'relative aspect-[4/3] overflow-hidden bg-white' : 'relative h-14'}>
+              {lab.howItWorks.some((x) => x.image) && (s.image ? <img src={s.image} alt="" loading="lazy" className="h-full w-full object-cover" /> : <span className="grid h-full place-items-center"><PhBadge label="IMAGE NEEDED" /></span>)}
               <span className="absolute left-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-brand-gradient font-display font-bold text-white shadow-lg">{s.step}</span>
             </div>
             <div className="p-5">

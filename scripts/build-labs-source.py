@@ -310,8 +310,9 @@ exec(open('/home/claude/tools/lab_arvr.py', encoding='utf-8').read())
 exec(open('/home/claude/tools/lab_tinkering.py', encoding='utf-8').read())
 exec(open('/home/claude/tools/lab_sciencepark.py', encoding='utf-8').read())
 exec(open('/home/claude/tools/lab_scimath.py', encoding='utf-8').read())
+exec(open('/home/claude/tools/lab_fln.py', encoding='utf-8').read())
 
 out = {'_readme': 'Lab Demo data. Add a new lab by appending an object with the same fields to "labs" and rebuilding. Never add prices.',
-       'labs': [lab, arvr, tinkering, sciencepark, scimath]}
+       'labs': [lab, arvr, tinkering, sciencepark, scimath, fln]}
 json.dump(out, open(sys.argv[1], 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
 print('ok', len(boq), len(equipment))

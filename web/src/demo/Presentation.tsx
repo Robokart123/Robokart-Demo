@@ -227,8 +227,8 @@ function buildSlides(lab: Lab, openKit: (k: Kit) => void, openForm: () => void):
     section: 'Inside the lab', title: lab.galleryTitle ?? 'In the lab', body: (
       <Frame>
         <SlideTitle eyebrow="Inside the lab" title={lab.galleryTitle ?? "In the lab"} sub={lab.gallerySub} />
-        <div className="mt-8 grid grid-cols-5 gap-3">
-          {lab.arCharts.slice(0, 15).map((src) => <img key={src} src={src} alt="" className="h-[150px] w-full rounded-2xl object-cover ring-1 ring-white/10" />)}
+        <div className={cn('mt-8 grid gap-3', lab.arCharts!.length <= 4 ? 'grid-cols-4 gap-5' : 'grid-cols-5')}>
+          {lab.arCharts.slice(0, 15).map((src) => <img key={src} src={src} alt="" className={lab.arCharts!.length <= 4 ? 'h-[420px] w-full rounded-2xl bg-white object-contain p-4 ring-1 ring-white/10' : 'h-[150px] w-full rounded-2xl object-cover ring-1 ring-white/10'} />)}
         </div>
       </Frame>
     ),
@@ -244,9 +244,9 @@ function buildSlides(lab: Lab, openKit: (k: Kit) => void, openForm: () => void):
           {lab.howItWorks.map((st) => (
             <div key={st.step} className="relative flex flex-col items-center text-center">
               <span className="relative z-[1] grid h-[72px] w-[72px] place-items-center rounded-full bg-brand-gradient font-display text-[30px] font-bold text-white ring-8 ring-ink">{st.step}</span>
-              <div className="mt-5 h-[170px] w-full overflow-hidden rounded-2xl ring-1 ring-white/10">
+              {lab.howItWorks.some((x) => x.image) && <div className="mt-5 h-[170px] w-full overflow-hidden rounded-2xl ring-1 ring-white/10">
                 {st.image ? <img src={st.image} alt="" className="h-full w-full object-cover" /> : <span className="grid h-full place-items-center"><PhBadge label="IMAGE NEEDED" /></span>}
-              </div>
+              </div>}
               <p className="mt-4 text-[21px] font-semibold text-white">{st.title}</p>
               <p className="mt-1.5 text-[15.5px] leading-snug text-white/60">{st.description}</p>
             </div>
