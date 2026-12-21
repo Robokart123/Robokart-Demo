@@ -333,7 +333,6 @@ function buildSlides(lab: Lab, openKit: (k: Kit) => void, openForm: () => void):
       </div>
     ),
   })
-  if (lab.compact) return s.filter((x) => x.section === 'Introduction' || x.title === 'Why this lab' || x.title.startsWith('Inside the lab') || x.section === 'Book a demo')
   return s
 }
 
