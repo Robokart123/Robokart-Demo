@@ -37,6 +37,7 @@ export type Lab = {
   /** Id of the matching lab in company.ts → solutions (hides its "coming soon" card). */
   solutionId?: string
   whyTitle?: string
+  compact?: boolean
   galleryTitle?: string
   gallerySub?: string
 }

@@ -3016,7 +3016,7 @@
       "name": "FLN & TLM Lab",
       "category": "Foundational learning",
       "icon": "Baby",
-      "thumbnail": "labs/fln-tlm-lab/lab-1.webp",
+      "thumbnail": "labs/fln-tlm-lab/cover.webp",
       "shortDescription": "Teaching-learning material that builds strong early literacy and numeracy through play.",
       "fullDescription": "The years between 3 and 7 are crucial for a strong foundation in literacy and numeracy. These skills drive academic success and play a vital role in children's overall development and well-being. The FLN & TLM Lab gives children hands-on, colourful material to count, compare, build shapes, learn letters and tell stories — learning by playing.",
       "targetUsers": [
@@ -3044,7 +3044,7 @@
         },
         {
           "title": "Numeracy by hand",
-          "text": "Abacus, number balance and fraction pieces make numbers concrete."
+          "text": "Number balance and fraction pieces make numbers concrete."
         },
         {
           "title": "Literacy and language",
@@ -3054,7 +3054,7 @@
       "subjects": [
         {
           "subject": "Numeracy",
-          "outcome": "Counting, place value, comparing numbers, adding, taking away and early fractions."
+          "outcome": "Counting, comparing numbers, adding, taking away and early fractions."
         },
         {
           "subject": "Literacy",
@@ -3138,14 +3138,6 @@
           "trainingDay": 1
         },
         {
-          "name": "Abacus Kit",
-          "image": "labs/fln-tlm-lab/abacus-kit.webp",
-          "whatItIs": "A wooden abacus with coloured beads on upright rods.",
-          "howItWorks": "Children move beads up and down the rods to show numbers and work out sums.",
-          "use": "Counting, place value, adding and taking away.",
-          "trainingDay": 1
-        },
-        {
           "name": "Finger Puppet",
           "image": "labs/fln-tlm-lab/finger-puppet.webp",
           "whatItIs": "Soft animal finger puppets.",
@@ -3179,7 +3171,7 @@
         }
       ],
       "learningOutcomes": [
-        "Count objects and show numbers on an abacus",
+        "Count, sort and group objects by colour",
         "Compare numbers and find equal amounts on a number balance",
         "Add and take away small numbers",
         "Understand halves and quarters as parts of a whole",
@@ -3192,12 +3184,8 @@
       "whyTitle": "Strong foundations, through play",
       "galleryTitle": "Grade-wise kits",
       "gallerySub": "Kits put together for each early grade.",
-      "arCharts": [
-        "labs/fln-tlm-lab/grade-1.webp",
-        "labs/fln-tlm-lab/grade-2.webp",
-        "labs/fln-tlm-lab/grade-3.webp",
-        "labs/fln-tlm-lab/grade-4.webp"
-      ]
+      "arCharts": [],
+      "compact": true
     }
   ]
 }
