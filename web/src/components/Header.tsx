@@ -5,7 +5,6 @@ import { company, nav } from '../content/company'
 import { demoHref, useRoute } from '../lib/route'
 import { cn, telHref } from '../lib/utils'
 import { Logo } from './Logo'
-import { ThemeToggle } from './ThemeToggle'
 
 export function Header() {
   const [open, setOpen] = useState(false)
@@ -73,7 +72,6 @@ export function Header() {
             <Phone className="h-4 w-4" /> {company.contacts[0].phone}
           </a>
           <a href={demoHref()} data-ripple className="btn hidden !border !border-mint/60 !px-4 !py-2.5 text-sm sm:inline-flex lg:hidden"><MonitorPlay className="h-4 w-4" /> Demo</a>
-          <ThemeToggle />
           <a href="#contact" data-ripple className="btn btn-primary hidden !py-2.5 sm:inline-flex">
             Plan a lab <ArrowUpRight className="h-4 w-4 transition duration-300 group-hover:rotate-45" />
           </a>

@@ -79,11 +79,6 @@ function buildMenu() {
     {
       label: 'View',
       submenu: [
-        {
-          label: 'Toggle Light / Dark Theme', accelerator: 'CmdOrCtrl+T',
-          click: () => win?.webContents.executeJavaScript("document.querySelector('[role=switch]')?.click()").catch(() => {}),
-        },
-        { type: 'separator' },
         { role: 'reload' },
         { type: 'separator' },
         { role: 'resetZoom' }, { role: 'zoomIn' }, { role: 'zoomOut' },

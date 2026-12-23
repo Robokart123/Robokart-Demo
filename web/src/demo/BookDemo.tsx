@@ -1,13 +1,13 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { CalendarCheck, CircleAlert, CircleCheck, LoaderCircle, Mail, MessageCircle, Phone } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
+import { sendForm } from '../lib/sendForm'
 import { company } from '../content/company'
 import type { Lab } from '../content/labs'
 import { cn, telHref } from '../lib/utils'
 
 type F = { name: string; organisation: string; designation: string; phone: string; email: string; city: string; date: string; message: string; website: string }
 const empty: F = { name: '', organisation: '', designation: '', phone: '', email: '', city: '', date: '', message: '', website: '' }
-const KEY = (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined)?.trim() ?? ''
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)
 
 function validate(f: F) {
@@ -53,20 +53,15 @@ export function BookDemoTab({ lab }: { lab: Lab }) {
     const v = validate(f)
     setErr(v)
     if (Object.keys(v).length) { document.getElementById(`bd-${Object.keys(v)[0]}`)?.focus(); return }
-    if (!KEY) {
-      window.location.href = `mailto:${company.enquiryEmail}?subject=${encodeURIComponent(subject())}&body=${encodeURIComponent(body())}`
-      setStatus('mailto'); return
-    }
     setStatus('sending')
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ access_key: KEY, subject: subject(), from_name: 'Robokart Website — Lab Demo', replyto: f.email, lab: lab.name, ...f, website: undefined }),
-      })
-      const data = await res.json().catch(() => ({}))
-      if (!res.ok || data.success === false) throw new Error()
+      await sendForm(subject(), { ...f, lab: lab.name, source: 'Robokart Website — Lab Demo' })
       setStatus('sent'); setF(empty)
-    } catch { setStatus('error') }
+    } catch {
+      // No internet, or the forwarder refused (e.g. inside the desktop app): hand over to the email app
+      window.location.href = `mailto:${company.enquiryEmail}?subject=${encodeURIComponent(subject())}&body=${encodeURIComponent(body())}`
+      setStatus('mailto')
+    }
   }
 
   const input = 'w-full rounded-xl border bg-surface-2/60 px-4 py-3 text-fg outline-none transition duration-300 placeholder:text-muted/60 hover:border-brand/40 focus:border-brand focus:bg-surface focus:ring-4 focus:ring-brand/15'

@@ -11,7 +11,7 @@ The website is a static site. After `npm run build` inside `web/`, the folder **
 5. HTTPS: Netlify issues a free Let's Encrypt certificate automatically once DNS resolves. Turn on *Force HTTPS*.
 
 For automatic deploys from Git: connect the repository, set **Base directory** `web`, **Build command** `npm run build`,
-**Publish directory** `web/dist`, and add the environment variable `VITE_WEB3FORMS_KEY` (see below).
+**Publish directory** `web/dist`.
 
 ## Option B — Vercel (from GitHub)
 The repository already contains `vercel.json`, so no build settings need to be typed in:
@@ -22,7 +22,6 @@ The repository already contains `vercel.json`, so no build settings need to be t
    - installs only the website (`npm --prefix web ci`) — the Electron app is not installed on Vercel,
    - builds with `npm --prefix web run build`,
    - publishes `web/dist`, with long-term caching for assets and basic security headers.
-4. Optional: *Settings → Environment Variables* → add `VITE_WEB3FORMS_KEY` (see "Enquiry form key" below), then redeploy.
 5. Click **Deploy**. Every push to `main` redeploys automatically; pull requests get preview URLs.
 6. Domain: *Settings → Domains* → add `robokart.com` / `www.robokart.com` and create the DNS records Vercel shows. HTTPS is automatic.
 
@@ -44,11 +43,11 @@ DNS changes can take from a few minutes up to 48 hours.
 ## Before going live — checklist
 - [ ] **Domain in SEO files.** The site assumes `https://robokart.com/`. If you use a different domain, replace it in
       `web/index.html` (canonical, og:url, og:image, twitter:image, JSON-LD), `web/public/robots.txt` and `web/public/sitemap.xml`.
-- [ ] **Enquiry form key** (recommended). Without a key, the form opens the visitor's email app with the enquiry already
-      written. To receive enquiries directly in your inbox:
-      1. Get a free access key at https://web3forms.com using the inbox that should receive enquiries.
-      2. Create `web/.env` containing `VITE_WEB3FORMS_KEY=your-key` (or add it as an environment variable on Netlify/Vercel).
-      3. Rebuild (`npm run build`) and redeploy.
+- [ ] **Activate the enquiry forms (one time).** The contact form and the "Book a live demo" form send enquiries to
+      `abhishek@robokart.com` through FormSubmit (https://formsubmit.co), a free form-to-email forwarder — no account or key.
+      After the site is live, send one test enquiry: FormSubmit emails an activation link to that inbox. Click it once,
+      and every later enquiry arrives as an email. To use another inbox, change `enquiryEmail` in `web/src/content/company.ts`
+      (and activate again). If sending fails (no internet, or inside the desktop app), the form opens the visitor's email app instead.
 - [ ] **Social profiles** — add URLs in `web/src/content/company.ts` → `company.social` (icons appear automatically).
 - [ ] Submit `https://robokart.com/sitemap.xml` in Google Search Console after launch.
 

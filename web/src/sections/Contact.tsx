@@ -3,12 +3,12 @@ import { CircleAlert, CircleCheck, Download, LoaderCircle, Mail, MapPin, Message
 import { useEffect, useState, type FormEvent } from 'react'
 import { SectionHeading } from '../components/SectionHeading'
 import { SocialIcons } from '../components/SocialIcons'
+import { sendForm } from '../lib/sendForm'
 import { company, solutions } from '../content/company'
 import { cn, telHref } from '../lib/utils'
 
 type Fields = { name: string; organisation: string; email: string; phone: string; city: string; interest: string; message: string; website: string }
 const empty: Fields = { name: '', organisation: '', email: '', phone: '', city: '', interest: '', message: '', website: '' }
-const WEB3FORMS_KEY = (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined)?.trim() ?? ''
 
 function validate(f: Fields) {
   const e: Partial<Record<keyof Fields, string>> = {}
@@ -53,23 +53,17 @@ export function Contact() {
       return
     }
     const subject = `Website enquiry — ${f.interest || 'General'} — ${f.name}`
-    if (!WEB3FORMS_KEY) {
+    const mailto = () => {
       window.location.href = `mailto:${company.enquiryEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(composeBody(f))}`
       setStatus('mailto')
-      return
     }
     setStatus('sending')
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject, from_name: 'Robokart Website', replyto: f.email, ...f, website: undefined }),
-      })
-      const data = await res.json().catch(() => ({}))
-      if (!res.ok || data.success === false) throw new Error(data.message || 'Request failed')
+      await sendForm(subject, { ...f, source: 'Robokart Website' })
       setStatus('sent'); setF(empty)
     } catch {
-      setStatus('error')
+      // No internet, or the forwarder refused (e.g. inside the desktop app): hand over to the email app
+      mailto()
     }
   }
 
