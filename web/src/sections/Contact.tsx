@@ -59,7 +59,7 @@ export function Contact() {
     }
     setStatus('sending')
     try {
-      await sendForm(subject, { ...f, source: 'Robokart Website' })
+      await sendForm(subject, f)
       setStatus('sent'); setF(empty)
     } catch {
       // No internet, or the forwarder refused (e.g. inside the desktop app): hand over to the email app

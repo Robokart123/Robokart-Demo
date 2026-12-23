@@ -55,7 +55,7 @@ export function BookDemoTab({ lab }: { lab: Lab }) {
     if (Object.keys(v).length) { document.getElementById(`bd-${Object.keys(v)[0]}`)?.focus(); return }
     setStatus('sending')
     try {
-      await sendForm(subject(), { ...f, lab: lab.name, source: 'Robokart Website — Lab Demo' })
+      await sendForm(subject(), { ...f, lab: lab.name }, 'Robokart Website — Lab Demo')
       setStatus('sent'); setF(empty)
     } catch {
       // No internet, or the forwarder refused (e.g. inside the desktop app): hand over to the email app
