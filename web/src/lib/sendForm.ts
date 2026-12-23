@@ -3,7 +3,7 @@
 // or set VITE_WEB3FORMS_KEY as an environment variable when building (e.g. on Vercel).
 // Without a key, or if sending fails, the form opens the visitor's email app instead.
 
-const WEB3FORMS_KEY = ''
+const WEB3FORMS_KEY = '04cd9c2b-dd82-4c63-975c-79e8ab7095b8'
 
 export const formKey = ((import.meta.env.VITE_WEB3FORMS_KEY as string | undefined)?.trim() || WEB3FORMS_KEY).trim()
 

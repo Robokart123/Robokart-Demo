@@ -43,11 +43,10 @@ DNS changes can take from a few minutes up to 48 hours.
 ## Before going live — checklist
 - [ ] **Domain in SEO files.** The site assumes `https://robokart.com/`. If you use a different domain, replace it in
       `web/index.html` (canonical, og:url, og:image, twitter:image, JSON-LD), `web/public/robots.txt` and `web/public/sitemap.xml`.
-- [ ] **Web3Forms access key (needed for the forms).** The contact form and the "Book a live demo" form send enquiries to
-      `abhishek@robokart.com` through Web3Forms (https://web3forms.com, free).
-      1. On web3forms.com, enter `abhishek@robokart.com` and create an access key — it arrives in that inbox.
-      2. Paste it into `WEB3FORMS_KEY` in `web/src/lib/sendForm.ts`, or add `VITE_WEB3FORMS_KEY` as an environment variable on Vercel.
-      3. Rebuild and redeploy. Without a key, or if sending fails, the form opens the visitor's email app with the enquiry written.
+- [x] **Enquiry forms (Web3Forms).** The contact form and the "Book a live demo" form send enquiries to
+      `abhishek@robokart.com` through Web3Forms (https://web3forms.com, free, 250 submissions a month). The access key
+      (created with abhishek@robokart.com) is set in `WEB3FORMS_KEY` in `web/src/lib/sendForm.ts`. If sending fails
+      (e.g. no internet), the form opens the visitor's email app with the enquiry written.
 - [ ] **Social profiles** — add URLs in `web/src/content/company.ts` → `company.social` (icons appear automatically).
 - [ ] Submit `https://robokart.com/sitemap.xml` in Google Search Console after launch.
 
