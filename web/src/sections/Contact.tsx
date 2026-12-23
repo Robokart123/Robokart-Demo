@@ -4,25 +4,27 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { SectionHeading } from '../components/SectionHeading'
 import { SocialIcons } from '../components/SocialIcons'
 import { sendForm } from '../lib/sendForm'
+import { emailError, findCountry, fullPhone, phoneError } from '../lib/phone'
+import { PhoneField } from '../components/PhoneField'
 import { company, solutions } from '../content/company'
 import { cn, telHref } from '../lib/utils'
 
 type Fields = { name: string; organisation: string; email: string; phone: string; city: string; interest: string; message: string; website: string }
 const empty: Fields = { name: '', organisation: '', email: '', phone: '', city: '', interest: '', message: '', website: '' }
 
-function validate(f: Fields) {
+function validate(f: Fields, iso: string) {
   const e: Partial<Record<keyof Fields, string>> = {}
   if (f.name.trim().length < 2) e.name = 'Please enter your name.'
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) e.email = 'Please enter a valid email address.'
-  const digits = f.phone.replace(/\D/g, '')
-  if (digits.length < 10 || digits.length > 13) e.phone = 'Please enter a valid phone number.'
+  e.email = emailError(f.email)
+  e.phone = phoneError(f.phone, findCountry(iso))
+  for (const k of Object.keys(e) as (keyof Fields)[]) if (!e[k]) delete e[k]
   if (f.message.trim().length < 10) e.message = 'Please tell us a little about your requirement (10+ characters).'
   return e
 }
 
-function composeBody(f: Fields) {
+function composeBody(f: Fields, iso: string) {
   return [
-    `Name: ${f.name}`, `Organisation: ${f.organisation || '-'}`, `Email: ${f.email}`, `Phone: ${f.phone}`,
+    `Name: ${f.name}`, `Organisation: ${f.organisation || '-'}`, `Email: ${f.email}`, `Phone: ${fullPhone(f.phone, findCountry(iso))}`,
     `City / State: ${f.city || '-'}`, `Interested in: ${f.interest || '-'}`, '', f.message,
   ].join('\n')
 }
@@ -38,15 +40,18 @@ export function Contact() {
     return () => window.removeEventListener('robokart:interest', onInterest)
   }, [])
 
+  const [iso, setIso] = useState('IN')
+  const check = (k: 'email' | 'phone') => setErrors((x) => ({ ...x, [k]: k === 'email' ? emailError(f.email) : phoneError(f.phone, findCountry(iso)) }))
   const set = (k: keyof Fields) => (e: { target: { value: string } }) => {
-    setF((x) => ({ ...x, [k]: e.target.value.slice(0, k === 'message' ? 2000 : 160) }))
+    const v = k === 'email' ? e.target.value.replace(/\s/g, '') : e.target.value
+    setF((x) => ({ ...x, [k]: v.slice(0, k === 'message' ? 2000 : 160) }))
     if (errors[k]) setErrors((x) => ({ ...x, [k]: undefined }))
   }
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     if (f.website) return // honeypot: bots fill hidden fields
-    const v = validate(f)
+    const v = validate(f, iso)
     setErrors(v)
     if (Object.keys(v).length) {
       document.getElementById(`f-${Object.keys(v)[0]}`)?.focus()
@@ -54,12 +59,12 @@ export function Contact() {
     }
     const subject = `Website enquiry — ${f.interest || 'General'} — ${f.name}`
     const mailto = () => {
-      window.location.href = `mailto:${company.enquiryEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(composeBody(f))}`
+      window.location.href = `mailto:${company.enquiryEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(composeBody(f, iso))}`
       setStatus('mailto')
     }
     setStatus('sending')
     try {
-      await sendForm(subject, f)
+      await sendForm(subject, { ...f, phone: fullPhone(f.phone, findCountry(iso)) })
       setStatus('sent'); setF(empty)
     } catch {
       // No internet, or the forwarder refused (e.g. inside the desktop app): hand over to the email app
@@ -131,9 +136,16 @@ export function Contact() {
                 ] as const).map(([k, label, type, ac, req]) => (
                   <div key={k}>
                     <label htmlFor={`f-${k}`} className="mb-1.5 block text-sm font-semibold">{label}{req && <span className="text-brand"> *</span>}</label>
+                    {k === 'phone' ? (
+                      <PhoneField id="f-phone" iso={iso} number={f.phone} onIso={setIso} inputClass={input}
+                        onNumber={(n) => { setF((x) => ({ ...x, phone: n })); if (errors.phone) setErrors((x) => ({ ...x, phone: undefined })) }}
+                        onBlur={() => f.phone && check('phone')} error={errors.phone} errorId="e-phone" />
+                    ) : (
                     <input id={`f-${k}`} type={type} autoComplete={ac} value={f[k]} onChange={set(k)} required={req}
+                      onBlur={k === 'email' ? () => f.email && check('email') : undefined}
                       aria-invalid={!!errors[k]} aria-describedby={errors[k] ? `e-${k}` : undefined}
                       className={cn(input, errors[k] ? 'border-red-400' : 'border-line')} />
+                    )}
                     {errors[k] && <p id={`e-${k}`} className="mt-1.5 text-sm text-red-500">{errors[k]}</p>}
                   </div>
                 ))}

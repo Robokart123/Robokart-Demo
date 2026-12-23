@@ -2,6 +2,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { CalendarCheck, CircleAlert, CircleCheck, LoaderCircle, Mail, MessageCircle, Phone } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { sendForm } from '../lib/sendForm'
+import { emailError, findCountry, fullPhone, phoneError } from '../lib/phone'
+import { PhoneField } from '../components/PhoneField'
 import { company } from '../content/company'
 import type { Lab } from '../content/labs'
 import { cn, telHref } from '../lib/utils'
@@ -10,15 +12,15 @@ type F = { name: string; organisation: string; designation: string; phone: strin
 const empty: F = { name: '', organisation: '', designation: '', phone: '', email: '', city: '', date: '', message: '', website: '' }
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)
 
-function validate(f: F) {
+function validate(f: F, iso: string) {
   const e: Partial<Record<keyof F, string>> = {}
   if (f.name.trim().length < 2) e.name = 'Please enter your name.'
   if (f.organisation.trim().length < 2) e.organisation = 'Please enter your school or organisation.'
-  const d = f.phone.replace(/\D/g, '')
-  if (d.length < 10 || d.length > 13) e.phone = 'Please enter a valid phone number.'
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) e.email = 'Please enter a valid email address.'
+  e.phone = phoneError(f.phone, findCountry(iso))
+  e.email = emailError(f.email)
   if (f.city.trim().length < 2) e.city = 'Please enter your city.'
   if (f.date && f.date < today()) e.date = 'Please choose today or a future date.'
+  for (const k of Object.keys(e) as (keyof F)[]) if (!e[k]) delete e[k]
   return e
 }
 
@@ -35,14 +37,17 @@ export function BookDemoTab({ lab }: { lab: Lab }) {
   const [f, setF] = useState<F>(empty)
   const [err, setErr] = useState<Partial<Record<keyof F, string>>>({})
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'mailto' | 'error'>('idle')
+  const [iso, setIso] = useState('IN')
+  const check = (k: 'email' | 'phone') => setErr((x) => ({ ...x, [k]: k === 'email' ? emailError(f.email) : phoneError(f.phone, findCountry(iso)) }))
   const set = (k: keyof F) => (e: { target: { value: string } }) => {
-    setF((x) => ({ ...x, [k]: e.target.value.slice(0, k === 'message' ? 2000 : 160) }))
+    const v = k === 'email' ? e.target.value.replace(/\s/g, '') : e.target.value
+    setF((x) => ({ ...x, [k]: v.slice(0, k === 'message' ? 2000 : 160) }))
     if (err[k]) setErr((x) => ({ ...x, [k]: undefined }))
   }
 
   const body = () => [
     `Lab: ${lab.name}`, `Name: ${f.name}`, `Organisation: ${f.organisation}`, `Designation: ${f.designation || '-'}`,
-    `Phone: ${f.phone}`, `Email: ${f.email}`, `City: ${f.city}`, `Preferred date: ${f.date || '-'}`, '', f.message || '-',
+    `Phone: ${fullPhone(f.phone, findCountry(iso))}`, `Email: ${f.email}`, `City: ${f.city}`, `Preferred date: ${f.date || '-'}`, '', f.message || '-',
   ].join('\n')
   const subject = () => `Live demo request — ${lab.name} — ${f.organisation || f.name}`
   const wa = `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(`Hello Robokart, I'd like a live demo of the ${lab.name}.${f.name ? `\nName: ${f.name}` : ''}${f.organisation ? `\nOrganisation: ${f.organisation}` : ''}${f.city ? `\nCity: ${f.city}` : ''}${f.date ? `\nPreferred date: ${f.date}` : ''}`)}`
@@ -50,12 +55,12 @@ export function BookDemoTab({ lab }: { lab: Lab }) {
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     if (f.website) return
-    const v = validate(f)
+    const v = validate(f, iso)
     setErr(v)
     if (Object.keys(v).length) { document.getElementById(`bd-${Object.keys(v)[0]}`)?.focus(); return }
     setStatus('sending')
     try {
-      await sendForm(subject(), { ...f, lab: lab.name }, 'Robokart Website — Lab Demo')
+      await sendForm(subject(), { ...f, phone: fullPhone(f.phone, findCountry(iso)), lab: lab.name }, 'Robokart Website — Lab Demo')
       setStatus('sent'); setF(empty)
     } catch {
       // No internet, or the forwarder refused (e.g. inside the desktop app): hand over to the email app
@@ -89,8 +94,15 @@ export function BookDemoTab({ lab }: { lab: Lab }) {
           {FIELDS.map(([k, label, type, ac, req]) => (
             <div key={k}>
               <label htmlFor={`bd-${k}`} className="mb-1.5 block text-sm font-semibold">{label}{req && <span className="text-brand"> *</span>}</label>
+              {k === 'phone' ? (
+                <PhoneField id="bd-phone" iso={iso} number={f.phone} onIso={setIso} inputClass={input}
+                  onNumber={(n) => { setF((x) => ({ ...x, phone: n })); if (err.phone) setErr((x) => ({ ...x, phone: undefined })) }}
+                  onBlur={() => f.phone && check('phone')} error={err.phone} errorId="bde-phone" />
+              ) : (
               <input id={`bd-${k}`} type={type} autoComplete={ac} value={f[k]} onChange={set(k)} required={req}
+                onBlur={k === 'email' ? () => f.email && check('email') : undefined}
                 aria-invalid={!!err[k]} aria-describedby={err[k] ? `bde-${k}` : undefined} className={cn(input, err[k] ? 'border-red-400' : 'border-line')} />
+              )}
               {err[k] && <p id={`bde-${k}`} className="mt-1.5 text-sm text-red-500">{err[k]}</p>}
             </div>
           ))}
